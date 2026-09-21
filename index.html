@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="中国近代文学（1840—1949）交互式网页：晚清、五四、三十年代、四十年代四个时期的作家、社团、代表作品与文学思潮，含时间轴、作家检索、文学社团图谱与互动测验。">
+<meta name="theme-color" content="#2b2620">
+<title>中国近代文学 · 1840—1949 交互式图鉴</title>
+<style>
+/* ============ 设计变量 ============ */
+:root{
+  --paper:#f7f3ea;          /* 宣纸底色 */
+  --paper-deep:#efe8d8;
+  --ink:#2b2620;            /* 墨色 */
+  --ink-soft:#6b6257;       /* 淡墨 */
+  --ink-faint:#9a9183;
+  --cinnabar:#b03a2e;       /* 朱砂红 */
+  --cinnabar-dark:#8f2d23;
+  --gold:#a8863f;           /* 鎏金 */
+  --jade:#2f5d50;           /* 黛青 */
+  --line:rgba(43,38,32,.14);
+  --card:#fffdf8;
+  --shadow:0 12px 40px -18px rgba(43,38,32,.35);
+
+  /* 四个时期的强调色 */
+  --p1:#8f6b2f;  /* 晚清·赭 */
+  --p2:#b03a2e;  /* 五四·朱 */
+  --p3:#2f5d50;  /* 三十年代·黛 */
+  --p4:#3f4f7a;  /* 四十年代·靛 */
+
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+
+  --radius:16px;
+  --maxw:1180px;
+}
+
+/* ============ 基础重置 ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:16px;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--cinnabar);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+/* ============ 通用组件 ============ */
+.section{padding:clamp(56px,9vw,104px) 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-size:.8rem;letter-spacing:.32em;color:var(--cinnabar);
+  text-transform:uppercase;font-weight:600;
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--cinnabar)}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(1.7rem,4.2vw,2.6rem);
+  font-weight:700;line-height:1.3;
+  margin:.35em 0 .4em;
+}
+.section-sub{color:var(--ink-soft);max-width:640px;font-size:1.02rem}
+
+/* 淡入上移动画 */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 顶部导航 ============ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  backdrop-filter:blur(14px);
+  background:rgba(247,243,234,.82);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s ease;
+}
+.nav.scrolled{box-shadow:0 8px 30px -18px rgba(43,38,32,.4)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.brand .seal{
+  width:34px;height:34px;border-radius:8px;background:var(--cinnabar);color:#fff;
+  display:grid;place-items:center;font-size:1rem;flex:none;
+  font-family:var(--serif);
+}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  color:var(--ink-soft);padding:8px 12px;border-radius:8px;font-size:.92rem;transition:.2s;
+}
+.nav-links a:hover{color:var(--ink);background:rgba(43,38,32,.06);text-decoration:none}
+.nav-links a.active{color:var(--cinnabar);font-weight:600}
+.nav-toggle{display:none;flex-direction:column;gap:5px;padding:8px}
+.nav-toggle span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;align-items:center;
+  padding:110px 0 70px;
+  overflow:hidden;
+  background:
+    radial-gradient(1100px 500px at 85% -10%,rgba(176,58,46,.10),transparent 60%),
+    radial-gradient(900px 500px at -10% 110%,rgba(47,93,80,.12),transparent 60%);
+}
+.hero::before{
+  content:"近代文学";position:absolute;right:-2%;bottom:2%;
+  font-family:var(--serif);font-size:clamp(6rem,20vw,16rem);
+  color:rgba(43,38,32,.045);font-weight:900;line-height:1;white-space:nowrap;
+  pointer-events:none;user-select:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:center;position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5em;
+  padding:7px 16px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,253,248,.7);font-size:.85rem;color:var(--ink-soft);
+}
+.hero-badge b{color:var(--cinnabar);font-weight:700}
+.hero h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.12;
+  margin:.4em 0 .3em;letter-spacing:.02em;
+}
+.hero h1 em{font-style:normal;color:var(--cinnabar);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.18em;background:rgba(176,58,46,.18);z-index:-1}
+.hero p.lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--ink-soft);max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:.5em;
+  padding:12px 24px;border-radius:10px;font-weight:600;font-size:.98rem;
+  transition:.25s;border:1px solid transparent;
+}
+.btn-primary{background:var(--cinnabar);color:#fff;box-shadow:0 10px 24px -10px rgba(176,58,46,.7)}
+.btn-primary:hover{background:var(--cinnabar-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,253,248,.6)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px);text-decoration:none}
+
+/* Hero 统计卡 */
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);color:var(--cinnabar);line-height:1}
+.stat span{font-size:.82rem;color:var(--ink-soft)}
+
+/* Hero 右侧装饰卡（诗句轮播） */
+.hero-card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow);padding:30px 28px;min-height:300px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero-card::before{content:"「";position:absolute;top:6px;left:18px;font-family:var(--serif);font-size:4rem;color:rgba(176,58,46,.18);line-height:1}
+.quote-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.quote-text{font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.5;font-weight:600}
+.quote-author{color:var(--ink-soft);font-size:.95rem;text-align:right}
+.quote-dots{display:flex;gap:8px;margin-top:18px}
+.quote-dots button{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.3s}
+.quote-dots button.on{background:var(--cinnabar);width:24px;border-radius:99px}
+
+/* ============ 时间轴 ============ */
+.timeline{position:relative}
+.timeline-rail{position:relative;max-width:820px;margin:34px auto 0}
+.timeline-rail::before{content:"";position:absolute;left:20px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--p1),var(--p2),var(--p3),var(--p4));border-radius:2px;opacity:.5}
+.tl-item{position:relative;padding:0 0 34px 60px}
+.tl-dot{position:absolute;left:20px;top:6px;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--c);background:var(--c)}
+.tl-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 26px;box-shadow:var(--shadow);cursor:pointer;transition:.25s;
+}
+.tl-card:hover{border-color:var(--c);transform:translateY(-3px)}
+.tl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tl-head h3{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--c)}
+.tl-years{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-soft);font-size:.95rem;letter-spacing:.05em}
+.tl-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl-tags span{font-size:.78rem;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--c);font-weight:600}
+.tl-body{color:var(--ink-soft);font-size:.96rem;max-height:0;overflow:hidden;transition:max-height .45s ease,opacity .45s ease;opacity:0}
+.tl-item.open .tl-body{max-height:500px;opacity:1;margin-top:14px}
+.tl-body p+p{margin-top:10px}
+.tl-body b{color:var(--ink)}
+.tl-toggle{margin-left:auto;color:var(--c);font-size:.85rem;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:.3em}
+.tl-toggle::after{content:"+";font-size:1.2rem;transition:.3s;line-height:1}
+.tl-item.open .tl-toggle::after{transform:rotate(45deg)}
+
+/* ============ 作家图谱 ============ */
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0 8px}
+.filter-btn{
+  padding:8px 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-soft);font-size:.9rem;transition:.2s;
+}
+.filter-btn:hover{border-color:var(--ink);color:var(--ink)}
+.filter-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search-box{position:relative;margin-left:auto;min-width:220px;flex:0 1 280px}
+.search-box input{
+  width:100%;padding:10px 16px 10px 40px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);font-family:inherit;font-size:.92rem;color:var(--ink);
+}
+.search-box input::placeholder{color:var(--ink-faint)}
+.search-box::before{content:"⌕";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-faint);font-size:1.1rem}
+
+.writers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:22px}
+.writer{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;position:relative;transition:.25s;overflow:hidden;
+}
+.writer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.writer:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--c)}
+.writer .w-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.writer h3{font-family:var(--serif);font-size:1.22rem;font-weight:700}
+.writer .w-years{font-size:.8rem;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.writer .w-school{display:inline-block;margin:8px 0 10px;font-size:.75rem;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);font-weight:600}
+.writer .w-works{font-family:var(--serif);color:var(--ink-soft);font-size:.9rem}
+.writer .w-desc{margin-top:10px;font-size:.86rem;color:var(--ink-soft);line-height:1.6}
+.writer.hidden{display:none}
+
+/* ============ 文学社团 ============ */
+.schools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:34px}
+.school{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;display:flex;flex-direction:column;gap:8px;transition:.25s;
+}
+.school:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold)}
+.school .s-tag{font-size:.72rem;color:var(--cinnabar);letter-spacing:.12em;font-weight:700}
+.school h3{font-family:var(--serif);font-size:1.18rem;font-weight:700}
+.school .s-slogan{color:var(--gold);font-family:var(--serif);font-size:.95rem}
+.school p{font-size:.88rem;color:var(--ink-soft)}
+.school .s-people{font-size:.8rem;color:var(--ink-faint)}
+
+/* ============ 代表作品 ============ */
+.works-band{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:34px}
+.work{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;transition:.25s;position:relative;
+}
+.work:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.work .w-title{font-family:var(--serif);font-size:1.1rem;font-weight:700}
+.work .w-author{font-size:.82rem;color:var(--ink-soft)}
+.work .w-line{margin:10px 0 8px;height:1px;background:var(--line)}
+.work .w-quote{font-size:.85rem;color:var(--ink-soft);font-style:italic;font-family:var(--serif)}
+
+/* ============ 测验 ============ */
+.quiz-card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(24px,4vw,44px);box-shadow:var(--shadow);max-width:760px;margin:34px auto 0;
+}
+.quiz-progress{height:5px;background:var(--paper-deep);border-radius:99px;overflow:hidden;margin-bottom:26px}
+.quiz-progress i{display:block;height:100%;background:var(--cinnabar);border-radius:99px;transition:width .4s ease}
+.quiz-q{font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.5rem);font-weight:700;margin-bottom:20px}
+.quiz-opts{display:grid;gap:10px}
+.quiz-opt{
+  text-align:left;padding:14px 18px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;font-size:.98rem;transition:.2s;
+}
+.quiz-opt:hover{border-color:var(--cinnabar);background:rgba(176,58,46,.04)}
+.quiz-opt.correct{background:rgba(47,93,80,.12);border-color:var(--jade);color:var(--jade);font-weight:600}
+.quiz-opt.wrong{background:rgba(176,58,46,.08);border-color:var(--cinnabar);color:var(--cinnabar)}
+.quiz-opt:disabled{cursor:default;opacity:.9}
+.quiz-feedback{margin-top:16px;font-size:.92rem;color:var(--ink-soft);min-height:1.5em}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px;flex-wrap:wrap}
+.quiz-score{font-family:var(--serif);font-weight:700;font-size:1.1rem}
+.quiz-score b{color:var(--cinnabar);font-size:1.4rem}
+
+/* ============ 页脚 ============ */
+footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-grid h4{font-family:var(--serif);color:#fff;font-size:1.05rem;margin-bottom:14px}
+.foot-grid p,.foot-grid a{color:#b8b0a2;font-size:.9rem}
+.foot-grid li{margin-bottom:8px}
+.foot-grid a:hover{color:#fff}
+.foot-note{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:.8rem;color:#8d857a;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:20px;bottom:20px;z-index:90;
+  width:46px;height:46px;border-radius:50%;background:var(--cinnabar);color:#fff;
+  display:grid;place-items:center;font-size:1.2rem;box-shadow:0 10px 24px -10px rgba(176,58,46,.8);
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* ============ 响应式 ============ */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{min-height:auto}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .nav-links{
+    position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:rgba(247,243,234,.97);border-bottom:1px solid var(--line);
+    padding:10px 18px 18px;display:none;gap:2px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px;font-size:1rem}
+  .nav-toggle{display:flex}
+  .tl-item{padding-left:48px}
+  .timeline-rail::before{left:16px}
+  .tl-dot{left:16px}
+  .search-box{flex-basis:100%;margin-left:0;min-width:0}
+  .filter-bar{gap:8px}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:10px}
+  .foot-grid{grid-template-columns:1fr}
+  .to-top{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 导航 ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="seal">文</span>近代文学图鉴
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#timeline">时间轴</a>
+      <a href="#writers">作家群像</a>
+      <a href="#schools">文学社团</a>
+      <a href="#works">代表作品</a>
+      <a href="#quiz">互动测验</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ Hero ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-badge">跨越 <b>1840 — 1949</b> 的百年文学之旅</span>
+        <h1>风雨如晦，<br><em>文心</em>不死</h1>
+        <p class="lead">从晚清诗界革命的呐喊，到五四新文学的觉醒，再到战争年代的坚韧书写——中国近代文学在百年剧变中，完成了从古典走向现代的壮阔转型。这里是它的作家、社团、作品与思潮。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#timeline">开始探索 ↓</a>
+          <a class="btn btn-ghost" href="#quiz">挑战文学测验</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b data-count="21">0</b><span>位代表作家</span></div>
+          <div class="stat"><b data-count="4">0</b><span>个文学时期</span></div>
+          <div class="stat"><b data-count="8">0</b><span>个重要社团</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="名家名句">
+        <div class="quote-wrap">
+          <p class="quote-text" id="quoteText"></p>
+          <p class="quote-author" id="quoteAuthor"></p>
+        </div>
+        <div class="quote-dots" id="quoteDots"></div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 时间轴 ============ -->
+<section class="section" id="timeline">
+  <div class="wrap">
+    <span class="eyebrow">Timeline</span>
+    <h2 class="section-title">百年文学 · 四个时期</h2>
+    <p class="section-sub">点击任意时期，展开该阶段的时代背景、文学特征与代表人物。近代文学并非断裂，而是一场层层递进的蜕变。</p>
+
+    <div class="timeline-rail" id="timelineRail"></div>
+  </div>
+</section>
+
+<!-- ============ 作家群像 ============ -->
+<section class="section" id="writers" style="background:var(--paper-deep)">
+  <div class="wrap">
+    <span class="eyebrow">Writers</span>
+    <h2 class="section-title">作家群像</h2>
+    <p class="section-sub">按时期筛选、按姓名检索。每一位作家，都是那个时代最敏感的一根神经。</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn on" data-period="all">全部</button>
+      <button class="filter-btn" data-period="晚清">晚清</button>
+      <button class="filter-btn" data-period="五四">五四</button>
+      <button class="filter-btn" data-period="三十年代">三十年代</button>
+      <button class="filter-btn" data-period="四十年代">四十年代</button>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索作家姓名…" aria-label="搜索作家">
+      </div>
+    </div>
+
+    <div class="writers-grid" id="writersGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 文学社团 ============ -->
+<section class="section" id="schools">
+  <div class="wrap">
+    <span class="eyebrow">Societies</span>
+    <h2 class="section-title">文学社团与流派</h2>
+    <p class="section-sub">社团是现代文学的组织形态，流派是文学的审美选择。二者共同勾勒出现代文学多元竞发的格局。</p>
+    <div class="schools-grid" id="schoolsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 代表作品 ============ -->
+<section class="section" id="works" style="background:var(--paper-deep)">
+  <div class="wrap">
+    <span class="eyebrow">Masterpieces</span>
+    <h2 class="section-title">传世经典</h2>
+    <p class="section-sub">一部作品，一个时代。这些文字穿透百年时光，依然震动着今天的读者。</p>
+    <div class="works-band" id="worksGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 互动测验 ============ -->
+<section class="section" id="quiz">
+  <div class="wrap">
+    <span class="eyebrow">Quiz</span>
+    <h2 class="section-title">文学知识小测验</h2>
+    <p class="section-sub">五道题，测一测你对近代文学了解多少。</p>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-progress"><i id="quizBar" style="width:0%"></i></div>
+      <p class="quiz-q" id="quizQ"></p>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <p class="quiz-feedback" id="quizFeedback"></p>
+      <div class="quiz-actions">
+        <span class="quiz-score" id="quizScore"></span>
+        <button class="btn btn-ghost" id="quizRestart" style="display:none">重新挑战</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>关于本站</h4>
+        <p>这是一个关于中国近代文学（1840—1949）的交互式图鉴，梳理晚清、五四、三十年代与四十年代四个时期的作家、社团、作品与思潮，仅供学习与欣赏。</p>
+      </div>
+      <div>
+        <h4>延伸阅读</h4>
+        <ul>
+          <li><a href="https://www.cnki.net" rel="noopener" target="_blank">中国知网 · 学术文献</a></li>
+          <li><a href="https://www.chinawriter.com.cn" rel="noopener" target="_blank">中国作家网</a></li>
+          <li><a href="https://www.nlc.cn" rel="noopener" target="_blank">国家图书馆</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>主要参考</h4>
+        <ul>
+          <li>《中国现代文学三十年》钱理群等</li>
+          <li>《中国近代文学史》</li>
+          <li>《中国新文学大系》</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© <span id="year"></span> 近代文学图鉴 · 内容仅供学习参考</span>
+      <span>以文学之名，向那个时代致敬</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+/* ================= 数据 ================= */
+const PERIODS = [
+  {
+    id:"p1", name:"晚清 · 新旧嬗变", years:"1840 — 1911", color:"var(--p1)",
+    tags:["诗界革命","小说界革命","翻译文学"],
+    bg:"鸦片战争后国门洞开，救亡图存成为时代主题。文学在旧体与新变之间剧烈震荡。",
+    feature:"以梁启超、黄遵宪为代表的诗界革命主张“我手写我口”，小说界革命抬高小说的社会地位；林纾以文言翻译西方小说，开翻译文学先河；晚清四大谴责小说以讽刺之笔暴露官场与社会的黑暗。",
+    people:"龚自珍、梁启超、黄遵宪、李伯元、吴趼人、刘鹗、曾朴、林纾",
+    works:"《己亥杂诗》《少年中国说》《官场现形记》《老残游记》《孽海花》"
+  },
+  {
+    id:"p2", name:"五四 · 文学革命", years:"1917 — 1927", color:"var(--p2)",
+    tags:["白话文运动","人的文学","新诗","问题小说"],
+    bg:"1917年胡适发表《文学改良刍议》、陈独秀发表《文学革命论》，拉开文学革命序幕。",
+    feature:"以白话文取代文言文，确立“人的文学”观念。鲁迅的《狂人日记》是中国第一篇现代白话小说；郭沫若《女神》开浪漫主义新诗先河；文学研究会“为人生”与创造社“为艺术”两大社团并峙，小说、新诗、散文全面革新。",
+    people:"鲁迅、胡适、郭沫若、冰心、郁达夫、徐志摩、闻一多、周作人",
+    works:"《狂人日记》《呐喊》《女神》《繁星》《沉沦》《再别康桥》"
+  },
+  {
+    id:"p3", name:"三十年代 · 多元并进", years:"1927 — 1937", color:"var(--p3)",
+    tags:["左翼文学","京派","海派","现代派"],
+    bg:"大革命失败后，文学阵营分化重组。1930年左联成立，左翼文学成为主导；京派、海派、现代派各展其长。",
+    feature:"茅盾《子夜》以宏阔的社会画卷成为左翼文学巅峰；巴金“激流三部曲”控诉封建家庭；老舍写尽北京市民社会的悲欢；曹禺的《雷雨》《日出》标志着中国现代话剧的成熟；沈从文《边城》构筑诗意的湘西世界。小说、话剧走向成熟。",
+    people:"茅盾、巴金、老舍、曹禺、沈从文、戴望舒、艾青",
+    works:"《子夜》《家》《骆驼祥子》《雷雨》《边城》《雨巷》"
+  },
+  {
+    id:"p4", name:"四十年代 · 战争与新生", years:"1937 — 1949", color:"var(--p4)",
+    tags:["抗战文学","解放区文学","山药蛋派"],
+    bg:"全面抗战爆发，文学汇入民族救亡洪流；解放区文学面向工农兵，走向大众化、民族化。",
+    feature:"艾青以深沉诗句唱出对土地的挚爱；赵树理《小二黑结婚》树立了解放区文学的大众化典范；身处沦陷区的张爱玲以苍凉笔触描摹都市人性；钱钟书《围城》以机智幽默洞穿知识分子的困境。文学在战火中完成了又一次蜕变。",
+    people:"赵树理、张爱玲、钱钟书、孙犁、艾青",
+    works:"《小二黑结婚》《金锁记》《围城》《荷花淀》《我爱这土地》"
+  }
+];
+
+const WRITERS = [
+  {name:"龚自珍",years:"1792—1841",period:"晚清",school:"近代开端",works:"《己亥杂诗》",desc:"“我劝天公重抖擞，不拘一格降人才。”近代思想与文学的先驱。"},
+  {name:"梁启超",years:"1873—1929",period:"晚清",school:"诗界/小说界革命",works:"《少年中国说》",desc:"以如椽巨笔启蒙国民，倡导“诗界革命”与“小说界革命”。"},
+  {name:"黄遵宪",years:"1848—1905",period:"晚清",school:"诗界革命",works:"《人境庐诗草》",desc:"“我手写我口”，诗界革命的旗帜人物，新派诗代表。"},
+  {name:"鲁迅",years:"1881—1936",period:"五四",school:"新文学奠基人",works:"《呐喊》《彷徨》",desc:"中国现代文学之父，以匕首投枪般的文字解剖国民灵魂。"},
+  {name:"胡适",years:"1891—1962",period:"五四",school:"文学革命",works:"《尝试集》",desc:"白话文运动首倡者，发表《文学改良刍议》发新文学先声。"},
+  {name:"郭沫若",years:"1892—1978",period:"五四",school:"创造社",works:"《女神》",desc:"以狂飙突进的激情开创中国现代浪漫主义新诗。"},
+  {name:"冰心",years:"1900—1999",period:"五四",school:"文学研究会",works:"《繁星》《春水》",desc:"“问题小说”与“小诗”运动的代表，母爱、童真与自然的歌者。"},
+  {name:"郁达夫",years:"1896—1945",period:"五四",school:"创造社",works:"《沉沦》",desc:"浪漫主义抒情小说代表，以“自叙传”书写时代的苦闷。"},
+  {name:"徐志摩",years:"1897—1931",period:"五四",school:"新月派",works:"《再别康桥》",desc:"新月派诗人，“轻轻的我走了，正如我轻轻的来”。"},
+  {name:"闻一多",years:"1899—1946",period:"五四",school:"新月派",works:"《红烛》《死水》",desc:"新格律诗理论的倡导者，主张诗歌的“三美”。"},
+  {name:"茅盾",years:"1896—1981",period:"三十年代",school:"左翼文学",works:"《子夜》《春蚕》",desc:"社会剖析派小说的巨匠，以宏阔笔法写都市与农村。"},
+  {name:"巴金",years:"1904—2005",period:"三十年代",school:"左翼文学",works:"《家》《春》《秋》",desc:"“激流三部曲”控诉封建家族，呼唤青春的觉醒与反抗。"},
+  {name:"老舍",years:"1899—1966",period:"三十年代",school:"京味文学",works:"《骆驼祥子》",desc:"北京市民社会的书写者，幽默中含泪，通俗中见深刻。"},
+  {name:"曹禺",years:"1910—1996",period:"三十年代",school:"话剧",works:"《雷雨》《日出》",desc:"中国现代话剧成熟的标志，以严密结构解剖人性与命运。"},
+  {name:"沈从文",years:"1902—1988",period:"三十年代",school:"京派",works:"《边城》",desc:"以诗意的湘西世界，书写人性之美与乡土之思。"},
+  {name:"戴望舒",years:"1905—1950",period:"三十年代",school:"现代派",works:"《雨巷》",desc:"“撑着油纸伞，独自彷徨在悠长、悠长又寂寥的雨巷”。"},
+  {name:"艾青",years:"1910—1996",period:"四十年代",school:"抗战诗歌",works:"《我爱这土地》",desc:"“为什么我的眼里常含泪水？因为我对这土地爱得深沉。”"},
+  {name:"赵树理",years:"1906—1970",period:"四十年代",school:"山药蛋派",works:"《小二黑结婚》",desc:"解放区文学大众化典范，写农民的家长里短与翻身解放。"},
+  {name:"张爱玲",years:"1920—1995",period:"四十年代",school:"海派",works:"《金锁记》《倾城之恋》",desc:"以苍凉笔触描摹都市男女的欲望、算计与人性幽微。"},
+  {name:"钱钟书",years:"1910—1998",period:"四十年代",school:"学者型小说",works:"《围城》",desc:"“城外的人想冲进去，城里的人想逃出来。”机智与讽刺的巅峰。"},
+  {name:"孙犁",years:"1913—2002",period:"四十年代",school:"荷花淀派",works:"《荷花淀》",desc:"以清新隽永的笔调，写冀中水乡人民的抗战生活。"}
+];
+
+const SCHOOLS = [
+  {tag:"1921 成立", name:"文学研究会", slogan:"为人生而艺术", desc:"中国现代文学史上第一个纯文学社团，主张文学“为人生”，倾向现实主义。", people:"周作人 · 沈雁冰 · 郑振铎 · 叶圣陶"},
+  {tag:"1921 成立", name:"创造社", slogan:"为艺术而艺术", desc:"倾向浪漫主义与自我表现，早期标举“为艺术”，后转向革命文学。", people:"郭沫若 · 郁达夫 · 成仿吾 · 张资平"},
+  {tag:"1923 成立", name:"新月社", slogan:"理性节制 · 格律之美", desc:"倡导新格律诗，追求诗歌的“音乐美、绘画美、建筑美”。", people:"徐志摩 · 闻一多 · 梁实秋"},
+  {tag:"1924 成立", name:"语丝社", slogan:"任意而谈 · 无所顾忌", desc:"以散文和小品文著称，形成泼辣幽默的“语丝体”。", people:"鲁迅 · 周作人 · 林语堂"},
+  {tag:"1930 成立", name:"中国左翼作家联盟", slogan:"普罗文学 · 大众化", desc:"简称“左联”，将文学与无产阶级革命相结合，推动左翼文学蓬勃发展。", people:"鲁迅 · 茅盾 · 夏衍 · 冯雪峰"},
+  {tag:"流派", name:"京派", slogan:"文学的独立与审美", desc:"以北平为中心，追求文学的艺术性与古典美，疏离政治。", people:"沈从文 · 废名 · 朱光潜 · 萧乾"},
+  {tag:"流派", name:"海派", slogan:"都市 · 现代 · 摩登", desc:"以上海为中心，书写都市生活与消费文化，追求新奇与先锋。", people:"张爱玲 · 穆时英 · 施蛰存 · 刘呐鸥"},
+  {tag:"流派", name:"山药蛋派", slogan:"土里土气 · 通俗易懂", desc:"解放区大众化文学的典型，语言质朴，贴近农民生活。", people:"赵树理 · 马烽 · 西戎"},
+  {tag:"流派", name:"荷花淀派", slogan:"清新 · 诗意 · 隽永", desc:"以孙犁为代表，笔调清新明净，充满诗情画意。", people:"孙犁 · 刘绍棠 · 从维熙"}
+];
+
+const WORKS = [
+  {title:"《狂人日记》",author:"鲁迅 · 1918",quote:"凡事总须研究，才会明白。"},
+  {title:"《女神》",author:"郭沫若 · 1921",quote:"我为我心爱的人儿，燃到了这般模样！"},
+  {title:"《呐喊》",author:"鲁迅 · 1923",quote:"其实地上本没有路，走的人多了，也便成了路。"},
+  {title:"《子夜》",author:"茅盾 · 1933",quote:"这是子夜，黑暗与黎明的交替时分。"},
+  {title:"《家》",author:"巴金 · 1931",quote:"青春是美丽的东西。"},
+  {title:"《骆驼祥子》",author:"老舍 · 1936",quote:"他以为一直跑，就能跑出这个穷苦的日子。"},
+  {title:"《雷雨》",author:"曹禺 · 1933",quote:"命运对人，总是不肯轻易放过的。"},
+  {title:"《边城》",author:"沈从文 · 1934",quote:"这个人也许永远不回来了，也许明天回来。"},
+  {title:"《金锁记》",author:"张爱玲 · 1943",quote:"三十年前的月亮早已沉了下去。"},
+  {title:"《围城》",author:"钱钟书 · 1947",quote:"城外的人想冲进去，城里的人想逃出来。"},
+  {title:"《小二黑结婚》",author:"赵树理 · 1943",quote:"金旺、兴旺这两个，是村里的一霸。"},
+  {title:"《荷花淀》",author:"孙犁 · 1945",quote:"月亮升起来，院子里凉爽得很。"}
+];
+
+const QUOTES = [
+  {text:"我劝天公重抖擞，不拘一格降人才。",author:"—— 龚自珍《己亥杂诗》"},
+  {text:"其实地上本没有路，走的人多了，也便成了路。",author:"—— 鲁迅《故乡》"},
+  {text:"轻轻的我走了，正如我轻轻的来。",author:"—— 徐志摩《再别康桥》"},
+  {text:"为什么我的眼里常含泪水？因为我对这土地爱得深沉。",author:"—— 艾青《我爱这土地》"},
+  {text:"城外的人想冲进去，城里的人想逃出来。",author:"—— 钱钟书《围城》"}
+];
+
+const QUIZ = [
+  {q:"1918 年发表的我国现代文学史上第一篇白话小说是？",opts:["《阿Q正传》","《狂人日记》","《沉沦》","《女神》"],ans:1,explain:"鲁迅的《狂人日记》发表于 1918 年《新青年》，是中国第一篇现代白话小说。"},
+  {q:"以狂飙突进的激情开创新诗浪漫主义的《女神》作者是？",opts:["徐志摩","闻一多","郭沫若","冰心"],ans:2,explain:"《女神》(1921) 是郭沫若的代表作，被视为中国现代新诗的奠基之作。"},
+  {q:"以诗意湘西书写人性之美的《边城》作者是？",opts:["沈从文","老舍","巴金","茅盾"],ans:0,explain:"沈从文是京派代表作家，《边城》写翠翠与渡口，寄托乡土之思。"},
+  {q:"被誉为“中国现代话剧成熟的标志”的《雷雨》作者是？",opts:["老舍","曹禺","钱钟书","孙犁"],ans:1,explain:"曹禺的《雷雨》(1933) 结构严密、冲突强烈，标志着现代话剧走向成熟。"},
+  {q:"下列哪一部不属于“晚清四大谴责小说”？",opts:["《官场现形记》","《老残游记》","《孽海花》","《红楼梦》"],ans:3,explain:"晚清四大谴责小说为《官场现形记》《二十年目睹之怪现状》《老残游记》《孽海花》。"}
+];
+
+/* ================= 工具函数 ================= */
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const n = document.createElement(tag); if(cls) n.className = cls; if(html!=null) n.innerHTML = html; return n; };
+
+/* ================= 渲染：时间轴 ================= */
+function renderTimeline(){
+  const rail = $('#timelineRail');
+  PERIODS.forEach(p => {
+    const item = el('div','tl-item reveal');
+    item.style.setProperty('--c', p.color);
+    item.innerHTML = `
+      <span class="tl-dot"></span>
+      <div class="tl-card" role="button" tabindex="0" aria-expanded="false">
+        <div class="tl-head">
+          <h3>${p.name}</h3>
+          <span class="tl-years">${p.years}</span>
+        </div>
+        <div class="tl-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+        <p class="tl-body">
+          <b>时代背景：</b>${p.bg}<br><br>
+          <b>文学特征：</b>${p.feature}<br><br>
+          <b>代表作家：</b>${p.people}<br>
+          <b>代表作品：</b>${p.works}
+        </p>
+        <span class="tl-toggle">展开</span>
+      </div>`;
+    const card = item.querySelector('.tl-card');
+    card.addEventListener('click', ()=> toggleTl(item));
+    card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleTl(item);} });
+    rail.appendChild(item);
+  });
+}
+function toggleTl(item){
+  const open = item.classList.toggle('open');
+  item.querySelector('.tl-card').setAttribute('aria-expanded', open);
+  item.querySelector('.tl-toggle').textContent = open ? '收起' : '展开';
+}
+
+/* ================= 渲染：作家 ================= */
+const periodColor = {晚清:'var(--p1)',五四:'var(--p2)',三十年代:'var(--p3)',四十年代:'var(--p4)'};
+let currentFilter = 'all';
+let currentQuery = '';
+
+function renderWriters(){
+  const grid = $('#writersGrid');
+  grid.innerHTML = '';
+  WRITERS.filter(w =>
+    (currentFilter==='all' || w.period===currentFilter) &&
+    (currentQuery==='' || w.name.includes(currentQuery) || w.works.includes(currentQuery) || w.school.includes(currentQuery))
+  ).forEach(w => {
+    const card = el('div','writer reveal');
+    card.style.setProperty('--c', periodColor[w.period]);
+    card.innerHTML = `
+      <div class="w-top"><h3>${w.name}</h3><span class="w-years">${w.years}</span></div>
+      <span class="w-school">${w.school}</span>
+      <div class="w-works">${w.works}</div>
+      <p class="w-desc">${w.desc}</p>`;
+    grid.appendChild(card);
+  });
+  if(grid.children.length===0){
+    grid.appendChild(el('p','', '没有找到匹配的作家，试试其他关键词。'));
+  }
+  observeReveals();
+}
+
+/* ================= 渲染：社团 / 作品 ================= */
+function renderSchools(){
+  const grid = $('#schoolsGrid');
+  SCHOOLS.forEach(s => {
+    grid.appendChild(el('div','school reveal', `
+      <span class="s-tag">${s.tag}</span>
+      <h3>${s.name}</h3>
+      <div class="s-slogan">${s.slogan}</div>
+      <p>${s.desc}</p>
+      <div class="s-people">${s.people}</div>`));
+  });
+}
+function renderWorks(){
+  const grid = $('#worksGrid');
+  WORKS.forEach(w => {
+    grid.appendChild(el('div','work reveal', `
+      <div class="w-title">${w.title}</div>
+      <div class="w-author">${w.author}</div>
+      <div class="w-line"></div>
+      <div class="w-quote">${w.quote}</div>`));
+  });
+}
+
+/* ================= 名言轮播 ================= */
+let quoteIdx = 0, quoteTimer;
+function renderQuote(){
+  $('#quoteText').textContent = QUOTES[quoteIdx].text;
+  $('#quoteAuthor').textContent = QUOTES[quoteIdx].author;
+  const dots = $('#quoteDots'); dots.innerHTML = '';
+  QUOTES.forEach((_,i)=>{
+    const b = el('button','', '·'); b.setAttribute('aria-label','第'+(i+1)+'句');
+    if(i===quoteIdx) b.classList.add('on');
+    b.addEventListener('click', ()=>{ quoteIdx=i; renderQuote(); restartQuote(); });
+    dots.appendChild(b);
+  });
+}
+function restartQuote(){ clearInterval(quoteTimer); quoteTimer = setInterval(()=>{ quoteIdx=(quoteIdx+1)%QUOTES.length; renderQuote(); }, 5000); }
+
+/* ================= 测验 ================= */
+let qIdx = 0, score = 0, answered = false;
+function renderQuiz(){
+  answered = false;
+  const q = QUIZ[qIdx];
+  $('#quizBar').style.width = ((qIdx)/QUIZ.length*100)+'%';
+  $('#quizQ').textContent = `第 ${qIdx+1} / ${QUIZ.length} 题　·　${q.q}`;
+  $('#quizFeedback').textContent = '';
+  $('#quizScore').innerHTML = qIdx===0 ? '' : `已答对 <b>${score}</b> 题`;
+  const opts = $('#quizOpts'); opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b = el('button','quiz-opt', o);
+    b.addEventListener('click', ()=> answer(i));
+    opts.appendChild(b);
+  });
+  $('#quizRestart').style.display='none';
+}
+function answer(i){
+  if(answered) return;
+  answered = true;
+  const q = QUIZ[qIdx];
+  const buttons = [...$('#quizOpts').children];
+  buttons.forEach((b,idx)=>{
+    b.disabled = true;
+    if(idx===q.ans) b.classList.add('correct');
+    else if(idx===i) b.classList.add('wrong');
+  });
+  const ok = i===q.ans;
+  if(ok) score++;
+  $('#quizFeedback').textContent = (ok?'✓ 回答正确！':'✗ 回答错误。') + ' ' + q.explain;
+  $('#quizBar').style.width = ((qIdx+1)/QUIZ.length*100)+'%';
+  $('#quizScore').innerHTML = `已答对 <b>${score}</b> / ${qIdx+1} 题`;
+  setTimeout(()=>{
+    qIdx++;
+    if(qIdx < QUIZ.length){ renderQuiz(); }
+    else {
+      $('#quizQ').textContent = '测验完成！';
+      $('#quizOpts').innerHTML='';
+      const pct = score/QUIZ.length;
+      const comment = pct===1?'满分！你是近代文学通！':pct>=0.6?'很不错，继续精进！':'不妨再回上方逛逛，温故知新。';
+      $('#quizFeedback').innerHTML = `你答对了 <b style="font-size:1.6rem;color:var(--cinnabar)">${score}</b> / ${QUIZ.length} 题。<br>${comment}`;
+      $('#quizScore').innerHTML='';
+      $('#quizBar').style.width='100%';
+      $('#quizRestart').style.display='inline-flex';
+    }
+  }, 1400);
+}
+
+/* ================= 动画 / 交互 ================= */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+function observeReveals(){ document.querySelectorAll('.reveal:not(.in)').forEach(n=>io.observe(n)); }
+
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target = +el.dataset.count, dur = 1200, t0 = performance.now();
+    function tick(t){
+      const p = Math.min((t-t0)/dur,1), ease = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(target*ease);
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ================= 事件绑定 ================= */
+$('#navToggle').addEventListener('click', ()=>{
+  const open = $('#navLinks').classList.toggle('open');
+  $('#navToggle').classList.toggle('open', open);
+  $('#navToggle').setAttribute('aria-expanded', open);
+});
+$('#navLinks').addEventListener('click', e=>{
+  if(e.target.tagName==='A'){ $('#navLinks').classList.remove('open'); $('#navToggle').classList.remove('open'); }
+});
+
+// 导航高亮
+const sections = [...document.querySelectorAll('section[id], header[id]')];
+const navLinks = [...document.querySelectorAll('.nav-links a')];
+const navObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id));
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+sections.forEach(s=>navObs.observe(s));
+
+// 顶部导航阴影 + 回到顶部
+const nav = $('#nav'), toTop = $('#toTop');
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('scrolled', window.scrollY>10);
+  toTop.classList.toggle('show', window.scrollY>600);
+},{passive:true});
+toTop.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+// 作家筛选 / 搜索
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    currentFilter = btn.dataset.period;
+    renderWriters();
+  });
+});
+$('#searchInput').addEventListener('input', e=>{
+  currentQuery = e.target.value.trim();
+  renderWriters();
+});
+
+$('#quizRestart').addEventListener('click', ()=>{ qIdx=0; score=0; renderQuiz(); });
+
+/* ================= 初始化 ================= */
+$('#year').textContent = new Date().getFullYear();
+renderTimeline();
+renderWriters();
+renderSchools();
+renderWorks();
+renderQuote(); restartQuote();
+renderQuiz();
+observeReveals();
+setTimeout(animateCounters, 400);
+</script>
+</body>
+</html>
