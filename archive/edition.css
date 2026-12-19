@@ -1,3 +1,4 @@
+@font-face{font-family:"Edition Sans";src:url("nav.woff2") format("woff2");font-weight:500 600;font-display:swap}
 /* 近现代卷 · 松墨、朱砂与浅金 */
 :root{--paper:#faf7ef;--paper-deep:#eee8da;--ink:#192f2c;--pine:#173f38;--ink-soft:#4c5951;--cinnabar:#993e2d;--cinnabar-dark:#793424;--line:#304b412e;--gold:#aa8349;--radius:12px}
 body{isolation:isolate}
@@ -65,3 +66,11 @@ html.quiet *,html.quiet *::before,html.quiet *::after,html.quiet{animation:none!
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#motion{display:none}}
 body::before{mask-image:linear-gradient(black 55%,transparent 97%)}
 @media(max-width:780px){footer .foot-note span:last-child{display:inline;font-size:11px}footer .foot-note{align-items:center}}
+
+/* 页眉的中文字形来自 Noto Sans SC，许可见 OFL.txt */
+.nav .brand,.nav-links a,.nav .find,.folioHead{font-family:"Edition Sans",var(--sans);font-weight:500;letter-spacing:.045em}
+.nav .brand,.nav-links a.active,.folioHead span:first-child{font-weight:600}
+.nav .brand{letter-spacing:.075em}
+.folioHead{letter-spacing:.09em}
+@media(min-width:1051px),(max-width:780px){.nav-links a,.nav .find{font-size:15px}}
+@media(min-width:781px) and (max-width:960px){.nav-links a{padding-inline:5px;letter-spacing:.02em}}
