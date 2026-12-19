@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 550">
+<title>荷花淀 · 孙犁作品题图</title>
+<defs>
+ <linearGradient id="river" x2="0" y2="1"><stop stop-color="#ece5cf"/><stop offset="1" stop-color="#91a99c"/></linearGradient>
+ <path id="petal" d="M0 0Q-54-44 0-131Q54-44 0 0" fill="#fcf2de" stroke="#906758" stroke-width="2"/>
+ <pattern id="water" width="180" height="30" patternUnits="userSpaceOnUse"><path d="M5 0h100m-18 14h78" stroke="#fff4d9" stroke-width="3"/></pattern>
+</defs>
+<path fill="url(#river)" d="M0 0h480v550H0z"/>
+<circle cx="347" cy="145" r="75" fill="#b95c3f"/>
+<path fill="#45665b" d="M0 248Q130 191 200 233T480 200v55H0Z"/>
+<path fill="url(#water)" d="M0 255h480v295H0z"/>
+<path d="M175 550Q210 439 166 331M375 550Q345 436 428 355" fill="none" stroke="#22483e" stroke-width="6"/>
+<g transform="translate(166 340)"><use href="#petal" transform="rotate(-70)"/><use href="#petal" transform="rotate(70)"/><use href="#petal" transform="rotate(-36)"/><use href="#petal" transform="rotate(36)"/><use href="#petal"/></g>
+<path fill="#214b41" d="M0 436Q88 358 245 450L91 468L252 481Q174 545 0 510ZM480 299Q273 278 248 391L420 346L280 404Q420 426 480 375Z"/>
+<text x="56" y="129" font-family="serif" font-weight="bold" font-size="58" letter-spacing="8" fill="#1c4037">孙犁</text>
+</svg>

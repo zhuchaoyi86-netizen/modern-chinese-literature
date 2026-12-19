@@ -5,7 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23b03a2e%27/%3E%3Ctext x=%274%27 y=%2725%27 font-size=%2724%27 fill=%27white%27%3E文%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="中国近代文学（1840—1949）交互式网页：晚清、五四、三十年代、四十年代四个时期的作家、社团、代表作品与文学思潮，含时间轴、作家检索、文学社团图谱与互动测验。">
-<meta name="theme-color" content="#2b2620">
+<meta name="theme-color" content="#173f38">
 <title>中国近代文学 · 1840—1949 交互式图鉴</title>
 <style>
 /* ============ 设计变量 ============ */
@@ -104,38 +104,7 @@ ul{list-style:none}
 .nav-toggle.open span:nth-child(2){opacity:0}
 .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-/* ============ Hero ============ */
-.hero{
-  position:relative;min-height:100svh;
-  display:flex;align-items:center;
-  padding:110px 0 70px;
-  overflow:hidden;
-  background:
-    radial-gradient(1100px 500px at 85% -10%,rgba(176,58,46,.10),transparent 60%),
-    radial-gradient(900px 500px at -10% 110%,rgba(47,93,80,.12),transparent 60%);
-}
-.hero::before{
-  content:"近代文学";position:absolute;right:-2%;bottom:2%;
-  font-family:var(--serif);font-size:clamp(6rem,20vw,16rem);
-  color:rgba(43,38,32,.045);font-weight:900;line-height:1;white-space:nowrap;
-  pointer-events:none;user-select:none;
-}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:center;position:relative;z-index:1}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:.5em;
-  padding:7px 16px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(255,253,248,.7);font-size:.85rem;color:var(--ink-soft);
-}
-.hero-badge b{color:var(--cinnabar);font-weight:700}
-.hero h1{
-  font-family:var(--serif);font-weight:900;
-  font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.12;
-  margin:.4em 0 .3em;letter-spacing:.02em;
-}
-.hero h1 em{font-style:normal;color:var(--cinnabar);position:relative;white-space:nowrap}
-.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.18em;background:rgba(176,58,46,.18);z-index:-1}
-.hero p.lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--ink-soft);max-width:34em}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
 .btn{
   display:inline-flex;align-items:center;gap:.5em;
   padding:12px 24px;border-radius:10px;font-weight:600;font-size:.98rem;
@@ -147,25 +116,6 @@ ul{list-style:none}
 .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px);text-decoration:none}
 
 /* Hero 统计卡 */
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
-.stat b{display:block;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);color:var(--cinnabar);line-height:1}
-.stat span{font-size:.82rem;color:var(--ink-soft)}
-
-/* Hero 右侧装饰卡（诗句轮播） */
-.hero-card{
-  position:relative;background:var(--card);border:1px solid var(--line);
-  border-radius:20px;box-shadow:var(--shadow);padding:30px 28px;min-height:300px;
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.hero-card::before{content:"「";position:absolute;top:6px;left:18px;font-family:var(--serif);font-size:4rem;color:rgba(176,58,46,.18);line-height:1}
-.quote-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.quote-text{font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.5;font-weight:600}
-.quote-author{color:var(--ink-soft);font-size:.95rem;text-align:right}
-.quote-dots{display:flex;gap:8px;margin-top:18px}
-.quote-dots button{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.3s}
-.quote-dots button.on{background:var(--cinnabar);width:24px;border-radius:99px}
-
 /* ============ 时间轴 ============ */
 .timeline{position:relative}
 .timeline-rail{position:relative;max-width:820px;margin:34px auto 0}
@@ -182,13 +132,7 @@ ul{list-style:none}
 .tl-years{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-soft);font-size:.95rem;letter-spacing:.05em}
 .tl-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .tl-tags span{font-size:.78rem;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--c);font-weight:600}
-.tl-body{color:var(--ink-soft);font-size:.96rem;max-height:0;overflow:hidden;transition:max-height .45s ease,opacity .45s ease;opacity:0}
-.tl-item.open .tl-body{max-height:500px;opacity:1;margin-top:14px}
-.tl-body p+p{margin-top:10px}
-.tl-body b{color:var(--ink)}
 .tl-toggle{margin-left:auto;color:var(--c);font-size:.85rem;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:.3em}
-.tl-toggle::after{content:"+";font-size:1.2rem;transition:.3s;line-height:1}
-.tl-item.open .tl-toggle::after{transform:rotate(45deg)}
 
 /* ============ 作家图谱 ============ */
 .filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0 8px}
@@ -205,46 +149,6 @@ ul{list-style:none}
 }
 .search-box input::placeholder{color:var(--ink-faint)}
 .search-box::before{content:"⌕";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-faint);font-size:1.1rem}
-
-.writers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:22px}
-.writer{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px;position:relative;transition:.25s;overflow:hidden;
-}
-.writer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
-.writer:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--c)}
-.writer .w-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.writer h3{font-family:var(--serif);font-size:1.22rem;font-weight:700}
-.writer .w-years{font-size:.8rem;color:var(--ink-faint);font-variant-numeric:tabular-nums}
-.writer .w-school{display:inline-block;margin:8px 0 10px;font-size:.75rem;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);font-weight:600}
-.writer .w-works{font-family:var(--serif);color:var(--ink-soft);font-size:.9rem}
-.writer .w-desc{margin-top:10px;font-size:.86rem;color:var(--ink-soft);line-height:1.6}
-.writer.hidden{display:none}
-
-/* ============ 文学社团 ============ */
-.schools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:34px}
-.school{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:22px;display:flex;flex-direction:column;gap:8px;transition:.25s;
-}
-.school:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold)}
-.school .s-tag{font-size:.72rem;color:var(--cinnabar);letter-spacing:.12em;font-weight:700}
-.school h3{font-family:var(--serif);font-size:1.18rem;font-weight:700}
-.school .s-slogan{color:var(--gold);font-family:var(--serif);font-size:.95rem}
-.school p{font-size:.88rem;color:var(--ink-soft)}
-.school .s-people{font-size:.8rem;color:var(--ink-faint)}
-
-/* ============ 代表作品 ============ */
-.works-band{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:34px}
-.work{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px 20px;transition:.25s;position:relative;
-}
-.work:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.work .w-title{font-family:var(--serif);font-size:1.1rem;font-weight:700}
-.work .w-author{font-size:.82rem;color:var(--ink-soft)}
-.work .w-line{margin:10px 0 8px;height:1px;background:var(--line)}
-.work .w-quote{font-size:.85rem;color:var(--ink-soft);font-style:italic;font-family:var(--serif)}
 
 /* ============ 测验 ============ */
 .quiz-card{
@@ -289,9 +193,8 @@ footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
 
 /* ============ 响应式 ============ */
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-card{min-height:auto}
-  .hero-stats{grid-template-columns:repeat(3,1fr)}
+
+
   .foot-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
@@ -308,7 +211,7 @@ footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
   .tl-dot{left:16px}
   .search-box{flex-basis:100%;margin-left:0;min-width:0}
   .filter-bar{gap:8px}
-  .hero-stats{grid-template-columns:1fr 1fr;gap:10px}
+
   .foot-grid{grid-template-columns:1fr}
   .to-top{right:14px;bottom:14px}
 }
@@ -316,7 +219,659 @@ footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+:root{--paper:#faf8f1;--paper-deep:#f1eee4;--ink:#1a2d2a;--ink-soft:#505b54;--cinnabar:#aa3525;--radius:5px;--maxw:1280px;--shadow:none}
+html{scroll-padding-top:72px}
+.nav{background:#faf8f1f7}
+.brand{font-size:20px;letter-spacing:.06em}
+.brand .seal{border-radius:3px;font-size:23px;border:2px solid var(--cinnabar);box-shadow:inset 0 0 0 1px #fffbdd;transform:rotate(-4deg)}
+.nav-inner{height:72px}
+.nav-links a{font-size:15px;padding:9px 15px}
+.nav-links a.active{box-shadow:inset 0 -2px var(--cinnabar);border-radius:0}
+.find{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink);padding:8px}
+.hero{position:relative;overflow:hidden;background:#f2eddf;margin-top:72px;border-bottom:1px solid var(--line)}
+#river{position:absolute;right:0;bottom:0;height:100%;width:64%;object-fit:cover;object-position:62% 60%;mask-image:linear-gradient(90deg,transparent,#000 36%)}
+.hero .wrap{position:relative;padding-block:clamp(64px,6.8vw,102px);pointer-events:none}
+.hero .wrap>*{pointer-events:auto;width:fit-content}
+.dates{display:flex;align-items:center;gap:17px;font:600 21px Georgia,serif;letter-spacing:.15em;color:var(--cinnabar)}
+.dates:before{content:"";height:2px;width:44px;background:currentColor}
+.hero h1{font:900 clamp(42px,5.55vw,84px)/1.25 var(--serif);letter-spacing:.045em;margin:20px 0}
+.lead{font:500 clamp(16px,1.32vw,20px)/1.95 var(--serif);letter-spacing:.04em;color:#394641}
+.hero-cta{display:flex;gap:16px;margin-top:34px}
+.btn{border-radius:4px;box-shadow:none;gap:16px;align-items:center;padding:11px 23px;font-size:15px}
+.btn-ghost{background:transparent;border-color:#918e7e}
+.section{padding:64px 0}
+.section-title{font-size:34px;letter-spacing:.06em}
+.section-sub{font-size:15px}
+.eyebrow{font:600 12px Georgia;letter-spacing:.22em}
+#timeline{padding-top:48px}
+.chapter{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chapter h2{margin:0}
+.chapter small{color:var(--ink-soft);font-size:14px}
+.chapter h2 span{font:14px Georgia;letter-spacing:.18em;color:var(--cinnabar);margin-left:16px}
+.timeline-rail{display:grid;grid-template-columns:repeat(4,1fr);max-width:none;margin-top:30px;align-items:start}
+.timeline-rail:before{display:none}
+.tl-item{padding:0;border-top:1px solid #b7b4a7}
+.tl-dot{left:7px;top:-1px;transform:translate(-50%,-50%);width:12px;height:12px;border-width:2px}
+.tl-card,.tl-card:hover{background:none;border:0;transform:none;padding:23px 16px 0 0}
+.tl-head{flex-direction:column-reverse;gap:10px}
+.tl-years{font:normal clamp(21px,2.1vw,30px) Georgia;color:var(--c);letter-spacing:.04em}
+.tl-head h3{font-size:clamp(17px,1.45vw,22px);color:var(--ink)}
+.tl-card:hover h3{color:var(--c)}
+.tl-tags{gap:0;color:var(--ink-soft);margin:7px 0}
+.tl-tags span{background:none;color:inherit;padding:0;font-size:13px;font-weight:400}
+.tl-tags span+span:before{content:' / ';white-space:pre;color:#afa994}
+.tl-toggle{padding:6px 0}
+.quoteband{background:#233d38;color:var(--paper);padding:35px 0;text-align:center}
+.quote-text{font:600 21px/1.8 var(--serif)}
+.quote-author{margin-top:10px;font-size:14px}
+.quote-dots{display:flex;justify-content:center;margin-top:12px}
+.quote-dots button{width:28px;height:28px;font-size:0}
+.quote-dots button:after{content:'';display:block;width:7px;height:7px;border-radius:50%;background:#ffffff66;margin:auto}
+.quote-dots button.on:after{background:white}
+#quizNext[hidden]{display:none}
+@media(min-width:1500px){
+ #river{width:960px;right:calc(50% - 750px);mask-image:linear-gradient(90deg,transparent,#000 36%,#000 84%,transparent)}
+}
+@media(max-width:960px){
+ .nav-links a{padding:8px;font-size:14px}
+ .find span{display:none}
+ .timeline-rail{grid-template-columns:repeat(2,1fr);row-gap:30px}
+ .hero .wrap{padding-block:55px}
+}
+@media(max-width:780px){
+ .nav-inner{height:64px;gap:6px}
+ .brand{font-size:17px}
+ .nav-toggle{display:flex}
+ .nav-links{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--paper);padding:10px 18px 18px;display:none}
+ .nav-links.open{display:flex}
+ .nav-links a{padding:11px}
+ .find{margin-left:auto}
+ .hero{margin-top:64px;display:flex;flex-direction:column-reverse}
+ .hero .wrap{width:100%;padding-block:40px 0}
+ #river{position:relative;width:100%;height:auto;mask-image:linear-gradient(transparent,black 19%);margin-top:-10px;pointer-events:none}
+ .hero h1{font-size:clamp(36px,10vw,58px);margin:15px 0}
+ .lead{font-size:clamp(13px,3.65vw,17px)}
+ .dates{font-size:17px}
+ .hero-cta{margin-top:20px;gap:10px}
+ .btn{font-size:14px;padding:10px 15px;gap:9px}
+ .section,#timeline{padding:36px 0}
+ .section-title{font-size:26px}
+ .chapter small{display:none}
+ .chapter h2 span{font-size:11px}
+ .tl-tags{display:none}
+ .tl-head h3{font-size:16px}
+ .tl-card{padding:17px 4px 0 0}
+ .tl-years{font-size:18px}
+ .filter-btn{padding:6px 10px}
+}
+
+#writers{background:#f8f6ee;border-block:1px solid var(--line)}
+.filter-bar{gap:26px;border-bottom:1px solid #b8b9af;margin:24px 0 32px}
+#writers .filter-btn{font-size:15px;padding:16px 0;border:0;background:none;color:var(--ink-soft);border-radius:0}
+#writers .filter-btn.on{color:var(--cinnabar);box-shadow:0 2px var(--cinnabar);font-weight:bold}
+.search-box input{background:none;border:0}
+.writers-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.writer{text-align:left;display:block;align-self:start}
+.portrait{display:block;background:#d9d4c9;position:relative;aspect-ratio:1/1.09;overflow:hidden}
+.writer img,.profile img,.mini img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.14) contrast(1.04);transition:transform .55s}
+.enter{position:absolute;inset:auto 0 0;padding:36px 18px 14px;background:linear-gradient(transparent,#142620d9);color:white;opacity:0;transition:.25s}
+.writer:is(:hover,:focus-visible) img{transform:scale(1.045)}
+.writer:is(:hover,:focus-visible) .enter{opacity:1}
+.caption,.school,.work,.library,.toolbar{display:flex;align-items:center;gap:12px}
+.caption{margin:13px 0 5px}
+.caption strong,.school strong,.work strong{font:700 25px/1.5 var(--serif);letter-spacing:.04em}
+.caption small,.life{font:15px Georgia;color:var(--ink-soft)}
+.writer i,.school i{margin-left:auto;font:20px Georgia;color:var(--cinnabar)}
+.signature,.school small,.work small{display:block;color:var(--ink-soft);font-size:14px}
+#more{display:block;margin:38px auto 0;border-bottom:1px solid;padding:10px 20px}
+#more[hidden],#back[hidden]{display:none}
+.schools-grid,.works-band .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin-top:26px}
+.school,.work{text-align:left;border-bottom:1px solid var(--line);padding:18px 0;gap:16px}
+.mini{width:56px;height:64px;flex-shrink:0}
+.school strong,.work strong{font-size:19px}
+.school:hover,.work:hover,.writer:hover,.related:hover,#more:hover,.filter-btn:hover{color:var(--cinnabar)}
+.library,.toolbar,.work{justify-content:space-between}
+.library{flex-wrap:wrap;font-size:14px}
+.library input{accent-color:var(--cinnabar)}
+.work{width:100%;gap:4px}
+.work em{font:13px var(--sans);white-space:nowrap;color:var(--cinnabar)}
+.work small{padding-left:9px}
+body:has(dialog[open]){overflow:hidden}
+#reader{width:min(850px,94vw);max-height:90dvh;border:0;margin:auto;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+#reader::backdrop{background:#0d1f1ccd;backdrop-filter:blur(5px)}
+.toolbar{position:sticky;top:0;z-index:2;padding:8px 24px;background:var(--paper);border-bottom:1px solid var(--line)}
+.toolbar button{font-size:15px;min-height:42px;padding:0 10px}
+#closeReader{margin-left:auto;font-size:27px}
+#page{padding:30px clamp(18px,4vw,54px) 50px}
+.profile{display:grid;grid-template-columns:32% 1fr;gap:32px}
+.profile img{height:auto;max-height:360px}
+#page h2{font:700 clamp(28px,4vw,42px)/1.4 var(--serif);margin:8px 0}
+#page h3{font:700 18px var(--serif);margin:24px 0 10px}
+#page p{line-height:2;font-size:16px}
+#page small{display:block;font-size:12px;margin-top:8px}
+#page .members{font-size:14px;color:var(--ink-soft);margin-top:15px}
+.crit{border-left:3px solid var(--cinnabar);background:var(--paper-deep);padding:18px 24px;margin:26px 0}
+#page .crit h3{margin-top:0;color:var(--cinnabar)}
+#page .crit p,#page .poem{font:18px/2 var(--serif);white-space:pre-line}
+.related{margin:0 18px 6px 0;color:var(--cinnabar);font-size:15px;border-bottom:1px solid}
+.reading{margin-top:22px;display:grid;justify-items:start;gap:12px}
+.reading a:first-of-type{background:var(--ink);color:white;padding:12px 18px}
+#page .reading p{font-size:14px;color:var(--ink-soft)}
+@media(max-width:1040px){
+ .writers-grid,.schools-grid,.works-band .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filter-bar{gap:15px}
+}
+@media(max-width:680px){
+ .filter-bar{gap:0;justify-content:space-between;margin:10px 0 22px}
+ .search-box{order:-1;flex:1 0 100%;background:#fff9}
+ #writers .filter-btn{font-size:14px;padding:12px 0}
+ .writers-grid{gap:24px 14px}
+ .caption{gap:6px;flex-wrap:wrap;margin:9px 0 3px}
+ .caption strong{font-size:20px}
+ .caption small{font-size:12px}
+ .signature{font-size:12px;line-height:1.6}
+ .writer i{display:none}
+ .schools-grid,.works-band .shelf{grid-template-columns:1fr}
+ .profile{display:block}
+ .profile img{width:140px;height:165px}
+ .profile>div:first-child{margin-bottom:18px}
+ #reader{width:100%;max-width:100%;max-height:96dvh}
+ #page{padding-top:16px}
+ .toolbar{padding:4px 10px}
+ .crit{padding:15px}
+ .school,.work{padding:12px 0}
+ .work strong{font-size:17px}
+}
+/* 文学专题 */
+#timelineRail{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 0;gap:0}
+.eraTab{font:600 19px var(--serif);text-align:left;padding:14px 8px;border-top:1px solid var(--line)}
+.eraTab small{display:block;font:16px Georgia;margin-bottom:8px}
+.eraTab[aria-pressed=true],.eraTab:hover{color:var(--cinnabar);border-color:currentColor;box-shadow:inset 0 2px}
+#eraSpot,.study{background:#183b36;color:#fff9eb}
+#eraSpot{display:grid;grid-template-columns:22% 48% 30%;min-height:305px}
+.eraImage{position:relative;overflow:hidden}
+.eraImage img{position:absolute;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.2)}
+.eraText{padding:clamp(22px,3vw,46px);align-self:center}
+.eraText h3{font:700 clamp(24px,2.2vw,36px)/1.4 var(--serif);margin:12px 0}
+.eraText small,.study small{letter-spacing:.12em;color:#e8c997}
+.eraText p{font-size:15px;color:#e3e6da}
+.eraLink{color:#ffdfae;margin-top:18px;border-bottom:1px solid;padding:4px 0;font-size:15px}
+.duo{align-self:center;padding:28px 28px 28px 0}
+.duo .shelf{display:flex;gap:0;justify-content:center}
+.duo .work{width:52%;transform:rotate(-10deg)}
+.duo .work+ .work{transform:rotate(9deg) translate(-10%,7%)}
+.duo .work>small{display:none}
+.milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0;font-size:14px}
+.milestones div{border-top:1px solid var(--cinnabar)}
+.milestones b{display:block;color:var(--cinnabar);font:30px Georgia;margin:8px 0}
+.study{padding:24px;margin:24px 0}
+#page .study h3{margin:9px 0;font-size:22px}
+.study .related,.study .related:hover{color:#ffdfae;margin-top:16px}
+#reader{width:min(960px,96vw)}
+#page .profile img{max-height:410px}
+#page .profile .life{margin-top:12px}
+#page .bookIntro{display:grid;grid-template-columns:28% 1fr;gap:32px;align-items:center;margin-bottom:30px}
+.library,.turn{display:flex;align-items:center;flex-wrap:wrap;gap:16px;justify-content:flex-start}
+.library{margin:24px 0;padding-block:16px;border-block:1px solid var(--line)}
+.library input[type=search],.library select{border:1px solid #bcb9ab;color:var(--ink);background:var(--paper);padding:10px 14px;font:15px var(--sans);border-radius:3px}
+.library input[type=search]{width:240px;max-width:100%}
+.turn{margin-left:auto;gap:10px}
+.turn button{border:1px solid #bcb9ab;border-radius:50%;width:38px;height:38px;font-size:20px}
+.turn button:disabled{opacity:.32;cursor:default}
+.turn button:enabled:hover{color:white;background:var(--ink)}
+#worksGrid .shelf,#page .shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 3%;margin-top:24px}
+#page .shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shelf .work{display:block;padding:0;border:none;text-align:center}
+.work>small{font:13px var(--sans);color:var(--ink-soft);margin-top:15px}
+.cover{display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;position:relative;width:100%;aspect-ratio: .714;background:var(--cloth);color:#fff1ce;padding:12% 9% 0 13%;box-shadow:1px 2px #d5c8a9,2px 4px #f5ebd6,3px 5px #ab9c80,4px 11px 16px #35241030;overflow:hidden;text-align:left;container-type:inline-size;transition:transform .3s;border-radius:2px 4px 4px 2px}
+.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0003,transparent 2%,#ffffff16 4%,#0003 6%,transparent 8%),repeating-linear-gradient(25deg,#fff0 0 2px,#fff1 3px)}
+.cover svg{position:absolute;bottom:0;left:0;width:100%;z-index:-1}
+.cover b{font:700 21cqw/1.22 var(--serif);margin:12% 0 7%;letter-spacing:.04em}
+.cover small,.cover span{padding:0;color:inherit;font:500 8cqw var(--sans);letter-spacing:.12em}
+.cover span{font:600 10cqw var(--serif)}
+.work:is(:hover,:focus-visible) .cover{transform:translateY(-8px) rotate(-2deg)}
+.empty{padding:40px 0}
+#quizCard{padding:0;border:0;max-width:none;background:transparent;margin-top:26px}
+.playMenu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.playMenu button{position:relative;isolation:isolate;text-align:left;overflow:hidden;padding:24px;color:#fff8e7;background:#173e39;transition:transform .3s}
+.playMenu button:nth-child(2){background:#863b2e}
+.playMenu button:nth-child(3){background:#394065}
+.playMenu button:nth-child(4){background:#705231}
+.playMenu button:before{content:'';position:absolute;z-index:-1;inset:-55% -48% 36% 22%;border-radius:50%;background:repeating-radial-gradient(circle,#ffefc756 0 1px,transparent 2px 7px)}
+.playMenu button:hover{transform:translateY(-5px)}
+.playMenu strong{display:block;font:700 25px var(--serif);margin:84px 0 10px}
+.playMenu span{font-size:13px}
+.quizTop{display:flex;justify-content:space-between;padding:10px 0}
+.challenge{display:flex;gap:5%;align-items:flex-start}
+.challenge>div:last-child{flex:1}
+.clue{width:21%;max-width:220px}
+.clue img{width:100%;max-height:320px;object-fit:cover;filter:grayscale(1)}
+.quiz-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quiz-opt{display:flex;align-items:center;gap:14px;border-radius:4px;min-height:68px}
+.quiz-opt b{font:18px Georgia;color:var(--cinnabar)}
+.quiz-opt.picked:not(.wrong,.correct){background:#eedcc1}
+#quizFeedback:not(:empty),#undo{margin:16px 0}
+.results{padding:30px;text-align:center;background:var(--paper-deep)}
+.results h3{font:54px Georgia}
+.results button{margin:18px 4px 0}
+@media(max-width:1000px){
+ #worksGrid .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #eraSpot{grid-template-columns:32% 68%}
+ .duo{display:none}
+ .eraTab{font-size:16px}
+ .playMenu{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+ #timelineRail{grid-template-columns:1fr 1fr}
+ .eraTab{font-size:15px}
+ .eraTab small{font-size:14px}
+ #eraSpot{display:block;position:relative;isolation:isolate}
+ .eraImage{position:absolute;inset:0 0 0 36%;z-index:-1;opacity:.32;mask-image:linear-gradient(90deg,transparent,black)}
+ .eraText p{color:white}
+ .eraText h3{font-size:22px}
+ #worksGrid .shelf,#page .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 7%}
+ .library{gap:12px;font-size:13px}
+ .library{display:grid;grid-template-columns:1fr 1fr}
+ .library input[type=search]{width:100%;min-width:0}
+ .library select{min-width:0}
+ .turn{grid-column:1/-1}
+ .turn{margin:0 auto;justify-content:center;width:100%}
+ .challenge{display:block}
+ .clue{width:105px;margin:0 auto 18px}
+ .clue img{height:135px}
+ .playMenu{gap:10px}
+ .playMenu button{padding:15px}
+ .playMenu strong{font-size:18px;margin-top:48px}
+ .quiz-opts{grid-template-columns:1fr}
+ .quiz-opt{padding:10px;min-height:44px}
+ .milestones{grid-template-columns:1fr;gap:8px}
+ .milestones b{display:inline-block;margin-right:12px;font-size:20px}
+ #page .bookIntro{gap:14px;grid-template-columns:32% 1fr}
+ #page .bookIntro h2{font-size:22px}
+ .study{padding:18px}
+}
+:root{--paper:#f8f5eb;--paper-deep:#eee9da;--ink:#252820;--cinnabar:#973423}
+.nav{background:#f8f5ebfa;border-bottom:3px double #393a30}
+.brand{font-size:21px;letter-spacing:.13em}
+.nav-links a{font-size:14px;padding-inline:11px}
+.hero{display:block;background:var(--paper);border:none}
+.hero .wrap{padding-block:22px 0;pointer-events:auto}
+.hero .wrap>*{width:100%}
+.folioHead,.credit,.atlasTools,.yearHead,.readControls,.ends,.readLink{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.folioHead{font:13px Georgia,var(--serif);letter-spacing:.18em;border-bottom:1px solid;padding-bottom:11px}
+.folioHead span:first-child{color:var(--cinnabar);font-weight:700}
+.front{display:grid;grid-template-columns:39% 61%;padding:24px 0;border-bottom:4px double}
+.front article{align-self:center;padding-right:8%}
+.front h1{font:900 clamp(42px,5.05vw,72px)/1.26 var(--serif);letter-spacing:.085em;margin:16px 0}
+.front h1 span{display:block}
+.front .lead{font:500 clamp(15px,1.2vw,18px)/1.95 var(--serif)}
+.front .hero-cta{margin-top:21px;gap:12px}
+.front .btn{border-radius:0;padding:11px 18px}
+.front figure{display:flex;flex-direction:column}
+#pressPhoto{position:relative;flex:1;min-height:345px;background:#d2c3aa}
+#pressPhoto img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:42% center;filter:sepia(.22) contrast(1.03)}
+.credit{font:13px var(--serif);padding-top:12px;line-height:1.6}
+.credit a{color:var(--ink-soft)}
+.credit button{font-size:20px;min-width:35px}
+.credit span{white-space:nowrap}
+.credit b{font:14px Georgia;color:var(--cinnabar)}
+#atlas{background:#eee9dc;border-block:1px solid var(--line)}
+.atlasTools{flex-wrap:wrap;margin-bottom:20px}
+.atlasTools select,.readControls select{font:16px var(--serif);padding:8px 18px;color:inherit;background:var(--paper);border:1px solid var(--line)}
+.atlasGrid{display:grid;grid-template-columns:2fr 1fr;gap:4%;align-items:center}
+#plot{background:#c8d8d3;border:4px double #665d45;position:relative}
+#plot:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#47381916 0 1px,transparent 1px 9%),repeating-linear-gradient(0deg,#47381916 0 1px,transparent 1px 14%);pointer-events:none}
+#plot svg{display:block;width:100%}
+#plot text{font:700 23px var(--serif);fill:#25261e;stroke:#f7f0d7;stroke-width:5px;paint-order:stroke}
+#route{font:600 16px/1.7 var(--serif);margin:14px 0}
+.mapFace{display:flex;align-items:center;gap:20px}
+.mapFace img{width:83px;height:98px;object-fit:cover;filter:grayscale(1) sepia(.22)}
+.mapFace h3{font:700 30px var(--serif);margin-bottom:7px}
+#bioMap p,#context p{font:16px/1.95 var(--serif);margin:12px 0}
+#bioMap h4{border-top:1px solid var(--line);padding-top:16px;color:var(--cinnabar)}
+.atlasGrid small,.atlasGrid small a{font-size:12px;color:#5e5c50}
+.yearHead{margin:30px 0 12px;font:700 20px var(--serif)}
+.yearHead small{font:13px var(--sans);color:var(--ink-soft)}
+#years{display:flex;flex-wrap:wrap;gap:5px;border-block:1px solid var(--line);padding-block:9px}
+#years button{padding:8px 15px;font:18px Georgia}
+#years button[aria-pressed=true],#years button:hover{background:var(--cinnabar);color:white}
+#context{display:grid;grid-template-columns:18% 1fr;gap:4%;padding:25px 0 0}
+#context>span{font:clamp(36px,5vw,66px) Georgia;color:var(--cinnabar);border-right:1px solid var(--line)}
+#context small{display:block;font:16px var(--serif);letter-spacing:.2em}
+#context h3{font:700 23px var(--serif)}
+#timeline{padding-bottom:32px}
+#leaf{--sheet:#f8f5eb;color:var(--ink);background:var(--sheet);margin:12px -2%}
+#leaf.dark{--sheet:#202724;color:#e6dec9}
+.dark a{color:#dfbd87}
+.readControls{position:sticky;top:59px;z-index:1;background:var(--sheet);border-block:1px solid #988b6c66;padding:8px 12px;justify-content:flex-end}
+.readControls>:first-child{margin-right:auto}
+.readControls select{background:inherit;max-width:52%}
+.readControls button,.ends button{padding:6px;font-size:15px}
+#paper{max-width:710px;margin:auto;padding:20px 6% 40px}
+#page #paper h3{font:700 1.5em var(--serif);text-align:center}
+#paper small{text-align:center}
+.prose{margin-top:36px}
+#page .prose p{font:1em/2.05 var(--serif);white-space:pre-line;text-align:justify;margin:0 0 .9em;letter-spacing:.03em}
+#page .prose h4{font:700 1.15em var(--serif);margin:1.7em 0 .7em}
+#page:has(#leaf) .bookIntro{grid-template-columns:108px 1fr;margin-bottom:8px}
+#page:has(#leaf) .bookIntro h2{font-size:30px}
+#page:has(#leaf) details{margin:20px 0}
+summary{cursor:pointer}
+.ends{border-top:1px solid;padding:12px 0}
+.ends button:disabled{opacity:.25}
+#global{font-size:14px;color:var(--cinnabar);border-bottom:1px solid}
+@media(max-width:1000px){
+ .nav-links a{padding:8px 6px}
+ .front .btn{padding:10px;font-size:14px}
+ .atlasGrid{grid-template-columns:1.6fr 1fr}
+}
+@media(max-width:780px){
+ .hero .wrap{padding-top:17px}
+ .front,.atlasGrid{display:block}
+ .front{padding-top:12px}
+ .front article{padding-right:0}
+ .front h1{font-size:clamp(32px,10vw,50px);margin:10px 0}
+ .front h1 span{display:inline}
+ .front .lead{font-size:15px}
+ .front figure{margin-top:20px}
+ #pressPhoto{min-height:0;aspect-ratio:1.85}
+ .front .hero-cta{margin-top:15px}
+ .front .btn{padding:10px 16px}
+ .folioHead{font-size:11px;letter-spacing:.08em}
+ .folioHead span:nth-child(2){display:none}
+ .credit{font-size:12px;padding-top:7px}
+ .credit button{min-width:24px}
+ #context{display:block}
+ #context>span{display:flex;align-items:center;border:none;gap:14px;margin-bottom:12px}
+ #years button{padding:8px;font-size:16px}
+ #bioMap{margin-top:20px}
+ #plot text{font-size:27px}
+ .readControls{top:51px;font-size:13px;gap:4px;padding-inline:5px}
+ .readControls button,.ends button{font-size:14px;padding:5px}
+ .readControls select{max-width:42%;padding:7px 2px;font-size:14px}
+ #page:has(#leaf) .bookIntro{grid-template-columns:82px 1fr}
+ #page:has(#leaf) .bookIntro h2{font-size:22px}
+ #paper{padding:10px 4%}
+}
+
+#jumpRow{position:sticky;top:113px;z-index:1;display:flex;align-items:center;gap:14px;padding:8px 12px;background:var(--sheet);border-bottom:1px solid #93886d55;font-size:13px}
+#jumpRow select{background:var(--sheet);color:inherit;border:1px solid #a5936d80;max-width:40%;padding:4px}
+#jumpRow button{white-space:nowrap}
+#markStatus{font-size:12px}
+#page #paper.verse p{text-align:left}
+#page:has(#leaf) .bookIntro .cover small{font-size:7cqw;padding:0;letter-spacing:0}
+#page:has(#leaf) .bookIntro .cover b{margin:6% 0}
+#reader .toolbar{height:59px}
+#reader .readControls{height:54px}
+#reader .readControls select{background-color:var(--sheet)}
+@media(max-width:780px){
+ #reader .toolbar{height:51px}
+ #jumpRow{top:105px;gap:8px;padding-inline:6px}
+ #jumpRow select{max-width:32%}
+}
+@media(min-width:781px) and (max-width:960px){
+ .nav-inner{padding-inline:12px;gap:4px}
+ .nav-links a{font-size:13px;padding-inline:5px}
+ .brand{font-size:17px}
+}
+/* 画报封面与分栏阅读 */
+[hidden]{display:none!important}
+:root{--paper:#f6efdc;--paper-deep:#ede3c9;--ink:#203330;--cinnabar:#963c2e;--ink-soft:#565643;--line:#77654245;--pine:#153f39;--ochre:#d4ae6d}
+body{background:var(--paper);min-height:100svh;display:flex;flex-direction:column}
+body>header,body>section{flex:1}
+.nav{background:var(--pine);border-bottom:4px double var(--ochre)}
+.nav .brand,.nav .find,.nav-links a,.nav-links a:hover{color:#fff4db}
+.nav-links a.active{color:#f9ce89;box-shadow:inset 0 -2px #e1b973}
+.nav-toggle span{background:var(--paper)}
+.nav-inner{height:66px}
+.hero{margin-top:66px}
+.hero .wrap{padding-block:17px 24px}
+.folioHead{padding:0 0 10px;border-bottom:3px double var(--pine);font-weight:600}
+.front{margin-top:16px;padding:0;grid-template-columns:37% 63%;border:0;background:var(--pine)}
+.front article{padding:30px 8%;color:var(--paper)}
+.front h1{margin:12px 0 17px;font-size:clamp(45px,4.6vw,68px);letter-spacing:.1em}
+.front .lead{color:#e6ddc7;font:16px/1.9 var(--serif);letter-spacing:.03em}
+.front .btn{padding:10px 14px;font-size:14px;font-weight:500}
+.front .btn-primary{background:#ebcd90;color:#213934}
+.front .btn-ghost{color:#f4e9cc;border-color:#cfb886}
+.front .btn:hover{background:var(--paper);color:var(--ink)}
+.front .serial{font:italic 16px Georgia;color:#ebcd90;letter-spacing:.17em;display:flex;align-items:center;gap:15px}
+.serial:after{content:"";height:1px;width:60px;background:#c4a771}
+#pressPhoto{min-height:325px}
+.credit{background:#e7dbbd;padding:6px 14px;color:var(--ink)}
+.credit a{color:var(--ink)}
+.credit button{color:var(--pine)}
+#top .directory{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border-top:4px double;border-bottom:1px solid}
+.directory a{display:flex;gap:15px;align-items:center;padding:19px 16px;border-right:1px solid var(--line);color:var(--ink)}
+.directory a:first-child{padding-left:0}
+.directory a:last-child{border:none}
+.directory a:hover{text-decoration:none;color:var(--cinnabar)}
+.directory a:hover img{transform:scale(1.06)}
+.directory img{width:72px;height:88px;object-fit:cover;filter:sepia(.42) grayscale(.38);transition:.35s}
+.directory b{font:700 21px var(--serif);display:block;margin:4px 0}
+.directory small{font-size:13px;color:var(--ink-soft)}
+.directory i{font:italic 14px Georgia;color:var(--cinnabar)}
+body>.section{margin-top:66px;padding:34px 0 44px;min-height:70svh}
+#writers,#atlas{background:var(--paper)}
+#schools .school{border-left:3px solid #8b4835;padding:10px 12px;background:#efe4ca}
+#schoolsGrid{row-gap:18px;column-gap:18px}
+#schools .school:nth-child(3n+2){border-color:#315a57}
+#schools .school:nth-child(3n){border-color:#405370}
+#schools .school:hover{background:#e8d7b2}
+.section-title{color:var(--pine)}
+#timeline .chapter small{font-family:var(--serif);letter-spacing:.04em}
+#years{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 26px;border:0;padding:0}
+.century{--period:#864630;background:#ede0c5}
+.century:nth-child(2){--period:#2d5750;background:#e4e1c8}
+.century:nth-child(3){--period:#394f65;background:#e4ddc7}
+.century:nth-child(4){--period:#704634;background:#efe2c7}
+#years .eraTab{display:block;padding:11px 14px;border:0;width:100%;background:var(--period);color:#fff2da;font:600 17px var(--serif);letter-spacing:.06em}
+#years .eraTab:hover{box-shadow:none;text-decoration:underline}
+.datesGrid{display:grid;grid-template-columns:repeat(4,1fr);padding:9px;gap:3px}
+.datesGrid a{color:var(--period);font:16px/2 Georgia;text-align:center}
+.datesGrid a[aria-current=date],.datesGrid a:hover{background:var(--period);color:#fff7db;text-decoration:none}
+#context{display:grid;grid-template-columns:16% minmax(0,1fr) 21%;align-items:start;padding:24px 0 0;gap:4%;border-top:4px double #57533e}
+.byYear{font-family:var(--serif);border-right:1px solid var(--line);padding-right:10%}
+.byYear>span{display:block;font:clamp(40px,4.7vw,68px)/1 Georgia;color:var(--cinnabar)}
+.byYear em{font:600 17px var(--serif);letter-spacing:.3em}
+.byYear div{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:15px Georgia}
+.byYear a{padding:8px 0}
+#context h2{font:700 clamp(25px,2.3vw,34px)/1.4 var(--serif)}
+#context h3{font-size:21px;color:var(--cinnabar);margin-top:22px}
+#context p,#page>p{font:17px/2 var(--serif);text-align:justify;letter-spacing:.02em}
+#context .standfirst{font-size:16px;color:var(--ink-soft)}
+#context aside{background:#eadfc5;padding:12px;border-bottom:4px double var(--cinnabar)}
+#context aside img{width:100%;max-height:250px;object-fit:cover;filter:grayscale(1) sepia(.28)}
+#context button.yearPortrait{width:100%}
+#context aside small{display:block;font-size:13px;margin:8px 0;color:var(--ink-soft);text-align:left}
+.eraWord{border-top:1px solid var(--line)}
+.eraWord button{font:700 19px/1.5 var(--serif);text-align:left}
+#context .further{border-top:1px solid var(--line);padding:16px 0 2px}
+#context article>small{font-size:13px}
+#reader{background:#faf3e0}
+#reader .toolbar{background:var(--pine);color:var(--paper)}
+#reader .introStudy{font:600 21px var(--serif);color:var(--cinnabar)}
+.quoteband{background:transparent;border-top:1px solid var(--line);padding:16px 0 0;color:var(--ink)}
+.quoteband .wrap{display:flex;justify-content:center;align-items:center;gap:12px}
+.quoteband .quote-text{font:17px var(--serif)}
+.quote-dots,.quote-author{margin:0}
+.quote-dots button:after{background:#a59776}
+.quote-dots button.on:after{background:var(--cinnabar)}
+footer{background:#193a37;margin-top:0;padding:12px 0;border-top:3px double #c1a566}
+footer details>summary{font:14px var(--serif);color:#f6dfb4;padding:6px 0}
+footer .foot-grid{margin:15px 0}
+footer .foot-note{padding:0;border:0;color:#e8dcc4}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+footer details[open]{grid-column:1/-1}
+footer .foot-note{line-height:27px}
+@media(max-width:1060px){
+ .directory a{padding:16px 10px;gap:9px}
+ .directory b{font-size:18px}
+ .directory small{font-size:12px}
+ .directory img{width:50px;height:75px}
+ .front .btn{padding:10px 8px}
+ .front article{padding:24px 6%}
+ .front .hero-cta{flex-wrap:wrap}
+ .front .lead{font-size:15px}
+ #context{grid-template-columns:minmax(0,1fr) 25%;gap:14px 4%}
+ .byYear{grid-column:1/-1;display:flex;align-items:center;gap:14px;border:none;padding:0}
+ .byYear div{margin:0 0 0 auto;padding:0;border:none;gap:28px}
+}
+@media(max-width:900px){
+ #years{grid-template-columns:1fr 1fr}
+ #top .directory{grid-template-columns:1fr 1fr}
+ .directory a:nth-child(odd){padding-left:0}
+ .directory a:nth-child(even){border-right:none}
+ .directory a:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .front{grid-template-columns:42% 58%}
+}
+@media(max-width:780px){
+ .nav-links{background:var(--pine)}
+ .nav-inner{height:64px}
+ .front{margin-top:10px}
+ .front article{padding:20px}
+ .front h1{font-size:clamp(34px,9.6vw,51px);margin:8px 0}
+ .front .hero-cta{margin-top:12px}
+ .front .serial{display:none}
+ .front .btn{padding:8px 14px}
+ .front figure{margin:0}
+ #pressPhoto{min-height:0}
+ .hero .wrap{padding-block:12px}
+ #top .directory{margin-top:12px}
+ .directory img{width:44px;height:66px}
+ .directory a{padding:12px 5px;gap:8px}
+ .directory i{display:none}
+ .directory small{font-size:11px}
+ .directory b{font-size:16px}
+ .credit{padding:4px 8px}
+ #context{display:block;padding-top:14px}
+ .byYear{margin-bottom:14px}
+ #context aside{margin-top:18px;display:flex;gap:14px;align-items:center}
+ #context aside>a,#context button.yearPortrait{width:44%;flex-shrink:0}
+ #context aside img{height:110px}
+ .eraWord{border:none}
+ body>.section{padding:22px 0 30px}
+ .quoteband .wrap{display:block}
+ .quoteband .quote-text{font-size:14px}
+ #years .eraTab{font-size:14px;padding:9px 6px;letter-spacing:0}
+ #years{margin:14px 0}
+ .datesGrid{padding:3px;gap:1px}
+ .datesGrid a{font-size:14px;line-height:2.35}
+ footer .foot-note span:last-child{display:none}
+ #timeline .chapter small{display:block;font-size:11px;max-width:44%}
+}
+@media(min-width:901px){
+ .front{min-height:clamp(365px,calc(100svh - 436px),525px)}
+ .front article{padding-block:26px}
+}
+@media(max-width:780px){
+ #timeline .chapter{flex-wrap:wrap;gap:4px}
+ #timeline .chapter h2 span{white-space:nowrap;display:inline-block}
+ #timeline .chapter small{width:100%;max-width:none}
+ .byYear a{padding:9px 0}
+}
+#page p.closeRead{font:17px/2 var(--serif);margin:12px 0 24px}
+#context .byYear div a{white-space:nowrap}
+body>.section[hidden],body>.hero[hidden]{display:none!important}
+:root{--paper:#faf9f5;--ink:#24231f;--ink-soft:#55544f;--pine:#24231f;--cinnabar:#913b32;--paper-deep:#f1eee6;--line:#24231f29}
+.nav{background:#faf9f5f7;border-bottom:1px solid var(--line)}
+.nav .brand,.nav .find,.nav-links a,.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--cinnabar);box-shadow:inset 0 -2px}
+.nav-toggle span{background:var(--ink)}
+#top .wrap{padding-top:30px}
+.folioHead{border-bottom:none;padding:0;color:var(--ink-soft);font:13px Georgia,var(--serif)}
+.front{margin-top:17px;background:none;grid-template-columns:36% 64%;min-height:0;border-bottom:1px solid var(--ink);padding-bottom:24px}
+.front article{padding:24px 9% 40px 0;color:var(--ink)}
+.front h1{font-size:clamp(42px,4.9vw,74px);letter-spacing:.035em;line-height:1.14;margin:0 0 20px}
+.front .lead{color:var(--ink-soft);font:17px/1.95 var(--serif);letter-spacing:.02em}
+.front .btn-primary{background:var(--cinnabar);color:white}
+.front .btn-ghost{border-color:var(--ink);color:var(--ink)}
+.front .btn:hover{background:var(--ink);color:white}
+#pressPhoto{min-height:clamp(345px,30vw,450px)}
+#pressPhoto img{filter:grayscale(1) sepia(.1)}
+.credit{background:none;padding:8px 0 0;font:12px var(--sans)}
+#journal{pointer-events:auto}
+#journal section{padding:35px 0 50px;border-bottom:1px solid var(--ink)}
+.sectionHead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:24px}
+.sectionHead h2{font:700 30px var(--serif);letter-spacing:.04em}
+.sectionHead a,.featureMap a{font-size:14px}
+.portraits,.dispatch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.profileLink{text-align:left;align-self:start}
+.profileLink img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) sepia(.08);margin-bottom:16px}
+.profileLink:hover img{filter:grayscale(.5)}
+.profileLink:hover h3,.dispatch a:hover h3{color:var(--cinnabar)}
+#journal small{font:13px var(--sans);color:var(--cinnabar)}
+#journal h3{font:700 21px/1.45 var(--serif);margin:9px 0}
+#journal p{font:15px/1.85 var(--serif);color:var(--ink-soft)}
+.profileLink p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#journal .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:5%;padding:12px 4%;background:#f0ede5;padding-block:34px}
+.featureMap,.homeEnd{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.featureMap img{width:100%;height:340px;object-fit:cover;filter:grayscale(1) sepia(.1)}
+#journal .featureMap h3{font-size:32px;margin:15px 0}
+#journal .featureMap p{font-size:17px;margin-bottom:20px}
+.featureMap a{margin-right:16px}
+.featureMap small{display:block;margin-top:22px}
+.featureMap small a{color:var(--ink-soft);font-size:12px}
+.dispatch a{color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding-top:15px}
+.dispatch b{font:36px Georgia;color:var(--cinnabar)}
+.homeEnd{align-items:start}
+.homeEnd .related{margin-top:14px}
+#sample button{border:1px solid var(--line);padding:10px 19px;font-size:15px;margin:9px 8px 8px 0}
+#sample button:hover,#route button[aria-pressed=true]{background:var(--ink);color:white}
+#atlas,#writers,#schools,#quiz,#works{background:var(--paper)!important}
+#atlas .atlasGrid{align-items:start;grid-template-columns:1.55fr 1fr;gap:5%}
+#plot{border:1px solid var(--line);background:#cbd9d7}
+#plot [data-stop]{cursor:pointer;fill:#334747}
+#plot .chosen circle,#plot .chosen text,#plot g:hover text{fill:#a32d1c}
+#plot .chosen circle{r:11px}
+#route{display:flex;flex-wrap:wrap;gap:6px}
+#route button,.peers a{padding:6px 10px;border:1px solid var(--line);font-size:14px}
+#global{white-space:nowrap}
+#station p,#routeEssay p{font:17px/1.9 var(--serif);margin:13px 0}
+#station h4{color:var(--cinnabar);font-size:18px;margin-top:16px}
+.townList summary{cursor:pointer;color:var(--cinnabar);font-size:15px;margin:16px 0}.peers{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;}
+#stepCity{font-size:15px;color:var(--cinnabar);padding:10px 0}
+#routeEssay{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-top:1px solid var(--line);padding-top:25px;margin-top:30px}
+#routeEssay h3{font:700 23px var(--serif);margin-top:9px}
+#routeEssay small{color:var(--cinnabar)}
+#schools .school{background:transparent;border-left:0;border-top:1px solid var(--line)}
+#reader .toolbar,footer{background:#262622}
+#reader{background:var(--paper)}
+@media(max-width:980px){
+ .portraits,.dispatch{grid-template-columns:1fr 1fr}
+ .front article{padding-right:6%}
+ .front .btn{padding:9px}
+ #journal .shelf{gap:3%}
+}
+@media(max-width:780px){
+ .nav-links{background:var(--paper)}
+ #top .wrap{padding-top:18px}
+ .front{padding-bottom:12px}
+ .front article{padding:4px 0 20px}
+ .front h1{font-size:clamp(36px,10vw,50px);margin-bottom:12px}
+ .front .lead{font-size:15px}
+ .front .btn{padding:9px 14px}
+ #pressPhoto{min-height:0}
+ .folioHead{font-size:11px}
+ #journal section{padding:24px 0 30px}
+ .sectionHead{margin-bottom:16px}
+ .sectionHead h2{font-size:24px}
+ .sectionHead a{font-size:12px}
+ #journal h3{font-size:18px}
+ .portraits,.dispatch{gap:25px 15px}
+ .profileLink img{aspect-ratio:.94;margin-bottom:10px}
+ #journal small{font-size:12px}
+ #journal .shelf{display:flex;overflow-x:auto;gap:23px;padding:20px}
+ #journal .work{flex:0 0 44%}
+ .featureMap,.homeEnd,#routeEssay{grid-template-columns:1fr;gap:22px}
+ .featureMap img{height:210px}
+ #journal .featureMap h3{font-size:25px}
+ .dispatch b{font-size:28px}
+ .homeEnd article+article{border-top:1px solid var(--line);padding-top:20px}
+ #bioMap{margin-top:25px}
+}
 </style>
+<link rel="stylesheet" href="archive/edition.css">
 </head>
 <body>
 
@@ -327,12 +882,17 @@ footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
       <span class="seal">文</span>近代文学图鉴
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#timeline">时间轴</a>
+      <a href="#top">首页</a>
+      <a href="#timeline">大事记</a>
+      <a href="#atlas">文学地图</a>
       <a href="#writers">作家群像</a>
       <a href="#schools">文学社团</a>
       <a href="#works">代表作品</a>
       <a href="#quiz">互动测验</a>
     </div>
+    <a class="find" href="#writers" aria-label="搜索作家、作品或流派">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>搜索</span>
+    </a>
     <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -342,51 +902,34 @@ footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
 <!-- ============ Hero ============ -->
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="hero-badge">跨越 <b>1840 — 1949</b> 的百年文学之旅</span>
-        <h1>风雨如晦，<br><em>文心</em>不死</h1>
-        <p class="lead">从晚清诗界革命的呐喊，到五四新文学的觉醒，再到战争年代的坚韧书写——中国近代文学在百年剧变中，完成了从古典走向现代的壮阔转型。这里是它的作家、社团、作品与思潮。</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#timeline">开始探索 ↓</a>
-          <a class="btn btn-ghost" href="#quiz">挑战文学测验</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><b data-count="21">0</b><span>位代表作家</span></div>
-          <div class="stat"><b data-count="4">0</b><span>个文学时期</span></div>
-          <div class="stat"><b data-count="8">0</b><span>个重要社团</span></div>
-        </div>
-      </div>
-
-      <aside class="hero-card" aria-label="名家名句">
-        <div class="quote-wrap">
-          <p class="quote-text" id="quoteText"></p>
-          <p class="quote-author" id="quoteAuthor"></p>
-        </div>
-        <div class="quote-dots" id="quoteDots"></div>
-      </aside>
+    <div class="folioHead"><span>文学图鉴　 /　近现代卷</span><span></span><span>1840　—　1949</span></div>
+    <div class="front">
+      <article><h1>中国<span>近代文学</span></h1>
+        <p class="lead">从呼兰的后园到上海的街头，沿着四十二位作家的足迹，读他们笔下的城市与日常。</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="#timeline">翻阅大事记 →</a><a class="btn btn-ghost" href="#atlas">文学地图 ↗</a></div>
+      </article>
+      <figure><button id="pressPhoto" aria-label="放大查看历史照片" aria-haspopup="dialog"></button><figcaption class="credit"><a target="_blank" rel="noopener" id="photoNote"></a><span><button aria-label="上一张照片" id="photoBack">←</button><b id="photoIndex"></b><button id="photoNext" aria-label="下一张照片">→</button></span></figcaption></figure>
     </div>
+    <div id="journal"></div>
   </div>
 </header>
-
-<!-- ============ 时间轴 ============ -->
 <section class="section" id="timeline">
   <div class="wrap">
-    <span class="eyebrow">Timeline</span>
-    <h2 class="section-title">百年文学 · 四个时期</h2>
-    <p class="section-sub">点击任意时期，展开该阶段的时代背景、文学特征与代表人物。近代文学并非断裂，而是一场层层递进的蜕变。</p>
-
-    <div class="timeline-rail" id="timelineRail"></div>
+    <div class="chapter"><h2 class="section-title">文学大事记<span>1840 — 1949</span></h2><small>点时期读专题，点年份读事件</small></div>
+    <div id="years" aria-label="全部年份"></div><div id="context" aria-live="polite"></div>
   </div>
 </section>
-
+<section id="atlas" class="section"><div class="wrap">
+  <div class="atlasTools"><h2 class="section-title">作家的行迹</h2><label>选择作家　<select id="cartographer"></select></label></div>
+  <div class="atlasGrid"><div><div id="plot"></div><div class="readLink"><div id="route"></div><button id="global"></button></div>
+  <small>主要活动地示意，连线不代表实际路线。海岸线据 <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>，未绘历史疆界。</small></div>
+  <article id="bioMap" aria-live="polite"></article></div><div id="routeEssay"></div>
+</div></section>
 <!-- ============ 作家群像 ============ -->
-<section class="section" id="writers" style="background:var(--paper-deep)">
+<section class="section" id="writers">
   <div class="wrap">
     <span class="eyebrow">Writers</span>
     <h2 class="section-title">作家群像</h2>
-    <p class="section-sub">按时期筛选、按姓名检索。每一位作家，都是那个时代最敏感的一根神经。</p>
-
     <div class="filter-bar">
       <button class="filter-btn on" data-period="all">全部</button>
       <button class="filter-btn" data-period="晚清">晚清</button>
@@ -398,7 +941,7 @@ footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
       </div>
     </div>
 
-    <div class="writers-grid" id="writersGrid" aria-live="polite"></div>
+    <div class="writers-grid" id="writersGrid" aria-live="polite"></div><button id="more"></button>
   </div>
 </section>
 
@@ -407,7 +950,6 @@ footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
   <div class="wrap">
     <span class="eyebrow">Societies</span>
     <h2 class="section-title">文学社团与流派</h2>
-    <p class="section-sub">社团是现代文学的组织形态，流派是文学的审美选择。二者共同勾勒出现代文学多元竞发的格局。</p>
     <div class="schools-grid" id="schoolsGrid"></div>
   </div>
 </section>
@@ -416,36 +958,38 @@ footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
 <section class="section" id="works" style="background:var(--paper-deep)">
   <div class="wrap">
     <span class="eyebrow">Masterpieces</span>
-    <h2 class="section-title">传世经典</h2>
-    <p class="section-sub">一部作品，一个时代。这些文字穿透百年时光，依然震动着今天的读者。</p>
-    <div class="works-band" id="worksGrid"></div>
+    <h2 class="section-title">作品书架</h2>
+    <div class="library">
+      <input id="titleSearch" type="search" placeholder="书名或作者" aria-label="检索书架">
+      <select id="genre" aria-label="作品体裁"><option value="">全部体裁</option><option>诗歌</option><option>小说</option><option>戏剧</option><option>散文与论说</option></select>
+      <label><input type="checkbox" id="originalOnly"> 站内原文</label>
+      <label><input type="checkbox" id="myBooks"> 我的收藏</label>
+      <div class="turn"><button id="prevBooks" aria-label="上一页">←</button><span id="count" aria-live="polite"></span><button id="nextBooks" aria-label="下一页">→</button></div>
+    </div>
+    <div class="works-band" id="worksGrid" aria-live="polite"></div>
   </div>
 </section>
 
 <!-- ============ 互动测验 ============ -->
+<aside class="quoteband" aria-label="名家名句">
+  <div class="wrap">
+    <p class="quote-text" id="quoteText"></p>
+    <p class="quote-author" id="quoteAuthor"></p>
+    <div class="quote-dots" id="quoteDots"></div>
+  </div>
+</aside>
 <section class="section" id="quiz">
   <div class="wrap">
     <span class="eyebrow">Quiz</span>
-    <h2 class="section-title">文学知识小测验</h2>
-    <p class="section-sub">五道题，测一测你对近代文学了解多少。</p>
-
-    <div class="quiz-card" id="quizCard">
-      <div class="quiz-progress"><i id="quizBar" style="width:0%"></i></div>
-      <p class="quiz-q" id="quizQ"></p>
-      <div class="quiz-opts" id="quizOpts"></div>
-      <p class="quiz-feedback" id="quizFeedback" role="status"></p>
-      <div class="quiz-actions">
-        <span class="quiz-score" id="quizScore"></span>
-        <button class="btn btn-ghost" id="quizRestart" style="display:none">重新挑战</button>
-      </div>
-    </div>
+    <h2 class="section-title">文学挑战</h2>
+    <div class="quiz-card" id="quizCard" aria-live="polite"></div>
   </div>
 </section>
 
 <!-- ============ 页脚 ============ -->
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
+    <details><summary>关于本站与参考资料</summary><div class="foot-grid">
       <div>
         <h4>关于本站</h4>
         <p>这是一个关于中国近代文学（1840—1949）的交互式图鉴，梳理晚清、五四、三十年代与四十年代四个时期的作家、社团、作品与思潮，仅供学习与欣赏。</p>
@@ -467,109 +1011,996 @@ footer{background:var(--ink);color:#cfc8bb;padding:60px 0 40px;margin-top:20px}
         </ul>
       </div>
     </div>
-    <div class="foot-note">
+    </details><div class="foot-note"><button id="motion">暂停动效</button>
       <span>© <span id="year"></span> 近代文学图鉴 · 内容仅供学习参考</span>
-      <span>以文学之名，向那个时代致敬</span>
+
     </div>
   </div>
 </footer>
 
 <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
 
+<dialog id="lightbox" aria-labelledby="lightTitle">
+  <img alt="">
+  <div><span id="lightTitle" aria-live="polite"></span>
+    <button id="previousPlate" aria-label="上一张">←</button>
+    <button id="nextPlate" aria-label="下一张">→</button>
+    <button id="closePlate" aria-label="关闭大图" autofocus>×</button>
+  </div>
+</dialog>
+<dialog id="reader" aria-labelledby="viewTitle"><div class="toolbar"><button id="back">← 返回</button><button id="closeReader" aria-label="关闭">×</button></div><article id="page"></article></dialog>
+<script src="archive/originals.js"></script>
+<script src="archive/places.js"></script>
+<script src="archive/extension.js"></script>
 <script>
 /* ================= 数据 ================= */
 const PERIODS = [
   {
-    id:"p1", name:"晚清 · 新旧嬗变", years:"1840 — 1911", color:"var(--p1)",
-    tags:["诗界革命","小说界革命","翻译文学"],
-    bg:"鸦片战争后国门洞开，救亡图存成为时代主题。文学在旧体与新变之间剧烈震荡。",
-    feature:"以梁启超、黄遵宪为代表的诗界革命主张“我手写我口”，小说界革命抬高小说的社会地位；林纾以文言翻译西方小说，开翻译文学先河；晚清四大谴责小说以讽刺之笔暴露官场与社会的黑暗。",
-    people:"龚自珍、梁启超、黄遵宪、李伯元、吴趼人、刘鹗、曾朴、林纾",
-    works:"《己亥杂诗》《少年中国说》《官场现形记》《老残游记》《孽海花》"
+    "id": "p1",
+    "name": "晚清 · 新旧嬗变",
+    "years": "1840 — 1911",
+    "color": "var(--p1)",
+    "tags": [
+      "诗界革命",
+      "小说界革命",
+      "翻译文学"
+    ],
+    "bg": "鸦片战争后国门洞开，救亡图存成为时代主题。文学在旧体与新变之间剧烈震荡。",
+    "feature": "黄遵宪尝试用旧体诗写出外交与出洋的新经验，梁启超则借报刊提倡诗界革命、小说界革命。林纾与合作者用文言译介外国小说，晚清谴责小说把官场丑态和市井见闻带进连载。",
+    "people": "龚自珍、梁启超、黄遵宪、李伯元、吴趼人、刘鹗、曾朴、林纾",
+    "books": [
+      "己亥杂诗",
+      "少年中国说",
+      "人境庐诗草"
+    ],
+    "note": "谁在听诗人说话？龚自珍把个人去留写成一组旅途诗，黄遵宪让新机器进入旧诗，梁启超则在报刊上直接向少年喊话。文学面貌的变化，先从作者想象中的读者开始。",
+    "essay": [
+      "文贵良 · 今天的大学课堂，如何讲晚清“五四”文学？",
+      "https://www.chinawriter.com.cn/n1/2023/0512/c442005-32684396.html"
+    ],
+    "extra": {
+      "question": "谁在读报，谁在写诗？",
+      "face": "龚自珍",
+      "events": [
+        "1839 辞官途中写《己亥杂诗》",
+        "1896 《时务报》在上海创刊",
+        "1902 梁启超创办《新小说》"
+      ],
+      "a": "报馆改变了文章的读者。过去可以预设对方熟悉典故和师承，报刊作者却要让不同地方的人在同一天关心同一件事。标题、连载与鲜明的语气因此都有了用处。",
+      "b": "翻译也在改变小说的地位。林纾与合作者以口述、笔录相配合，把域外故事写成文言。与此同时，谴责小说借游历和见闻串起官场百态。新题材和旧语言在这里相遇。",
+      "pair": [
+        "己亥杂诗",
+        "少年中国说"
+      ],
+      "prompt": "一个人离京的马蹄声，怎样变成一代人共同的呼声？比较两篇作品中说话者想象的听众。",
+      "h1": "报刊与新读者",
+      "h2": "旧语言里的新世界"
+    }
   },
   {
-    id:"p2", name:"五四 · 文学革命", years:"1917 — 1927", color:"var(--p2)",
-    tags:["白话文运动","人的文学","新诗","问题小说"],
-    bg:"1917年胡适发表《文学改良刍议》、陈独秀发表《文学革命论》，拉开文学革命序幕。",
-    feature:"以白话文取代文言文，确立“人的文学”观念。鲁迅的《狂人日记》是中国第一篇现代白话小说；郭沫若《女神》开浪漫主义新诗先河；文学研究会“为人生”与创造社“为艺术”两大社团并峙，小说、新诗、散文全面革新。",
-    people:"鲁迅、胡适、郭沫若、冰心、郁达夫、徐志摩、闻一多、周作人",
-    works:"《狂人日记》《呐喊》《女神》《繁星》《沉沦》《再别康桥》"
+    "id": "p2",
+    "name": "五四 · 文学革命",
+    "years": "1912 — 1926",
+    "color": "var(--p2)",
+    "tags": [
+      "白话文运动",
+      "人的文学",
+      "新诗",
+      "问题小说"
+    ],
+    "bg": "1917年胡适发表《文学改良刍议》、陈独秀发表《文学革命论》，拉开文学革命序幕。",
+    "feature": "以白话文取代文言文，确立“人的文学”观念。鲁迅的《狂人日记》是中国第一篇现代白话小说；郭沫若《女神》开浪漫主义新诗先河；文学研究会“为人生”与创造社“为艺术”两大社团并峙，小说、新诗、散文全面革新。",
+    "people": "鲁迅、胡适、郭沫若、冰心、郁达夫、徐志摩、闻一多、周作人",
+    "books": [
+      "文学改良刍议",
+      "狂人日记",
+      "呐喊",
+      "孔乙己",
+      "彷徨",
+      "祝福",
+      "记念刘和珍君",
+      "一件小事",
+      "女神",
+      "尝试集",
+      "繁星",
+      "春水",
+      "沉沦",
+      "红烛"
+    ],
+    "note": "白话给了许多人开口的机会，却没有让他们说出同一种声音。把《狂人日记》的疑惧、《女神》的高呼和《繁星》的耳语放在一起，新文学的分歧便听得出来。",
+    "essay": [
+      "阎浩岗 · 五四文学革命的历史审视",
+      "https://www.chinawriter.com.cn/n1/2017/0126/c404063-29051019.html"
+    ],
+    "extra": {
+      "question": "白话能写出几种声音？",
+      "face": "鲁迅",
+      "events": [
+        "1917 《新青年》刊出《文学改良刍议》",
+        "1918 《狂人日记》发表",
+        "1921 文学研究会与创造社相继成立"
+      ],
+      "a": "文学革命先从怎样写文章谈起。白话进入小说之后，人物的身份、知识和处境也进入句法。狂人的日记和编辑者的小序使用不同文体，谁有权判定谁清醒，成了读者必须回答的问题。",
+      "b": "社团、期刊和书局把分散的尝试组织起来。《小说月报》革新后重视现实人生，创造社早期突出个人感受。新诗从自由体走向新的格律实验，白话本身也开始接受审美上的检验。",
+      "pair": [
+        "狂人日记",
+        "沉沦"
+      ],
+      "prompt": "两个孤独的人都觉得自己在被注视。分别找出小说里能够证明和无法证明这种感觉的地方。",
+      "h1": "从主张到叙事",
+      "h2": "社团之间的分歧"
+    }
   },
   {
-    id:"p3", name:"三十年代 · 多元并进", years:"1927 — 1937", color:"var(--p3)",
-    tags:["左翼文学","京派","海派","现代派"],
-    bg:"大革命失败后，文学阵营分化重组。1930年左联成立，左翼文学成为主导；京派、海派、现代派各展其长。",
-    feature:"茅盾《子夜》以宏阔的社会画卷成为左翼文学巅峰；巴金“激流三部曲”控诉封建家庭；老舍写尽北京市民社会的悲欢；曹禺的《雷雨》《日出》标志着中国现代话剧的成熟；沈从文《边城》构筑诗意的湘西世界。小说、话剧走向成熟。",
-    people:"茅盾、巴金、老舍、曹禺、沈从文、戴望舒、艾青",
-    works:"《子夜》《家》《骆驼祥子》《雷雨》《边城》《雨巷》"
+    "id": "p3",
+    "name": "三十年代 · 多元并进",
+    "years": "1927 — 1936",
+    "color": "var(--p3)",
+    "tags": [
+      "左翼文学",
+      "京派",
+      "海派",
+      "现代派"
+    ],
+    "bg": "大革命失败后，文学阵营分化重组。1930年左联成立，左翼文学成为主导；京派、海派、现代派各展其长。",
+    "feature": "茅盾《子夜》以宏阔的社会画卷成为左翼文学巅峰；巴金“激流三部曲”控诉封建家庭；老舍写尽北京市民社会的悲欢；曹禺的《雷雨》《日出》标志着中国现代话剧的成熟；沈从文《边城》构筑诗意的湘西世界。小说、话剧走向成熟。",
+    "people": "茅盾、巴金、老舍、曹禺、沈从文、戴望舒、艾青",
+    "books": [
+      "子夜",
+      "春蚕",
+      "家",
+      "骆驼祥子",
+      "雷雨",
+      "日出",
+      "边城",
+      "雨巷",
+      "再别康桥",
+      "死水"
+    ],
+    "note": "上海的交易所、北平的街道和湘西的渡口，各有一种时间。行情按分钟变动，车夫按天挣钱，渡船随水涨落。小说家选择一个地方，也选择了人物能用什么节奏生活。",
+    "essay": [
+      "姚明 · 茅盾《子夜》版本漫谈",
+      "https://www.chinawriter.com.cn/n1/2023/1222/c419387-40144619.html"
+    ],
+    "extra": {
+      "question": "一座城里，有多少种时间？",
+      "face": "老舍",
+      "events": [
+        "1930 中国左翼作家联盟在上海成立",
+        "1933 《子夜》出版",
+        "1934 《边城》与《雷雨》问世"
+      ],
+      "a": "证券市场、车厂与剧场把不同的人带进同一座城市。茅盾可以在多个场景之间切换，让彼此不相识的人受同一次行情影响。老舍把镜头跟在一个车夫身后，城市的尺度就变成了一双腿每天能跑多远。",
+      "b": "都市之外，沈从文选择了缓慢的渡口。京派、海派的争论牵涉作家与市场、职业写作与审美选择。把这些名称当作观察角度，可以看出同一时代的文学如何各自安排距离、速度与视线。",
+      "pair": [
+        "子夜",
+        "骆驼祥子"
+      ],
+      "prompt": "给吴荪甫和祥子各记一天账。两个人用什么衡量成功，又有哪些风险根本算不进去？",
+      "h1": "市场进入小说",
+      "h2": "从街道退到渡口"
+    }
   },
   {
-    id:"p4", name:"四十年代 · 战争与新生", years:"1937 — 1949", color:"var(--p4)",
-    tags:["抗战文学","解放区文学","山药蛋派"],
-    bg:"全面抗战爆发，文学汇入民族救亡洪流；解放区文学面向工农兵，走向大众化、民族化。",
-    feature:"艾青以深沉诗句唱出对土地的挚爱；赵树理《小二黑结婚》树立了解放区文学的大众化典范；身处沦陷区的张爱玲以苍凉笔触描摹都市人性；钱钟书《围城》以机智幽默洞穿知识分子的困境。文学在战火中完成了又一次蜕变。",
-    people:"赵树理、张爱玲、钱钟书、孙犁、艾青",
-    works:"《小二黑结婚》《金锁记》《围城》《荷花淀》《我爱这土地》"
+    "id": "p4",
+    "name": "四十年代 · 战争与新生",
+    "years": "1937 — 1949",
+    "color": "var(--p4)",
+    "tags": [
+      "抗战文学",
+      "解放区文学",
+      "山药蛋派"
+    ],
+    "bg": "全面抗战爆发，文学汇入民族救亡洪流；解放区文学面向工农兵，走向大众化、民族化。",
+    "feature": "艾青以深沉诗句唱出对土地的挚爱；赵树理《小二黑结婚》树立了解放区文学的大众化典范；身处沦陷区的张爱玲以苍凉笔触描摹都市人性；钱钟书《围城》以机智幽默洞穿知识分子的困境。文学在战火中完成了又一次蜕变。",
+    "people": "赵树理、张爱玲、钱钟书、孙犁、艾青",
+    "books": [
+      "我爱这土地",
+      "小二黑结婚",
+      "荷花淀",
+      "金锁记",
+      "倾城之恋",
+      "围城",
+      "春",
+      "秋"
+    ],
+    "note": "战争改变了人们安家的条件。《荷花淀》从一次夫妻夜谈写到水上伏击，《倾城之恋》从婚姻盘算写到香港陷落。大事怎样闯进一个家庭，是两篇小说可以对读的起点。",
+    "essay": [
+      "李掖平 · 致敬抗战文学",
+      "https://www.chinawriter.com.cn/n1/2020/0903/c404063-31847228.html"
+    ],
+    "extra": {
+      "question": "战火中，家在哪里？",
+      "face": "张爱玲",
+      "events": [
+        "1937 全面抗战爆发",
+        "1942 延安文艺座谈会召开",
+        "1945 《荷花淀》发表"
+      ],
+      "a": "作家、学校和刊物随战争迁移，重庆、昆明、延安与上海形成不同的文化环境。救亡诗歌要能在街头被听懂，面向乡村的小说要经得起口头讲述。读者的变化影响了作品的节奏和长度。",
+      "b": "战争有时直接出现在水面的枪声中，有时只改变一对男女的婚姻打算。战后出版的《围城》又把战时迁徙写成旅途中的误会和求职的窘境。宏大的历史经验散落在细小的生活安排里。",
+      "pair": [
+        "荷花淀",
+        "倾城之恋"
+      ],
+      "prompt": "一对夫妻因战争分别，一对恋人因战争走近。留意两篇作品如何安排消息传来的时刻。",
+      "h1": "迁徙中的文学地图",
+      "h2": "家庭生活的裂缝"
+    }
   }
 ];
-
 const WRITERS = [
-  {name:"龚自珍",years:"1792—1841",period:"晚清",school:"近代开端",works:"《己亥杂诗》",desc:"“我劝天公重抖擞，不拘一格降人才。”近代思想与文学的先驱。"},
-  {name:"梁启超",years:"1873—1929",period:"晚清",school:"诗界/小说界革命",works:"《少年中国说》",desc:"以如椽巨笔启蒙国民，倡导“诗界革命”与“小说界革命”。"},
-  {name:"黄遵宪",years:"1848—1905",period:"晚清",school:"诗界革命",works:"《人境庐诗草》",desc:"“我手写我口”，诗界革命的旗帜人物，新派诗代表。"},
-  {name:"鲁迅",years:"1881—1936",period:"五四",school:"新文学奠基人",works:"《呐喊》《彷徨》",desc:"中国现代文学之父，以匕首投枪般的文字解剖国民灵魂。"},
-  {name:"胡适",years:"1891—1962",period:"五四",school:"文学革命",works:"《尝试集》",desc:"白话文运动首倡者，发表《文学改良刍议》发新文学先声。"},
-  {name:"郭沫若",years:"1892—1978",period:"五四",school:"创造社",works:"《女神》",desc:"以狂飙突进的激情开创中国现代浪漫主义新诗。"},
-  {name:"冰心",years:"1900—1999",period:"五四",school:"文学研究会",works:"《繁星》《春水》",desc:"“问题小说”与“小诗”运动的代表，母爱、童真与自然的歌者。"},
-  {name:"郁达夫",years:"1896—1945",period:"五四",school:"创造社",works:"《沉沦》",desc:"浪漫主义抒情小说代表，以“自叙传”书写时代的苦闷。"},
-  {name:"徐志摩",years:"1897—1931",period:"五四",school:"新月派",works:"《再别康桥》",desc:"新月派诗人，“轻轻的我走了，正如我轻轻的来”。"},
-  {name:"闻一多",years:"1899—1946",period:"五四",school:"新月派",works:"《红烛》《死水》",desc:"新格律诗理论的倡导者，主张诗歌的“三美”。"},
-  {name:"茅盾",years:"1896—1981",period:"三十年代",school:"左翼文学",works:"《子夜》《春蚕》",desc:"社会剖析派小说的巨匠，以宏阔笔法写都市与农村。"},
-  {name:"巴金",years:"1904—2005",period:"三十年代",school:"左翼文学",works:"《家》《春》《秋》",desc:"“激流三部曲”控诉封建家族，呼唤青春的觉醒与反抗。"},
-  {name:"老舍",years:"1899—1966",period:"三十年代",school:"京味文学",works:"《骆驼祥子》",desc:"北京市民社会的书写者，幽默中含泪，通俗中见深刻。"},
-  {name:"曹禺",years:"1910—1996",period:"三十年代",school:"话剧",works:"《雷雨》《日出》",desc:"中国现代话剧成熟的标志，以严密结构解剖人性与命运。"},
-  {name:"沈从文",years:"1902—1988",period:"三十年代",school:"京派",works:"《边城》",desc:"以诗意的湘西世界，书写人性之美与乡土之思。"},
-  {name:"戴望舒",years:"1905—1950",period:"三十年代",school:"现代派",works:"《雨巷》",desc:"“撑着油纸伞，独自彷徨在悠长、悠长又寂寥的雨巷”。"},
-  {name:"艾青",years:"1910—1996",period:"四十年代",school:"抗战诗歌",works:"《我爱这土地》",desc:"“为什么我的眼里常含泪水？因为我对这土地爱得深沉。”"},
-  {name:"赵树理",years:"1906—1970",period:"四十年代",school:"山药蛋派",works:"《小二黑结婚》",desc:"解放区文学大众化典范，写农民的家长里短与翻身解放。"},
-  {name:"张爱玲",years:"1920—1995",period:"四十年代",school:"海派",works:"《金锁记》《倾城之恋》",desc:"以苍凉笔触描摹都市男女的欲望、算计与人性幽微。"},
-  {name:"钱钟书",years:"1910—1998",period:"四十年代",school:"学者型小说",works:"《围城》",desc:"“城外的人想冲进去，城里的人想逃出来。”机智与讽刺的巅峰。"},
-  {name:"孙犁",years:"1913—2002",period:"四十年代",school:"荷花淀派",works:"《荷花淀》",desc:"以清新隽永的笔调，写冀中水乡人民的抗战生活。"}
+  {
+    "name": "龚自珍",
+    "years": "1792—1841",
+    "period": "晚清",
+    "school": "近代开端",
+    "bio": "浙江仁和人，号定盦，曾在京任礼部主事。1839 年辞官南归，又北上接取家眷，往返途中写成三百余首《己亥杂诗》。",
+    "books": [
+      "己亥杂诗"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/龚自珍",
+    "credit": "https://commons.wikimedia.org/wiki/File:Gong_Zizhen.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "杭州 · 北京",
+    "topic": "诗里的去与留",
+    "study": "仕途与学问交织在龚自珍的一生里。他关心人才选拔、边疆与社会积弊，议论散见于《定庵文集》。到了《己亥杂诗》，奏议里难以容下的失落、愤懑与私人情谊，都能在旅途的片刻里现身。",
+    "prompt": "找出诗中两种运动方向。马鞭指向远处，花瓣却落向地面，这两条路怎样通向同一个选择？",
+    "other": "少年中国说"
+  },
+  {
+    "name": "梁启超",
+    "years": "1873—1929",
+    "period": "晚清",
+    "school": "诗界革命",
+    "bio": "广东新会人，师从康有为。戊戌变法失败后流亡日本，先后主持《清议报》《新民丛报》，把政治议论写给报刊读者，晚年转向学术研究。",
+    "books": [
+      "少年中国说"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/梁启超",
+    "credit": "https://commons.wikimedia.org/wiki/File:MinistroDeJusticiaLiangQichao.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "新会 · 横滨",
+    "topic": "把政论写给陌生人",
+    "study": "他在报刊上连续写作《新民说》，讨论公德、权利与国家。文章常在比喻、设问和直接呼告之间切换，使隔着纸页的读者也像置身演讲现场。晚年的《清代学术概论》又把视线转向思想流变。",
+    "prompt": "如果删去《少年中国说》中成对的排比，只留下论点，它还能鼓动读者吗？",
+    "other": "文学改良刍议"
+  },
+  {
+    "name": "黄遵宪",
+    "years": "1848—1905",
+    "period": "晚清",
+    "school": "诗界革命",
+    "bio": "广东嘉应州人，曾出使日本，在美国、新加坡等地任职。他把旅途所见写进旧体诗，晚年归居梅州人境庐。",
+    "books": [
+      "人境庐诗草"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/黄遵宪",
+    "credit": "https://commons.wikimedia.org/wiki/File:Huang_Zun_Xian.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "梅州 · 东京",
+    "topic": "轮船怎样驶进旧诗",
+    "study": "在日本任职的经历促成了《日本杂事诗》和《日本国志》。前者以诗配注，后者以史志记录制度与社会。面对同一件域外见闻，诗句保留感官的惊异，注释则容纳解释所需的细节。",
+    "prompt": "读《今别离》时留意车、船、电报各自改变了离别的哪一刻。",
+    "other": "己亥杂诗"
+  },
+  {
+    "name": "鲁迅",
+    "years": "1881—1936",
+    "period": "五四",
+    "school": "新文学奠基人",
+    "bio": "本名周树人，生于浙江绍兴。早年赴日本学医，后来转向文学。1918 年以鲁迅为笔名发表《狂人日记》，此后在北京、厦门、广州任教，晚年定居上海。",
+    "books": [
+      "狂人日记",
+      "呐喊",
+      "孔乙己",
+      "彷徨",
+      "祝福",
+      "记念刘和珍君",
+      "一件小事"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/鲁迅",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E9%B2%81%E8%BF%85_1933%E5%B9%B45%E6%9C%8826%E6%97%A5%E6%91%84%E4%BA%8E%E4%B8%8A%E6%B5%B7.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "pos": "5%",
+    "route": "绍兴 · 仙台 · 上海",
+    "topic": "谁在围观，谁在讲述",
+    "study": "从《呐喊》到《彷徨》，鲁迅反复让见证者讲述别人的不幸。酒店的小伙计、回乡的知识分子各有自己的局限。转入《野草》的散文诗和《朝花夕拾》的回忆文字，他又让讲述者审问自己的记忆与选择。",
+    "prompt": "比较小伙计对孔乙己的笑和《祝福》中“我”的迟疑。读者在什么时候开始怀疑讲故事的人？",
+    "other": "骆驼祥子"
+  },
+  {
+    "name": "胡适",
+    "years": "1891—1962",
+    "period": "五四",
+    "school": "文学革命",
+    "bio": "安徽绩溪人，生于上海。留学美国期间参与白话诗实验，1917 年在《新青年》发表《文学改良刍议》，回国后任教于北京大学。",
+    "books": [
+      "文学改良刍议",
+      "尝试集"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/胡适",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E6%BE%82%E6%89%80%E6%B4%97%E8%83%A1%E9%81%A9%E6%9C%89%E8%89%B2%E7%85%A7_%28cropped%29.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "绩溪 · 纽约 · 北京",
+    "topic": "一次可以失败的实验",
+    "study": "《尝试集》的书名保留了试验意味。胡适一面在诗里试用口语，一面通过文章讨论白话的历史。后来他在《白话文学史》中重新整理民歌、佛经翻译与通俗叙事的线索，为当下的主张寻找来路。",
+    "prompt": "把《文学改良刍议》的主张当作尺子，看看《尝试集》中哪些诗句仍带有旧诗的痕迹。",
+    "other": "再别康桥"
+  },
+  {
+    "name": "郭沫若",
+    "years": "1892—1978",
+    "period": "五四",
+    "school": "创造社",
+    "bio": "四川乐山人，原名郭开贞。留日学医期间开始写新诗，1921 年参与创办创造社，同年出版《女神》。后来又从事古文字研究和历史剧创作。",
+    "books": [
+      "女神"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/郭沫若",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E9%83%AD%E5%BC%80%E8%B4%9E.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "乐山 · 福冈",
+    "topic": "让神话进入当下",
+    "study": "《女神》里，凤凰、天狗和自然力都获得了第一人称的声音。后来创作历史剧《屈原》时，他又借古人的处境回应战争年代的现实。神话和历史给了诗人一副可以公开发言的面具。",
+    "prompt": "把《天狗》的动词读快，再对读《死水》的整齐节拍，两种反抗听上去有什么区别？",
+    "other": "死水"
+  },
+  {
+    "name": "冰心",
+    "years": "1900—1999",
+    "period": "五四",
+    "school": "文学研究会",
+    "bio": "原名谢婉莹，福建长乐人，童年曾在烟台海边生活。五四时期开始发表小说和小诗，赴美求学前后又以书信形式为儿童写作。",
+    "books": [
+      "繁星",
+      "春水"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/冰心",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E8%B0%A2%E5%A9%89%E8%8E%B9%E5%A5%B3%E5%A3%AB.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "pos": "5%",
+    "route": "烟台 · 北京 · 波士顿",
+    "topic": "写给一个具体的孩子",
+    "study": "从早期问题小说《两个家庭》到《寄小读者》，冰心不断调整说话对象。受泰戈尔短诗启发，她将零散感想压缩成小诗，又在通信中把远行、疾病和思乡讲给素未谋面的孩子听。",
+    "prompt": "挑一首带称呼的小诗，试着删去称呼。诗里的亲密感从哪里来？",
+    "other": "雨巷"
+  },
+  {
+    "name": "郁达夫",
+    "years": "1896—1945",
+    "period": "五四",
+    "school": "创造社",
+    "bio": "浙江富阳人。留学日本期间参与创办创造社，在小说中写出留学生的孤独。抗战期间到南洋从事文化工作，1945 年在苏门答腊遇害。",
+    "books": [
+      "沉沦"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/郁达夫",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E9%83%81%E9%81%94%E5%A4%AB-1.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "pos": "5%",
+    "route": "富阳 · 东京 · 南洋",
+    "topic": "私人感受的边界",
+    "study": "《沉沦》以紧贴人物意识的叙述引起讨论。《春风沉醉的晚上》把一个穷困读书人与女工放进邻近的居室，读者开始看见自怜之外的劳动和贫困。《故都的秋》又让细碎的声音承担乡愁。",
+    "prompt": "读到主人公对周围人目光的猜测时，分清哪些是事实，哪些只是他自己的推断。",
+    "other": "狂人日记"
+  },
+  {
+    "name": "徐志摩",
+    "years": "1897—1931",
+    "period": "五四",
+    "school": "新月派",
+    "bio": "浙江海宁人，曾在美国和英国求学。在剑桥的生活成为他反复书写的记忆。回国后参与新月社，编辑《晨报副刊·诗镌》，1931 年因空难去世。",
+    "books": [
+      "再别康桥"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/徐志摩",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E5%BF%97%E6%91%A9%E8%82%96%E5%83%8F%E7%85%A7.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "海宁 · 剑桥",
+    "topic": "告别如何变成音乐",
+    "study": "从《志摩的诗》到《翡冷翠的一夜》，徐志摩常让口语在长短不齐的诗行间起伏。他也写散文，翻译外国诗歌。《再别康桥》把一次故地重游压缩成摇曳的水草、倒影与无法唱出的歌。",
+    "prompt": "逐节标出“我”的动作。什么时候他还在看风景，什么时候他已经想成为风景的一部分？",
+    "other": "雨巷"
+  },
+  {
+    "name": "闻一多",
+    "years": "1899—1946",
+    "period": "五四",
+    "school": "新月派",
+    "bio": "湖北浠水人，清华求学后赴美学习美术。回国后参与新诗格律讨论，后来在西南联大研究古典文学。1946 年在昆明遇刺。",
+    "books": [
+      "死水",
+      "红烛"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/闻一多",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E9%97%BB%E4%B8%80%E5%A4%9A01.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "浠水 · 昆明",
+    "topic": "从画面到格律",
+    "study": "留美期间的绘画训练使闻一多格外敏感于色彩和构图。他在《诗的格律》中讨论音乐、绘画与建筑之美，后来转入《诗经》、楚辞和神话研究，仍关注语言背后的仪式和形象。",
+    "prompt": "把《死水》每一行的字数和停顿分别标出来。字数相近的句子，读起来是否一样快？",
+    "other": "女神"
+  },
+  {
+    "name": "茅盾",
+    "years": "1896—1981",
+    "period": "三十年代",
+    "school": "左翼文学",
+    "bio": "浙江桐乡乌镇人，本名沈德鸿，字雁冰。曾在商务印书馆工作，主持《小说月报》革新，参与发起文学研究会。三十年代以小说观察城乡经济的变动。",
+    "books": [
+      "子夜",
+      "春蚕"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/茅盾",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E8%8C%85%E7%9B%BE%E6%B2%88%E9%9B%81%E5%86%B0.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "pos": "5%",
+    "route": "乌镇 · 上海",
+    "topic": "一条蚕丝通向哪里",
+    "study": "编辑《小说月报》让茅盾接触大量译作与新文学来稿。以《幻灭》《动摇》《追求》组成的《蚀》写知识青年的困顿，《子夜》则把叙事拉向工厂、家庭与交易所之间的相互牵制。",
+    "prompt": "《春蚕》里的农民和《子夜》里的实业家都在算账。谁能决定最后的价格？",
+    "other": "骆驼祥子"
+  },
+  {
+    "name": "巴金",
+    "years": "1904—2005",
+    "period": "三十年代",
+    "school": "家族小说",
+    "bio": "原名李尧棠，生于成都一个大家庭。离家到南京、上海求学，后赴法国。回国后写作《激流三部曲》，也长期从事编辑和翻译。",
+    "books": [
+      "家",
+      "春",
+      "秋"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/巴金",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ba_Jin%2C_Berlin_1956.jpg",
+    "label": "Hans-Joachim Koch · CC BY-SA 4.0 · 灰度裁切",
+    "route": "成都 · 巴黎 · 上海",
+    "topic": "离家以后",
+    "study": "《家》《春》《秋》把一个家族分散到几代人身上。巴金一面同情不得不让步的人，一面把离开的可能交给年轻人。到了晚年的《随想录》，审视家庭权威的目光也转向了自己的往事。",
+    "prompt": "把觉新的退让和觉慧的出走放在一起。谁在为这两种选择承担后果？",
+    "other": "雷雨"
+  },
+  {
+    "name": "老舍",
+    "years": "1899—1966",
+    "period": "三十年代",
+    "school": "京味文学",
+    "bio": "本名舒庆春，生于北京。曾在伦敦教授汉语，回国后在济南、青岛任教。抗战中参与组织文艺界抗敌协会，后来写出话剧《茶馆》。",
+    "books": [
+      "骆驼祥子"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/老舍",
+    "credit": "https://commons.wikimedia.org/wiki/File:Standard_compressed_lao-she.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "pos": "5%",
+    "route": "北京 · 伦敦 · 青岛",
+    "topic": "城市里的说话声",
+    "study": "在英国生活时，老舍写下《二马》，从异乡回看国人的处境。《骆驼祥子》让街巷和车厂进入人物命运，后来的《茶馆》则让三幕戏发生在同一间茶馆，用顾客的更替丈量时代。",
+    "prompt": "把祥子心里盘算车钱的段落读出声，听听叙述者在哪里悄悄换成了人物的口吻。",
+    "other": "孔乙己"
+  },
+  {
+    "name": "曹禺",
+    "years": "1910—1996",
+    "period": "三十年代",
+    "school": "话剧",
+    "bio": "本名万家宝，生于天津。在南开接触戏剧，在清华读书时完成《雷雨》。抗战时期在重庆等地从事戏剧教育，后来主持北京人民艺术剧院工作。",
+    "books": [
+      "雷雨",
+      "日出"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/曹禺",
+    "credit": "https://commons.wikimedia.org/wiki/File:Young_Cao_Yu.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "天津 · 北京 · 重庆",
+    "topic": "一间房里的秘密",
+    "study": "从《雷雨》到《日出》，戏剧的中心发生了移动。前者把隐秘的亲属关系压进有限的时空，后者用一系列来访者拼出都市的横断面。《北京人》又把衰败写进一家人的日常停顿。",
+    "prompt": "分别记录观众和周朴园何时知道侍萍的身份。信息差如何让一句家常话突然变得紧张？",
+    "other": "家"
+  },
+  {
+    "name": "沈从文",
+    "years": "1902—1988",
+    "period": "三十年代",
+    "school": "京派",
+    "bio": "原名沈岳焕，湖南凤凰人。少年时跟随部队辗转湘西，后到北京学习写作，曾在青岛、昆明等地任教。后半生致力于文物与服饰研究。",
+    "books": [
+      "边城"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/沈从文",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shencongwen001.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "pos": "5%",
+    "route": "凤凰 · 北平 · 昆明",
+    "topic": "渡口之外的湘西",
+    "study": "《边城》把湘西凝聚在一处渡口，《湘行散记》则沿水路展开，留下船工、商人和岸边居民的身影。把两者对读，可以看见作家怎样从实际旅途中挑选材料，重新安排小说的距离和节奏。",
+    "prompt": "试从老船夫的立场重述翠翠的婚事。他的好意怎样一步步增加了误会？",
+    "other": "荷花淀"
+  },
+  {
+    "name": "戴望舒",
+    "years": "1905—1950",
+    "period": "三十年代",
+    "school": "现代派",
+    "bio": "浙江杭州人，曾在上海学习法语，后赴法国。1928 年《雨巷》刊于《小说月报》。三十年代参与《现代》的编辑工作，抗战时期在香港办报。",
+    "books": [
+      "雨巷"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/戴望舒",
+    "credit": "https://commons.wikimedia.org/wiki/File:Dai_Wangshu.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "杭州 · 上海 · 香港",
+    "topic": "走出雨巷以后",
+    "study": "《我的记忆》收录了早年的诗作。后来戴望舒逐渐放松对押韵和整齐节奏的依赖。抗战中在香港被捕入狱后，他在《我用残损的手掌》中以触觉遍历国土，个人身体与公共经验紧紧相连。",
+    "prompt": "《雨巷》里姑娘走近又远去，哪些重复词让这段距离显得特别长？",
+    "other": "我爱这土地"
+  },
+  {
+    "name": "艾青",
+    "years": "1910—1996",
+    "period": "四十年代",
+    "school": "抗战诗歌",
+    "bio": "原名蒋正涵，浙江金华人。早年赴法国学习绘画，归国后在狱中写下《大堰河——我的保姆》。抗战时期辗转多地，1941 年抵达延安。",
+    "books": [
+      "我爱这土地"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/艾青",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ai_Qing_1929.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "金华 · 巴黎 · 延安",
+    "topic": "用触觉写土地",
+    "study": "绘画经验让艾青习惯从光线、颜色和物体的质地进入诗。《大堰河——我的保姆》从一个人的劳作写起，到了《雪落在中国的土地上》，寒冷把散落各处的陌生人联系起来。",
+    "prompt": "如果全诗都由鸟来讲述，《我爱这土地》最后两行还能产生同样的力量吗？",
+    "other": "雨巷"
+  },
+  {
+    "name": "赵树理",
+    "years": "1906—1970",
+    "period": "四十年代",
+    "school": "山药蛋派",
+    "bio": "山西沁水人，熟悉乡村曲艺，做过教师和报刊编辑。1943 年发表《小二黑结婚》，后来又在《李有才板话》中将民间说唱带入小说。",
+    "books": [
+      "小二黑结婚"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/赵树理",
+    "credit": "https://commons.wikimedia.org/wiki/File:Zhao_Shuli.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "沁水 · 太行山",
+    "topic": "绰号里的村庄",
+    "study": "在乡村生活和基层文化工作中，赵树理熟悉人们怎样听故事、评是非。《李有才板话》让人物用顺口溜议论村中事务，《小二黑结婚》则把婚恋纠纷编排成一连串听众容易追踪的场面。",
+    "prompt": "把开头两个绰号换成人物本名。读者还会在人物开口之前就对他们作出判断吗？",
+    "other": "荷花淀"
+  },
+  {
+    "name": "张爱玲",
+    "years": "1920—1995",
+    "period": "四十年代",
+    "school": "海派",
+    "bio": "本名张煐，生于上海。香港大学的求学生活因战争中断，回到上海后陆续发表小说，结集为《传奇》。五十年代经香港移居美国。",
+    "books": [
+      "金锁记",
+      "倾城之恋"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/张爱玲",
+    "credit": "https://commons.wikimedia.org/wiki/File:1944%E5%B9%B4%E7%9A%84%E5%BC%A0%E7%88%B1%E7%8E%B2.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "上海 · 香港",
+    "topic": "从房间看一座城",
+    "study": "《传奇》中的人物常在亲属、财产和婚姻之间衡量自己的处境。《流言》里的散文则从服饰、电影和街头声音观察都市。把两本书合读，可以看出她怎样让一件衣服透露人物竭力遮掩的身份。",
+    "prompt": "给《金锁记》中的镜子和门窗做标记。谁能看见别人，谁只能听见隔壁的声音？",
+    "other": "家"
+  },
+  {
+    "name": "钱钟书",
+    "years": "1910—1998",
+    "period": "四十年代",
+    "school": "学者型小说",
+    "bio": "江苏无锡人，毕业于清华大学，曾赴牛津、巴黎求学。回国后任教，四十年代在上海写成《围城》，后来专注于古典文学和比较文学研究。",
+    "books": [
+      "围城"
+    ],
+    "ref": "https://zh.wikipedia.org/wiki/钱钟书",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E9%92%B1%E9%92%9F%E4%B9%A6.jpg",
+    "label": "肖像来源 · Wikimedia Commons",
+    "route": "无锡 · 牛津 · 上海",
+    "topic": "比喻怎样拆穿体面",
+    "study": "散文集《写在人生边上》、小说集《人·兽·鬼》和长篇《围城》都善于把相距很远的事物并置。后来在《谈艺录》《管锥编》中，这种跨越语言与年代的联想又成为比较文本的方法。",
+    "prompt": "每逢方鸿渐替自己辩解，停下来找找叙述者的比喻。两种声音对同一件事的评价相差多远？",
+    "other": "子夜"
+  },
+  {
+    "name": "孙犁",
+    "years": "1913—2002",
+    "period": "四十年代",
+    "school": "荷花淀派",
+    "bio": "原名孙树勋，河北安平人。抗战期间在冀中从事教育和宣传工作，后赴延安，1945 年发表《荷花淀》。长期在《天津日报》编辑文艺副刊。",
+    "books": [
+      "荷花淀"
+    ],
+    "ref": "https://www.chinawriter.com.cn/n1/2016/0627/c404946-28492518.html",
+    "route": "安平 · 冀中 · 天津",
+    "topic": "战争中的日常手势",
+    "study": "《白洋淀纪事》汇集了孙犁书写冀中生活的小说和散文。《荷花淀》从编席写起，《芦花荡》则让一位老人的自尊推动故事。劳动本领和地方知识到了战时有了另一层用途。",
+    "prompt": "妇女们划船探望丈夫时为什么要相互打趣？从对话里辨认没有直接说出口的担心。",
+    "other": "边城"
+  }
 ];
-
 const SCHOOLS = [
-  {tag:"1921 成立", name:"文学研究会", slogan:"为人生而艺术", desc:"中国现代文学史上第一个纯文学社团，主张文学“为人生”，倾向现实主义。", people:"周作人 · 沈雁冰 · 郑振铎 · 叶圣陶"},
-  {tag:"1921 成立", name:"创造社", slogan:"为艺术而艺术", desc:"倾向浪漫主义与自我表现，早期标举“为艺术”，后转向革命文学。", people:"郭沫若 · 郁达夫 · 成仿吾 · 张资平"},
-  {tag:"1923 成立", name:"新月社", slogan:"理性节制 · 格律之美", desc:"倡导新格律诗，追求诗歌的“音乐美、绘画美、建筑美”。", people:"徐志摩 · 闻一多 · 梁实秋"},
-  {tag:"1924 成立", name:"语丝社", slogan:"任意而谈 · 无所顾忌", desc:"以散文和小品文著称，形成泼辣幽默的“语丝体”。", people:"鲁迅 · 周作人 · 林语堂"},
-  {tag:"1930 成立", name:"中国左翼作家联盟", slogan:"普罗文学 · 大众化", desc:"简称“左联”，将文学与无产阶级革命相结合，推动左翼文学蓬勃发展。", people:"鲁迅 · 茅盾 · 夏衍 · 冯雪峰"},
-  {tag:"流派", name:"京派", slogan:"文学的独立与审美", desc:"以北平为中心，追求文学的艺术性与古典美，疏离政治。", people:"沈从文 · 废名 · 朱光潜 · 萧乾"},
-  {tag:"流派", name:"海派", slogan:"都市 · 现代 · 摩登", desc:"以上海为中心，书写都市生活与消费文化，追求新奇与先锋。", people:"张爱玲 · 穆时英 · 施蛰存 · 刘呐鸥"},
-  {tag:"流派", name:"山药蛋派", slogan:"土里土气 · 通俗易懂", desc:"解放区大众化文学的典型，语言质朴，贴近农民生活。", people:"赵树理 · 马烽 · 西戎"},
-  {tag:"流派", name:"荷花淀派", slogan:"清新 · 诗意 · 隽永", desc:"以孙犁为代表，笔调清新明净，充满诗情画意。", people:"孙犁 · 刘绍棠 · 从维熙"}
+  {
+    "tag": "1921 成立",
+    "name": "文学研究会",
+    "slogan": "为人生而艺术",
+    "desc": "1921 年在北京成立，成员关心文学与社会生活的联系，提倡研究、翻译和创作。",
+    "people": "周作人 · 沈雁冰 · 郑振铎 · 叶圣陶",
+    "books": [
+      "繁星",
+      "春水"
+    ],
+    "note": "从冰心的小诗进入“为人生”，可以看到文学研究会成员关心的生活也包括儿童的心事和家庭中细微的情感。这里选的是成员作品，不能概括全社的风格。",
+    "essay": [
+      "邵宁宁 · 从“文学研究会”到“文学研究所”",
+      "https://image.chinawriter.com.cn/n1/2022/0218/c404063-32354454.html"
+    ]
+  },
+  {
+    "tag": "1921 成立",
+    "name": "创造社",
+    "slogan": "为艺术而艺术",
+    "desc": "倾向浪漫主义与自我表现，早期标举“为艺术”，后转向革命文学。",
+    "people": "郭沫若 · 郁达夫 · 成仿吾 · 张资平",
+    "books": [
+      "女神",
+      "沉沦"
+    ],
+    "note": "《女神》让自我占满宇宙，《沉沦》却让它在别人的目光下不断缩小。两者都把个人感受推到前景，浪漫主义因此有了昂扬和脆弱两副面孔。",
+    "essay": [
+      "姜涛、丁雄飞 · 姜涛谈文学研究会、创造社与新诗",
+      "https://www.chinawriter.com.cn/n1/2021/0822/c405057-32202669.html"
+    ]
+  },
+  {
+    "tag": "1923 成立",
+    "name": "新月社",
+    "slogan": "理性节制 · 格律之美",
+    "desc": "倡导新格律诗，追求诗歌的“音乐美、绘画美、建筑美”。",
+    "people": "徐志摩 · 闻一多 · 梁实秋",
+    "books": [
+      "再别康桥",
+      "死水",
+      "红烛"
+    ],
+    "note": "新月诗人追求可以听见的秩序。徐志摩让节奏随水波起伏，闻一多让整齐的诗行包住腐败的景象。同样讲究形式，听觉效果却迥异。",
+    "essay": [
+      "袁洪权 · 作为新文学史问题的“新月派”（1950—1957）",
+      "https://www.chinawriter.com.cn/n1/2023/0131/c448914-32615174.html"
+    ]
+  },
+  {
+    "tag": "1924 成立",
+    "name": "语丝社",
+    "slogan": "任意而谈 · 无所顾忌",
+    "desc": "以散文和小品文著称，形成泼辣幽默的“语丝体”。",
+    "people": "鲁迅 · 周作人 · 林语堂",
+    "books": [
+      "记念刘和珍君"
+    ],
+    "note": "读《语丝》上的这篇纪念文字，留意鲁迅怎样在追忆与驳论之间来回转身。写一个具体的人，同时也在回答报刊上对遇难者的污蔑。",
+    "essay": [
+      "夏寅 · 《语丝》体制之形成与北京的报刊出版",
+      "https://www.chinawriter.com.cn/n1/2022/0708/c419387-32469438.html"
+    ]
+  },
+  {
+    "tag": "1930 成立",
+    "name": "中国左翼作家联盟",
+    "slogan": "普罗文学 · 大众化",
+    "desc": "简称“左联”，将文学与无产阶级革命相结合，推动左翼文学蓬勃发展。",
+    "people": "鲁迅 · 茅盾 · 夏衍 · 冯雪峰",
+    "books": [
+      "春蚕",
+      "子夜"
+    ],
+    "note": "把收茧的价钱与公债市场的行情对照，抽象的资本有了两张面孔。左翼文学的社会分析在茅盾笔下常从一笔算不平的账开始。",
+    "essay": [
+      "中国现代文学馆 · 茅盾《子夜》手稿档案解密",
+      "https://www.chinawriter.com.cn/n1/2025/0226/c419382-40426616.html"
+    ]
+  },
+  {
+    "tag": "流派",
+    "name": "京派",
+    "slogan": "文学的独立与审美",
+    "desc": "以北平为中心，追求文学的艺术性与古典美，疏离政治。",
+    "people": "沈从文 · 废名 · 朱光潜 · 萧乾",
+    "books": [
+      "边城"
+    ],
+    "note": "沈从文在远离湘西的城市回望故乡。渡口的安静来自叙述者对细节的耐心选择，故事中的失踪、误会与死亡却在不断松动这幅风景。",
+    "essay": [
+      "朱明荣 · 重读沈从文 让心灵回到“湘西”",
+      "https://www.chinawriter.com.cn/n1/2026/0513/c404063-40719104.html"
+    ]
+  },
+  {
+    "tag": "流派",
+    "name": "海派",
+    "slogan": "都市 · 现代 · 摩登",
+    "desc": "以上海为中心，书写都市生活与消费文化，追求新奇与先锋。",
+    "people": "张爱玲 · 穆时英 · 施蛰存 · 刘呐鸥",
+    "books": [
+      "金锁记",
+      "倾城之恋"
+    ],
+    "note": "沿着张爱玲的室内陈设读下去，镜子、屏风、门窗都在分配谁能看见谁。都市生活最隐秘的权力关系常常就在这些物件之间发生。",
+    "essay": [
+      "刘川鄂 · 张爱玲的文学史评价及创作启示",
+      "https://www.chinawriter.com.cn/n1/2025/1013/c404030-40580903.html"
+    ]
+  },
+  {
+    "tag": "流派",
+    "name": "山药蛋派",
+    "slogan": "土里土气 · 通俗易懂",
+    "desc": "解放区大众化文学的典型，语言质朴，贴近农民生活。",
+    "people": "赵树理 · 马烽 · 西戎",
+    "books": [
+      "小二黑结婚"
+    ],
+    "note": "这个后来形成的流派名称，常被用来回看赵树理的创作。绰号、闲话和环环相扣的故事让村庄自己发声，也让读者听见舆论对青年的压力。",
+    "essay": [
+      "李国华 · 论赵树理小说中的“情”“理”问题",
+      "https://www.chinawriter.com.cn/n1/2016/1222/c404030-28968635.html"
+    ]
+  },
+  {
+    "tag": "流派",
+    "name": "荷花淀派",
+    "slogan": "清新 · 诗意 · 隽永",
+    "desc": "以孙犁为代表，笔调清新明净，充满诗情画意。",
+    "people": "孙犁 · 刘绍棠 · 从维熙",
+    "books": [
+      "荷花淀"
+    ],
+    "note": "后来被称为荷花淀派的作家常从日常小事进入战争。孙犁先让读者熟悉妇女们说笑的节奏，水面上突然响起的枪声才格外清晰。",
+    "essay": [
+      "熊权 · “荷花淀”与晋察冀抗战文学经验",
+      "https://wyb.chinawriter.com.cn/content/202506/30/content79846.html"
+    ]
+  },
+  {
+    "name": "现代派",
+    "tag": "文学思潮与风格",
+    "slogan": "意象与暗示",
+    "desc": "以《现代》等刊物为阵地，探索都市经验与内心感觉之间的联系。",
+    "people": "戴望舒 · 卞之琳",
+    "books": [
+      "雨巷"
+    ],
+    "note": "现代派诗歌把心绪变成街景。戴望舒让雨、油纸伞和脚步声彼此重复，空间几乎没有变化，读者却跟着节拍在希望与失落间往复。",
+    "essay": [
+      "程朝霞 · 一首感伤凄清的婉歌",
+      "https://www.chinawriter.com.cn/2013/2013-07-30/169081.html"
+    ]
+  },
+  {
+    "name": "诗界革命",
+    "tag": "文学思潮与风格",
+    "slogan": "旧诗中的新经验",
+    "desc": "晚清诗人尝试用传统格律容纳新的语言和域外经验。",
+    "people": "黄遵宪 · 梁启超",
+    "books": [
+      "人境庐诗草",
+      "己亥杂诗"
+    ],
+    "note": "把龚自珍作为先声，再读黄遵宪，变化就很清楚。旧体诗可以容纳辞官时的矛盾，也能试着表达火车改变离别速度后的陌生感。",
+    "essay": [
+      "孙守让 · 《人境庐诗草笺注》的编撰、出版与修订",
+      "https://www.chinawriter.com.cn/n1/2025/0828/c404063-40551575.html"
+    ]
+  },
+  {
+    "name": "京味文学",
+    "tag": "文学思潮与风格",
+    "slogan": "北平的街巷与人情",
+    "desc": "以北京的方言、生活习惯与市民经验塑造人物。",
+    "people": "老舍",
+    "books": [
+      "骆驼祥子"
+    ],
+    "note": "京味小说的地方感也来自人物替自己算账的语气。祥子相信自己的力气，叙述者时而顺着他的盘算说话，时而退后一步，让读者听出其中的天真。",
+    "essay": [
+      "常永红 · 分析老舍作品的“京味”语言",
+      "https://www.chinawriter.com.cn/2013/2013-12-11/184851.html"
+    ]
+  }
 ];
-
-const WORKS = [
-  {title:"《狂人日记》",author:"鲁迅 · 1918",quote:"凡事总须研究，才会明白。"},
-  {title:"《女神》",author:"郭沫若 · 1921",quote:"我为我心爱的人儿，燃到了这般模样！"},
-  {title:"《呐喊》",author:"鲁迅 · 1923",quote:"其实地上本没有路，走的人多了，也便成了路。"},
-  {title:"《子夜》",author:"茅盾 · 1933",quote:"这是子夜，黑暗与黎明的交替时分。"},
-  {title:"《家》",author:"巴金 · 1931",quote:"青春是美丽的东西。"},
-  {title:"《骆驼祥子》",author:"老舍 · 1936",quote:"他以为一直跑，就能跑出这个穷苦的日子。"},
-  {title:"《雷雨》",author:"曹禺 · 1933",quote:"命运对人，总是不肯轻易放过的。"},
-  {title:"《边城》",author:"沈从文 · 1934",quote:"这个人也许永远不回来了，也许明天回来。"},
-  {title:"《金锁记》",author:"张爱玲 · 1943",quote:"三十年前的月亮早已沉了下去。"},
-  {title:"《围城》",author:"钱钟书 · 1947",quote:"城外的人想冲进去，城里的人想逃出来。"},
-  {title:"《小二黑结婚》",author:"赵树理 · 1943",quote:"金旺、兴旺这两个，是村里的一霸。"},
-  {title:"《荷花淀》",author:"孙犁 · 1945",quote:"月亮升起来，院子里凉爽得很。"}
-];
-
+const BOOKS = {
+  "己亥杂诗": {
+    "source": "己亥雜詩",
+    "note": "组诗不断转换说话的位置。一首里，辞官人骑马离京，下一刻却把自己比作落花。把落花想成来年的春泥，离开的动作便有了朝向未来的力量。",
+    "reader": "",
+    "poemLabel": "其五",
+    "poem": "浩荡离愁白日斜，吟鞭东指即天涯。\n落红不是无情物，化作春泥更护花。"
+  },
+  "少年中国说": {
+    "source": "少年中國說",
+    "note": "梁启超把国家想象成一个有年龄的人，再让读者在老少对举中选择自己的位置。读到结尾，可以听见句子越来越短，议论逐渐变成了集体朗诵。",
+    "reader": ""
+  },
+  "人境庐诗草": {
+    "source": "人境廬詩草",
+    "note": "车船、电报进入旧体诗后，连相思也有了新的尺度。读《今别离》时留意那个矛盾，消息传得越快，等待回音的人反倒越焦急。",
+    "reader": ""
+  },
+  "狂人日记": {
+    "source": "狂人日記",
+    "note": "文言小序先宣布病人已经痊愈，白话日记才把他的恐惧交到读者手里。看到结尾再回头想，所谓痊愈，是否意味着重新接受他曾经看破的规矩？",
+    "reader": ""
+  },
+  "呐喊": {
+    "source": "吶喊",
+    "note": "自序里的铁屋困境贯穿全书。呐喊也许能唤醒熟睡的人，却无法保证他们能走出去。从这个犹疑出发，小说里的沉默尤其值得听。",
+    "reader": ""
+  },
+  "孔乙己": {
+    "source": "孔乙己",
+    "note": "酒店按坐与站区分客人，孔乙己穿着长衫却站着喝酒。只用一种姿势，鲁迅便写出了读书人的自我想象和他在众人眼里的实际位置。",
+    "reader": ""
+  },
+  "彷徨": {
+    "source": "彷徨",
+    "note": "把《祝福》和《在酒楼上》并读，会发现回乡者常常带着新知识，却在需要回答具体问题时退缩。题目里的迟疑藏在叙述者身上。",
+    "reader": ""
+  },
+  "祝福": {
+    "source": "祝福",
+    "note": "小说开头已交代祥林嫂的死亡，读者仍得跟着叙述者把往事重走一遍。每逢年节，谁能碰祭器、谁要退开，成为鲁镇划分人的办法。",
+    "reader": ""
+  },
+  "记念刘和珍君": {
+    "source": "記念劉和珍君",
+    "note": "文章几次停下来，反复追问还有什么话可说。停顿让公共事件重新显出一个人的面容，也让读者感到悼念与愤怒怎样争夺同一句话。",
+    "reader": ""
+  },
+  "一件小事": {
+    "source": "一件小事",
+    "note": "车夫扶起老妇人后，叙述中的高低忽然改变。坐在车上的乘客不得不仰视拉车的人，空间关系把一次道德上的震动写得可见。",
+    "reader": ""
+  },
+  "文学改良刍议": {
+    "source": "文學改良芻議",
+    "note": "八项主张中，有的谈内容，有的细到用典和对仗。把它们看成一张修改稿纸的清单，就能理解文学革新怎样进入一句话的内部。",
+    "reader": ""
+  },
+  "尝试集": {
+    "source": "",
+    "note": "白话写进诗以后，句子如何停顿成了真正的难题。读《蝴蝶》时可以遮住分行，再念一遍，看看口语的节拍如何替诗句划出边界。",
+    "reader": "https://weread.qq.com/web/reader/d5232ee072141d61d520b17"
+  },
+  "女神": {
+    "source": "",
+    "note": "《天狗》里的吞食从天体一路逼近身体。动词越密集，自我越膨胀，直到连自己也被卷入破坏之中，解放的快感因此带上危险。",
+    "reader": "https://weread.qq.com/web/reader/4fd32ae072141d654fd6f66"
+  },
+  "繁星": {
+    "source": "",
+    "note": "短诗常在一个具体画面后突然停住。星光、花朵和孩子不必讲完一个故事，读者却要自己补足凝视它们的人在想什么。",
+    "reader": "https://weread.qq.com/web/reader/f2732d90813ab9ecag0142ba"
+  },
+  "春水": {
+    "source": "",
+    "note": "试着连续读几首向自然发问的小诗。水与花轮流成为谈话对象，心里的劝诫也因此有了可以回应的声音。",
+    "reader": "https://weread.qq.com/web/reader/44b32860813ab9e82g014d56"
+  },
+  "沉沦": {
+    "source": "",
+    "note": "叙述紧贴留学生的目光，风景会随着他的自尊忽明忽暗。主人公把个人屈辱解释成民族处境时，读者既接近他的痛苦，也能察觉他的盲点。",
+    "reader": "https://weread.qq.com/web/reader/1c6326507166b2c61c61fb6"
+  },
+  "再别康桥": {
+    "source": "再別康橋",
+    "note": "开头与结尾的句式近似，声音却从轻转向静。中间那次未能放声的歌唱，让最后的挥手有了克制的重量。",
+    "reader": ""
+  },
+  "死水": {
+    "source": "死水",
+    "note": "诗人偏用鲜艳的颜色写腐烂，让铜锈和油腻获得近乎华丽的外表。整齐的节拍又替它镶了一道边框，美感本身成了讽刺。",
+    "reader": ""
+  },
+  "红烛": {
+    "source": "紅燭",
+    "note": "开篇一次次呼唤红烛，像在盘问一个沉默的自己。光和泪来自同一场燃烧，奉献的愿望里始终留着切身的疼痛。",
+    "reader": ""
+  },
+  "子夜": {
+    "source": "",
+    "note": "把交易所与工厂两组场景放在一起读。吴荪甫在一处发号施令，在另一处却受行情摆布，小说借空间的切换动摇了他掌控一切的幻觉。",
+    "reader": "https://weread.qq.com/web/reader/66332f50813ab7de2g0142e2"
+  },
+  "春蚕": {
+    "source": "",
+    "note": "养蚕越成功，老通宝一家越接近破产。叙事耐心记录每一份劳动，等到蚕茧上市，读者才看清决定收成价值的人远在村外。",
+    "reader": "https://weread.qq.com/web/reader/dd032630813ab9c7bg013a8a"
+  },
+  "家": {
+    "source": "",
+    "note": "觉新一次次替家人传话、调停，每次退让似乎都能暂时保住和气。小说的残酷在于，这些微小的妥协最终要由别人付出代价。",
+    "reader": "https://weread.qq.com/web/reader/e5432060715265b3e54f8ad"
+  },
+  "春": {
+    "source": "",
+    "note": "惠表姐的遭遇给淑英预演了一种未来。两个女孩的命运相互映照，离家才从抽象的勇气变成可以安排、需要同伴帮助的行动。",
+    "reader": "https://weread.qq.com/web/reader/0c232cb0585b8e0c2f63318"
+  },
+  "秋": {
+    "source": "",
+    "note": "高家的衰败分散在各房的争执和日常开销里。把它与《家》里的团圆场面并读，便能看到维持家族体面的仪式怎样逐渐失效。",
+    "reader": "https://weread.qq.com/web/reader/c6d326805d12efc6de867f7"
+  },
+  "骆驼祥子": {
+    "source": "駱駝祥子",
+    "note": "祥子把车当作独立生活的保证。每次重新攒钱，他都更愿意相信身体可以换来自由，读者却看到街道、兵乱和疾病怎样一起给身体定价。",
+    "reader": ""
+  },
+  "雷雨": {
+    "source": "",
+    "note": "客厅里的人不断谈论往事，却各自只知道其中一段。等到称谓和血缘终于对上，观众才发现，眼前的冲突早在上一代就已开始。",
+    "reader": "https://weread.qq.com/web/reader/ee9321f0811e2f492g01053b"
+  },
+  "日出": {
+    "source": "",
+    "note": "陈白露的旅馆与小东西的处境相距很远，却靠同一套金钱关系连接。第三幕移开了女主角，让观众看见支撑上层生活的另一面。",
+    "reader": "https://weread.qq.com/web/reader/22732510591da6227dec23b"
+  },
+  "边城": {
+    "source": "",
+    "note": "渡船每天都能把陌生人送到对岸，翠翠和傩送却迟迟传不准彼此的意思。小说把顺畅的渡河与艰难的传情并置，等待便有了形状。",
+    "reader": "https://weread.qq.com/web/reader/08e32e107165919c08ef10a"
+  },
+  "雨巷": {
+    "source": "雨巷",
+    "note": "姑娘的脚步几乎复制了抒情者自己的步态。一次次回旋的韵脚让相遇仿佛已经发生，又像只是独行者把自己的影子投向远处。",
+    "reader": ""
+  },
+  "我爱这土地": {
+    "source": "",
+    "note": "鸟用嘶哑的嗓子歌唱，最后连羽毛也归入泥土。结尾突然换回人的眼睛，前面的假想因此变成一次贴身的自问。",
+    "reader": "https://weread.qq.com/web/reader/095323d0811e32dc2g011f2d"
+  },
+  "小二黑结婚": {
+    "source": "小二黑結婚_(1943年)",
+    "note": "开篇先讲两位长辈的绰号，像村口闲谈。等到婚事引出权力纠葛，读者才发现，谁有资格替谁做主早已藏在笑声里。",
+    "reader": ""
+  },
+  "金锁记": {
+    "source": "",
+    "note": "七巧手里的钱既给她支配家庭的权力，也让她习惯把感情折算成交易。她干预下一代婚姻时，曾经困住她的秩序又借她的手延续。",
+    "reader": "https://weread.qq.com/web/reader/d1b325f0813ab9d6ag012d44"
+  },
+  "倾城之恋": {
+    "source": "",
+    "note": "一座城市陷落，反而让一段反复试探的关系暂时安定下来。把两种尺度放在同一句话里，爱情故事就出现了难以消去的反讽。",
+    "reader": "https://weread.qq.com/web/reader/3d53237071551cd13d5e2fd"
+  },
+  "围城": {
+    "source": "",
+    "note": "方鸿渐靠一张假文凭进入体面社会，接着又不得不维护别人替他想象的身份。留意叙述者那些突如其来的比喻，它们往往先于人物戳破场面话。",
+    "reader": "https://weread.qq.com/web/reader/54c32520715e229954c8b8a"
+  },
+  "荷花淀": {
+    "source": "",
+    "note": "水生嫂听到丈夫要参军，手指被苇眉子划了一下。这个极短的动作替代了大段内心独白，也让后来水上的轻快笑声多了一层分量。",
+    "reader": "https://weread.qq.com/web/reader/39932f107268789c39900e6"
+  }
+};
 const QUOTES = [
   {text:"我劝天公重抖擞，不拘一格降人才。",author:"—— 龚自珍《己亥杂诗》"},
   {text:"其实地上本没有路，走的人多了，也便成了路。",author:"—— 鲁迅《故乡》"},
   {text:"轻轻的我走了，正如我轻轻的来。",author:"—— 徐志摩《再别康桥》"},
   {text:"为什么我的眼里常含泪水？因为我对这土地爱得深沉。",author:"—— 艾青《我爱这土地》"},
-  {text:"城外的人想冲进去，城里的人想逃出来。",author:"—— 钱钟书《围城》"}
+
 ];
 
 const QUIZ = [
@@ -585,89 +2016,647 @@ const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if(cls) n.className = cls; if(html!=null) n.innerHTML = html; return n; };
 
 /* ================= 渲染：时间轴 ================= */
-function renderTimeline(){
-  const rail = $('#timelineRail');
-  PERIODS.forEach(p => {
-    const item = el('div','tl-item reveal');
-    item.style.setProperty('--c', p.color);
-    item.innerHTML = `
-      <span class="tl-dot"></span>
-      <div class="tl-card" role="button" tabindex="0" aria-expanded="false">
-        <div class="tl-head">
-          <h3>${p.name}</h3>
-          <span class="tl-years">${p.years}</span>
-        </div>
-        <div class="tl-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
-        <p class="tl-body">
-          <b>时代背景：</b>${p.bg}<br><br>
-          <b>文学特征：</b>${p.feature}<br><br>
-          <b>代表作家：</b>${p.people}<br>
-          <b>代表作品：</b>${p.works}
-        </p>
-        <span class="tl-toggle">展开</span>
-      </div>`;
-    const card = item.querySelector('.tl-card');
-    card.addEventListener('click', ()=> toggleTl(item));
-    card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleTl(item);} });
-    rail.appendChild(item);
-  });
+WRITERS.push(...ADDITIONS);
+Object.assign(BOOKS,NEWBOOKS);
+const groupsFor={'文学研究会':0,'语丝社':3,'左翼文学':4,'新月派':2,'现代派':9,'新感觉派':9};
+for(const w of ADDITIONS){
+ for(const t of w.books){
+  const i=['晚清','五四','三十年代','四十年代'].indexOf(w.period);
+  const override={'荷塘月色':2,'倪焕之':2,'京华烟云':3,'呼兰河传':3,'太阳照在桑干河上':3,'鸡鸭名家':3,'莎菲女士的日记':2};
+  PERIODS[override[t]??i].books.push(t);
+  if(w.school in groupsFor&&t!=='太阳照在桑干河上')SCHOOLS[groupsFor[w.school]].books.push(t);
+ }
 }
-function toggleTl(item){
-  const open = item.classList.toggle('open');
-  item.querySelector('.tl-card').setAttribute('aria-expanded', open);
-  item.querySelector('.tl-toggle').textContent = open ? '收起' : '展开';
-}
-
-/* ================= 渲染：作家 ================= */
-const periodColor = {晚清:'var(--p1)',五四:'var(--p2)',三十年代:'var(--p3)',四十年代:'var(--p4)'};
-let currentFilter = 'all';
-let currentQuery = '';
-
+let currentFilter='all', currentQuery='', expanded=false;
+const featured=['萧红','张爱玲','鲁迅','朱自清','丁玲','林徽因','秋瑾','老舍','叶圣陶','夏衍','汪曾祺','沈从文'].map(n=>WRITERS.findIndex(w=>w.name===n));
+const order=[...featured,...WRITERS.map((_,i)=>i).filter(i=>!featured.includes(i))];
+const byName=n=>WRITERS.find(w=>w.name===n);
+const authorOf=t=>WRITERS.find(w=>w.books.includes(t));
+const action=(kind,id,label,cls='')=>`<button class="${cls}" data-view="${kind}" data-id="${id}">${label}</button>`;
+const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+const portrait=w=>`<img loading="lazy" src="portraits/${w.name}.${w.name==='孙犁'?'svg':'jpg'}" alt="${w.name==='孙犁'?'孙犁 · 荷花淀题图':w.name+'肖像'}" style="object-position:50% ${w.pos||'27%'}">`;
 function renderWriters(){
-  const grid = $('#writersGrid');
-  grid.innerHTML = '';
-  WRITERS.filter(w =>
-    (currentFilter==='all' || w.period===currentFilter) &&
-    (currentQuery==='' || w.name.includes(currentQuery) || w.works.includes(currentQuery) || w.school.includes(currentQuery))
-  ).forEach(w => {
-    const card = el('div','writer reveal');
-    card.style.setProperty('--c', periodColor[w.period]);
-    card.innerHTML = `
-      <div class="w-top"><h3>${w.name}</h3><span class="w-years">${w.years}</span></div>
-      <span class="w-school">${w.school}</span>
-      <div class="w-works">${w.works}</div>
-      <p class="w-desc">${w.desc}</p>`;
-    grid.appendChild(card);
-  });
-  if(grid.children.length===0){
-    grid.appendChild(el('p','', '没有找到匹配的作家，试试其他关键词。'));
-  }
-  observeReveals();
+ const list=order.map(i=>WRITERS[i]).filter(w=>(currentFilter==='all'||currentFilter===w.period)&&
+  [w.name,w.school,w.period,...w.books,...SCHOOLS.filter(g=>g.books.some(b=>w.books.includes(b))).map(g=>g.name)].join(' ').includes(currentQuery.replace(/[《》]/g,'')));
+ const more=$('#more');
+ more.hidden=list.length<=12;
+ more.textContent=expanded?'收起作家 ↑':'查看全部 '+list.length+' 位作家 ↓';
+ $('#writersGrid').innerHTML=list.slice(0,expanded?list.length:12).map(w=>action('author',w.name,`
+  <span class="portrait">${portrait(w)}<span class="enter">查看生平与作品　↗</span></span>
+  <span class="caption"><strong>${w.name}</strong><small>${w.years}</small><i>↗</i></span>
+  <span class="signature">${w.school}　·　《${w.books[0]}》</span>`,'writer')).join('')||'<p>没有匹配的作家，请更换时期或关键词。</p>';
 }
-
-/* ================= 渲染：社团 / 作品 ================= */
+$('#more').onclick=()=>{expanded=!expanded;renderWriters();if(!expanded)$('#writers').scrollIntoView()};
 function renderSchools(){
-  const grid = $('#schoolsGrid');
-  SCHOOLS.forEach(s => {
-    grid.appendChild(el('div','school reveal', `
-      <span class="s-tag">${s.tag}</span>
-      <h3>${s.name}</h3>
-      <div class="s-slogan">${s.slogan}</div>
-      <p>${s.desc}</p>
-      <div class="s-people">${s.people}</div>`));
-  });
+ $('#schoolsGrid').innerHTML=SCHOOLS.map((s,i)=>action('group',i,`
+ <span class="mini">${portrait(authorOf(s.books[0]))}</span><span><strong>${s.name}</strong><small>${s.slogan}</small></span><i>↗</i>`,'school')).join('');
 }
+const titles=Object.keys(BOOKS);
+const genre=t=>NEWBOOKS[t]?.genre||('己亥杂诗 人境庐诗草 尝试集 女神 繁星 春水 再别康桥 死水 红烛 雨巷 我爱这土地'.split(' ').includes(t)?'诗歌':['雷雨','日出'].includes(t)?'戏剧':['少年中国说','文学改良刍议','记念刘和珍君'].includes(t)?'散文与论说':'小说');
+const covers=['#a03b2f','#164542','#46596b','#714233','#413b50','#285357','#895123'];
+// 版画风格的系列封面，书名保持为可选的网页文字
+function cover(t){
+ const i=titles.indexOf(t), w=authorOf(t);
+ const wheel=Array.from({length:16},(_,j)=>'<path d="M100 95V35" transform="rotate('+22.5*j+' 100 95)"/>').join('');
+ const skyline=Array.from({length:13},(_,j)=>'<path d="M'+(16*j)+' 150v-'+(34+(j*53)%84)+'" stroke-width="13"/>').join('');
+ const motif={
+  狂人日记:'<circle cx="100" cy="79" r="60" fill="#e9a367"/><path d="M7 79Q100 4 193 79Q100 154 7 79Z" fill="#202f31"/><circle cx="100" cy="79" r="29"/><circle cx="100" cy="79" r="17" fill="#262229"/>',
+  边城:'<circle cx="152" cy="40" r="26" fill="#d59067"/><path d="M0 98L66 37 130 98M60 98l62-43 78 43" opacity=".5"/><path d="M24 93h94l-17 13H42zM72 92l22-57 1 58z" fill="#172e31"/>',
+  骆驼祥子:'<g stroke="currentColor" fill="none" stroke-width="2"><circle cx="100" cy="95" r="61" stroke-width="7"/>'+wheel+'</g><circle cx="100" cy="95" r="10"/>',
+  子夜:'<circle cx="110" cy="60" r="55" fill="#db9953"/><g stroke="#182a34">'+skyline+'</g>',
+  雷雨:'<path d="M109 0L41 80H83L61 150 157 47H110L145 0Z"/>',
+  我爱这土地:'<path d="M14 24Q66 18 100 56Q132 9 193 3Q135 33 104 83Q60 38 14 24"/><path fill="#d88b5f" d="M0 131L74 85 116 113 149 92 200 122V150H0Z"/>',
+  荷花淀:'<path d="M100 124Q55 76 100 13Q145 76 100 124M96 124Q27 118 21 51Q82 58 96 124M104 124Q119 58 179 51Q161 123 104 124" fill="#edb69a"/>',
+  雨巷:'<path d="M18 90Q100 -30 182 90Z"/><path d="M100 25v105q0 18-18 7" stroke="currentColor" stroke-width="4" fill="none"/>'
+ };
+ const art=motif[t]||[
+  '<circle cx="90" cy="70" r="46" fill="#e29e57"/><path d="M0 140L52 74 92 112 159 48 220 130V160H0" fill="#122d30"/>',
+  '<circle cx="105" cy="70" r="65"/><circle cx="140" cy="44" r="60" fill="var(--cloth)"/>',
+  '<path d="M26 155V30H175V155M46 155V50H155V155M66 155V70H135V155M86 155V90H115V155" fill="none" stroke="currentColor" stroke-width="5"/>',
+  '<circle cx="146" cy="43" r="28" fill="#eb8755"/><path d="M0 140L130 42 85 140M96 140L131 54 147 140"/>',
+  '<path d="M0 0L176 151H0Z" fill="#192d32"/><path d="M206 0L26 151H206Z" opacity=".7"/>'
+ ][i%5];
+ const lines=Array.from({length:14},(_,j)=>'<path d="M-10 '+(94+j*5)+' q52 '+(-35+i%7*7)+' 110 0 t110 0"/>').join('');
+ return `<span class="cover" style="--cloth:${covers[(i+Math.floor(i/7))%7]}"><small>${genre(t)}　/　${String(i+1).padStart(2,'0')}</small><b style="font-size:${Math.min(21,92/t.length)}cqw">${t}</b><span>${w.name}</span><svg viewBox="0 0 200 150" aria-hidden="true" fill="currentColor">${art}<g fill="none" stroke="#fff0ce" opacity=".65">${lines}</g></svg></span>`;
+}
+function bookList(ids){
+ return '<div class="shelf">'+ids.map(t=>action('book',t,cover(t)+'<small>'+(ORIGINALS[t]?(t==='红烛'?'站内选读':'站内阅读'):'站外版本')+'　↗</small>','work')).join('')+'</div>';
+}
+let saved=[];
+try{saved=JSON.parse(localStorage.literatureShelf||'[]').filter(t=>titles.includes(t))}catch{}
+let offset=0;
 function renderWorks(){
-  const grid = $('#worksGrid');
-  WORKS.forEach(w => {
-    grid.appendChild(el('div','work reveal', `
-      <div class="w-title">${w.title}</div>
-      <div class="w-author">${w.author}</div>
-      <div class="w-line"></div>
-      <div class="w-quote">${w.quote}</div>`));
+ const q=$('#titleSearch').value.trim().replace(/[《》]/g,''),filter=$('#genre').value;
+ const picks=['呼兰河传','背影','边城','再别康桥','骆驼祥子','人间词话','子夜','雷雨','断章','荷花淀'];
+ const ids=[...new Set([...picks,...titles])].filter(t=>(!filter||genre(t)===filter)&&(t+authorOf(t).name).includes(q)&&(!$('#originalOnly').checked||ORIGINALS[t])&&(!$('#myBooks').checked||saved.includes(t)));
+ const size=innerWidth<=680?4:innerWidth<=1000?6:10;
+ if(offset>=ids.length)offset=0;
+ $('#worksGrid').innerHTML=ids.length?bookList(ids.slice(offset,offset+size)):'<p class="empty">没有符合条件的书。打开作品页，点「加入书架」即可收藏。</p>';
+ $('#count').textContent=ids.length?(offset+1)+' – '+Math.min(offset+size,ids.length)+' / '+ids.length:'0 / 0';
+ $('#prevBooks').disabled=!offset;
+ $('#nextBooks').disabled=offset+size>=ids.length;
+ $('#prevBooks').onclick=()=>{offset=Math.max(0,offset-size);renderWorks()};
+ $('#nextBooks').onclick=()=>{offset+=size;renderWorks()};
+}
+$('.library').oninput=()=>{offset=0;renderWorks()};
+for(const media of ['(max-width:680px)','(max-width:1000px)']){
+ matchMedia(media).addEventListener('change',()=>{offset=0;renderWorks()});
+}
+function bookmark(t,btn){
+ saved=saved.includes(t)?saved.filter(x=>x!==t):[...saved,t];
+ try{localStorage.literatureShelf=JSON.stringify(saved)}catch{}
+ btn.textContent=saved.includes(t)?'✓ 已收藏 · 移除':'＋ 加入书架';
+ renderWorks();
+}
+const EVENTS=[["1840", "时局", "鸦片战争爆发", "沿海的战事和通商口岸的变化，让士人重新思考如何描述世界。回看龚自珍前一年写的组诗，能读到危机来临前的焦灼。", "己亥杂诗"], ["1842", "思潮", "《海国图志》初编", "魏源把海外地理、海防与域外知识编在一起。半个世纪后，外交官黄遵宪用诗句写下亲眼所见的异国日常。", "人境庐诗草"], ["1872", "出版", "上海《申报》创刊", "报纸将消息、广告、文艺作品送到同一批城市读者手里。连载与定期出版渐渐改变阅读习惯。", "少年中国说"], ["1895", "时局", "甲午战败与变法呼声", "战败震动士人。论政文章越来越多地借助报刊，把改革的主张传给官场以外的人。", "少年中国说"], ["1896", "出版", "《时务报》在上海创刊", "梁启超主笔的政论善用比喻、对照与呼告，让抽象的救亡问题变成读者眼前的选择。", "少年中国说"], ["1898", "时局", "戊戌变法与海外办报", "变法失败后梁启超流亡日本，同年在横滨创办《清议报》。跨海流通的报纸成了继续议政的空间。", "少年中国说"], ["1899", "思潮", "诗界革命的倡议", "梁启超在世纪之交讨论诗界革命。黄遵宪早年的创作已经在试验，旧诗的声律如何容纳轮船、电报与新知识。", "人境庐诗草"], ["1900", "创作", "《少年中国说》发表", "梁启超把国家比作一个有年龄的人。不断缩短的句子和整齐的排比，让这篇文章尤其适合朗读。", "少年中国说"], ["1902", "思潮", "小说界革命", "梁启超创办《新小说》，把小说与改造社会联系在一起。说故事能否改变读者的看法，后来也成为鲁迅反复思考的问题。", "呐喊"], ["1905", "时局", "废除科举", "读书人的进身途径发生变化。后来回望旧式读书人的小说，常把人物放在旧身份已失效、新位置尚未找到的缝隙里。", "孔乙己"], ["1911", "时局", "辛亥革命", "《阿Q正传》以未庄一个边缘人物的眼睛看革命，追问新的名词进入乡村之后，权力究竟落在谁手里。", "呐喊"], ["1912", "出版", "民国初年的小说杂志", "中华民国建立。《小说月报》继续出版，《礼拜六》等刊物随后兴起，都市消闲小说和新文学后来共享了这套出版网络。", "呐喊"], ["1914", "出版", "《礼拜六》在上海创刊", "用星期命名的杂志，把读小说与城市休息日联系起来。以后新文学与通俗文学也会争夺同一批读者的闲暇。", "沉沦"], ["1915", "思潮", "《青年杂志》创刊", "陈独秀在上海创办《青年杂志》，讨论青年如何面对传统与现代生活。文学革命的倡议很快进入这场讨论。", "文学改良刍议"], ["1916", "出版", "《新青年》改名启用", "《青年杂志》从第二卷起改名《新青年》。编辑、作者与读者通过文章和通信形成持续的论辩。", "文学改良刍议"], ["1917", "思潮", "文学革命", "胡适提出文学改良的八项主张，陈独秀发表《文学革命论》。日常口语能否成为书面文学的材料，进入公开论争。", "文学改良刍议"], ["1918", "创作", "《狂人日记》刊出", "《新青年》刊出鲁迅的小说。开头的文言小序与后面的白话日记，给读者提供了两种互相冲突的判断。", "狂人日记"], ["1919", "时局", "五四运动", "要读懂这一年的文学，可以沿着两条线索走。一条通往街头和讲台，另一条回到两年前的杂志编辑部。", "孔乙己"], ["1921", "思潮", "文学研究会与创造社", "北京和日本相继出现两个重要社团。对社会生活的观察和对自我的表现，在具体作品中常常彼此交织。", "沉沦"], ["1923", "出版", "新月社与《呐喊》", "新月社在北京成立。同年鲁迅将此前的小说结集出版。诗社的聚会和作品的结集，让散见于报刊的创作有了新的读者。", "呐喊"], ["1924", "出版", "《语丝》创刊", "北京的这份周刊汇集杂感、随笔和短论。私人追忆与公共争辩在同一篇文章里相遇，形成独特的散文语气。", "记念刘和珍君"], ["1926", "思潮", "新格律诗的讨论", "《晨报副刊·诗镌》刊出闻一多《诗的格律》。在白话诗已经成立之后，诗人又开始主动寻找节奏与形式的限制。", "死水"], ["1927", "时局", "大革命失败", "政治局势剧变，鲁迅移居上海。革命文学的论争迅速展开，作家的职业处境与刊物选择也发生变化。", "彷徨"], ["1928", "出版", "《新月》月刊创刊", "上海的新月书店与月刊为诗歌、批评和翻译提供了发表空间。《再别康桥》同年在这份刊物上发表。", "再别康桥"], ["1930", "思潮", "左联在上海成立", "中国左翼作家联盟推动翻译、批评与文学大众化。工厂、乡村和商品市场之间的牵连进入小说中心。", "春蚕"], ["1931", "时局", "九一八事变", "东北沦陷引发流亡与救亡，家园、土地和离散成为此后诗歌反复书写的经验。", "我爱这土地"], ["1932", "出版", "《现代》杂志创刊", "施蛰存在上海主编《现代》，为现代派诗歌与新感觉派小说提供园地。城市经验既可以是霓虹，也可以是孤独的街巷。", "雨巷"], ["1933", "创作", "《子夜》出版", "茅盾在交易所、工厂和家庭之间切换视角，试图让读者看到一座城市背后看不见的经济关系。", "子夜"], ["1934", "创作", "《边城》与《雷雨》问世", "湘西渡口和周家客厅提供了两种戏剧空间。一处有许多话没能传到，一处有许多话终于藏不住。", "雷雨"], ["1936", "出版", "《骆驼祥子》开始连载", "《宇宙风》开始连载老舍的小说。试着按章阅读，看看祥子每次重新开始时，读者还愿意相信他多少。", "骆驼祥子"], ["1937", "时局", "全面抗战爆发", "战火改变学校、报馆和剧团的地理分布。作家随着交通线走向内地，朗诵、街头剧和通讯有了新的观众。", "我爱这土地"], ["1938", "思潮", "武汉文协与昆明联大", "中华全国文艺界抗敌协会在武汉成立，西南联大在昆明办学。救亡与教学在迁徙中同时继续。", "我爱这土地"], ["1941", "时局", "香港沦陷", "太平洋战争爆发后，香港的文化工作与大学生活中断。张爱玲后来把战事写进一段反复试探的婚恋。", "倾城之恋"], ["1942", "思潮", "延安文艺座谈会", "文艺面向谁、采用什么语言成为集中讨论的问题。把小说读出声，可以听出说书、戏曲和方言留下的痕迹。", "小二黑结婚"], ["1943", "创作", "同一年里的两种婚姻", "赵树理写村庄对青年婚姻的干预，张爱玲写家族财产怎样侵入亲密关系。喜剧与悲剧都在追问谁能替别人做主。", "金锁记"], ["1945", "时局", "《荷花淀》与抗战胜利", "孙犁在延安发表《荷花淀》。同年抗战胜利。重读妇女们探望丈夫的水上旅程，可以看见战争如何改变日常生活。", "荷花淀"], ["1947", "出版", "《围城》单行本出版", "此前在《文艺复兴》连载的小说结集出版。大学聘任、婚姻与旅途把知识分子的战时处境连在一起。", "围城"], ["1949", "思潮", "第一次全国文代会", "来自不同地区的文艺工作者在北平会合。回望此前的杂志、剧社与根据地，可以看见多条文学道路在此交汇。", "荷花淀"]];
+const photoFiles=["1930_Shanghai.jpg", "Chinese_protestors_march_against_the_Treaty_of_Versailles_(May_4,_1919).jpg", "The_Gate,_National_Southwestern_Associated_University,_1938.jpg", "1930s_shanghai_city.jpg"];
+const NOTES={
+ "1840": [
+  "从离京的马车看时代转折",
+  "龚自珍在1839年辞官，往返京杭的路上写成《己亥杂诗》。他并不知道后人会把次年当作一段文学史的起点。把这些诗放回当时的处境，诗中反复出现的是一个更切身的难题：离开朝廷以后，一个读书人还有哪些途径能介入世事？",
+  "读第五首时，可以停在落花变为春泥的瞬间。前两句的视线跟着马鞭向远方伸展，后两句却落回脚下。诗人用一个方向相反的动作，为离开之后的自己设想了另一种作用。这也解释了为什么一首告别诗能够容纳政治抱负。"
+ ],
+ "1842": [
+  "一部地理书怎样改变观看世界的方式",
+  "林则徐主持编译的《四洲志》为魏源提供了重要材料。《海国图志》把地图、史地记载与关于海防的议论编排在一起，让读者能把眼前的军事危机放到各国的航路与交往中理解。它经历多次增订，知识的边界也随之变化。",
+  "到黄遵宪出使海外时，地理书里陌生的地名成了亲身走过的道路。把《人境庐诗草》里写航海的篇章同地图并置，图上两港之间的一条线，在诗里有了风浪、时差和等候家书的漫长时间。"
+ ],
+ "1872": [
+  "读报成为城市日常",
+  "报纸把本地新闻、异地来信、商品广告和文艺作品放到相邻的版面上。读者可能为一条行情买报，却在同一张纸上遇见一首诗。书籍通常等到装订成册才抵达读者，报刊连载却让阅读和写作在一段时间里同时进行。",
+  "连载作者必须考虑读者隔天是否还记得人物，也要在有限的版面里决定何处停笔。回头读章回小说里的悬念和回顾，除了说书传统，还可以追问刊登的周期怎样影响了叙事节奏。"
+ ],
+ "1895": [
+  "战败怎样改变文章的语气",
+  "《马关条约》签订后，救亡、兴学和制度改革成为士人讨论的中心。面对迅速变化的局势，作者需要先说明危机为何同普通读者有关，再提出自己的应对办法。时事评论因此格外重视因果、比照与反问。",
+  "这种写法在几年后的《少年中国说》中表现得很清楚。梁启超先模拟外人对中国的判断，再逐层追问谁在替这个国家定义年龄。读者在一轮轮问答中被推到台前，最后也成了需要作出选择的人。"
+ ],
+ "1896": [
+  "一篇政论怎样走出官署",
+  "《时务报》把论说、译报和各地消息放在一起。梁启超的《变法通议》分篇讨论学校、科举等问题，读者能从自己熟悉的一项制度进入整套改革设想。文章分期刊出，也给反驳和讨论留出了时间。",
+  "留意梁启超怎样在一句话里安排旧例与新知。他常先借读者熟悉的历史经验取得信任，随后用域外情形打破这种熟悉感。典故和新名词能够出现在同一段里，正是这种读者关系的结果。"
+ ],
+ "1898": [
+  "流亡者的报纸寄给谁",
+  "政变后，梁启超在日本继续办报。横滨既有华侨读者，又能接触日本出版界的新书与译著。编辑在海外写作，却时刻考虑国内读者看到了什么消息、还欠缺哪些解释。",
+  "这种隔海对话给文章带来一种特殊的距离。作者能把不同国家放在一起比较，也容易把复杂的社会差异压缩成鲜明的对照。读梁启超时，不妨留意哪些判断来自具体见闻，哪些是在急于说服读者时作出的概括。"
+ ],
+ "1899": [
+  "旧格律能否写出新经验",
+  "轮船和电报给诗人出了一道难题。旧诗里离人远行，路途漫长，音信难通。现在交通加快，电报甚至可以先于人抵达。诗人若只换几个新名词，原来的情感节奏仍解释不了这种经验。",
+  "黄遵宪《今别离》写到通信的速度，也写收到消息后仍然无法确认远人神情的遗憾。消息愈快，盼望下一次回应的时间愈难熬。技术改变了相思的具体形态，这正是诗界革命值得细读的地方。"
+ ],
+ "1900": [
+  "国家为什么也有年龄",
+  "文章开头借用外部眼光，把中国描述成一个衰老的人。梁启超随后拆开这个判断，区分历史悠久的文明与正在形成的现代国家。这样一来，过去有多长与未来有多少可能便成了两个可以分开讨论的问题。",
+  "结尾接连出现朝阳、河流、幼兽等意象。抽象的政治推理逐渐让位于一连串正在发生的动作。试着分别朗读开头和末尾，便能听出文章从辩论走向动员的过程。"
+ ],
+ "1902": [
+  "读小说何以成为公共问题",
+  "梁启超在《论小说与群治之关系》中讨论故事如何影响读者的判断。小说可以让人暂时借用另一个人的处境，跟着人物经历恐惧、羞耻和愿望。对改革者而言，这种代入感比直接讲道理更值得重视。",
+  "同一时期流行的侦探、科学和谴责小说也有各自的吸引力。读者可能追逐谜底，可能享受奇观，也可能只想看官场笑话。启蒙者希望小说教会人什么，与读者真正从中获得什么，常常隔着一段距离。"
+ ],
+ "1905": [
+  "一件长衫的社会含义",
+  "科举曾把读书、考试和进入仕途连在一起。废科举之后，新式学堂与新的职业逐渐改变这条道路。对已经花费多年学习旧式文章的人来说，一套知识所能换来的身份与生计同时变得不确定。",
+  "《孔乙己》写的是旧日酒店里的读书人。长衫使他想同坐着喝酒的客人站在一起，付账能力又把他留在柜台外。小说用站姿和衣着把制度的压力变得可见。作品写于废科举之后，故事里的时间却更早，两者要分开。"
+ ],
+ "1911": [
+  "未庄的人如何听说革命",
+  "武昌起义以后，各地的政权更替、消息传递和乡村经验并不同步。《阿Q正传》把观察位置放到未庄，读者先听见传闻，看见赵家人的惊慌，随后才看到阿Q自己对革命的想象。",
+  "阿Q想象中的变化包含报复、财物与身份翻转。等到他真想加入时，谁有权准许别人进入新秩序，仍由他熟悉的地方人物决定。读末尾的画押场景，再回头看开篇为主人公立传的困难，会发现他始终很难说出自己的版本。"
+ ],
+ "1912": [
+  "政体更替，读者还买什么书",
+  "民国初年的上海书市里，旧式章回、翻译小说和新的言情故事同时流通。报刊需要稳定的作者与订户，书局需要可以持续出售的版本。这套商业关系使晚清形成的阅读习惯在新政体下继续存在。",
+  "《小说月报》后来成为文学研究会成员活跃的重要阵地。把创刊初期和1921年革新后的杂志放在一起看，就能理解新文学怎样利用已有的印刷、发行和订阅渠道找到读者。"
+ ],
+ "1914": [
+  "星期六的读者",
+  "《礼拜六》以一周中的休息时间命名。这个名字本身就预设了一类读者，他们有固定的工作节奏，也愿意花钱购买一段属于自己的闲暇。短篇故事、情感纠葛和连续刊出的悬念很适合这种阅读环境。",
+  "后来新文学批评者常把消遣性的阅读视为需要克服的习惯。但爱情、孤独和欲望也进入了新文学。比较通俗言情和郁达夫的自叙性小说，关键在于作者让读者怎样看待人物的欲望，又怎样解释痛苦。"
+ ],
+ "1915": [
+  "为什么偏偏向青年说话",
+  "陈独秀在创刊号发表《敬告青年》，把独立判断、求知和社会责任放进对年轻人的直接呼告中。以年龄称呼读者，意味着读者在家庭和学校里的既有身份可以暂时退到后面。",
+  "把它同《少年中国说》放在一起读，能够看出两种不同的期待。梁启超从国家的未来谈到少年，陈独秀则从青年每天如何思考和行动谈起。宏大的国家问题逐渐转入个人生活的细节。"
+ ],
+ "1916": [
+  "一份杂志如何组织争论",
+  "杂志改名以后，通信栏仍是重要空间。编辑可以选择来信、添加答语，再把争论留给下一期继续。一个读者提出的疑问，经过这种安排，就变成许多陌生人可以共同讨论的问题。",
+  "读早期新文学论战时，值得把文章放回前后相连的刊期。某些激烈措辞只有在看见对方的提问之后才容易理解。期刊的连续性使一项主张能够被修正、被放大，也可能被压缩成口号。"
+ ],
+ "1917": [
+  "从八项主张到一句白话",
+  "胡适的《文学改良刍议》谈内容、语法、模仿和用典。把这些意见还原成改稿过程，作者面对的都是具体选择：一句话是否有实际内容，一个典故是否替代了自己的观察，人物开口时是否像真实生活里的人。",
+  "陈独秀随后发表《文学革命论》，把写作方法同社会变革联系起来。两篇文章的语气不同，一篇保留讨论和试验的余地，另一篇要求读者迅速表明立场。这种差异本身就值得与新文学的多种文体对照。"
+ ],
+ "1918": [
+  "一份病历为何有两种声音",
+  "文言小序中的叙述者告诉读者，日记的作者已经康复，还将赴外地候补。随后出现的白话日记却让人从内部经历他的恐惧。两种文体各自带来一套判断正常与异常的标准。",
+  "日记里的怀疑从路人的眼光扩展到亲近的家人，最后又指向叙述者自己。这个转折使控诉变得困难，因为说话的人也可能参与了他要揭露的事情。重读小序时，康复一词便有了令人不安的第二层意义。"
+ ],
+ "1919": [
+  "街上的五四与纸上的新文化",
+  "巴黎和会上有关山东权益的处理引发北京学生抗议。此后运动扩展到更多城市，商人和工人也参与其中。传单、演说、报纸和学生刊物承担不同任务，有的要求立即行动，有的试图解释事件的来龙去脉。",
+  "文学革命早在1917年已经展开。把两条时间线并排，能看清五四运动怎样扩大了新文化的听众，却不能把所有文学变化都归到同一天。《孔乙己》在这一年春天发表，它选择从日常笑声里追问群体怎样对待弱者。"
+ ],
+ "1921": [
+  "同一代人为什么结成不同社团",
+  "文学研究会在北京成立，创造社则由一批留日青年在日本发起。社团让作者有机会共同办刊、互相批评、联系出版。对于还没有稳定读者的青年而言，能否持续发表与主张什么同样重要。",
+  "郁达夫的《沉沦》把一个留学生的身体感受、自尊和故国处境缠在一起。若只给创造社贴上表现自我的标签，就会漏掉这层社会压力。同样，文学研究会成员也并不排斥私人感情。"
+ ],
+ "1923": [
+  "当单篇被编成一本书",
+  "《狂人日记》《孔乙己》《故乡》原先分别面对各期杂志的读者。收入《呐喊》后，读者先遇到一篇回顾写作缘起的自序，再按书中的顺序接触不同人物。编排使原本分散的故事彼此解释。",
+  "自序中关于铁屋的谈话给整部小说集留下了一个难题。把熟睡者叫醒是否真能改变他们的处境？带着这个疑问去读结尾，有的故事停在死亡，有的留下一条尚未走出的路，答案并不一致。"
+ ],
+ "1924": [
+  "周刊的速度与杂文的锋芒",
+  "《语丝》每周出版，作者很容易回应刚刚发生的事情。短论、书信、回忆和小品在相邻的版面上出现，严肃的公共议题可以从一次会面或一句传闻谈起。文章中的对手有时也是这份周刊的读者。",
+  "鲁迅后来写《记念刘和珍君》，一面努力回忆人物的神情，一面反驳对遇难者的说法。追忆被论辩打断，又被具体记忆拉回来。刊物面对现实争论的速度，进入了文章内部的节奏。"
+ ],
+ "1926": [
+  "自由诗为什么还需要格律",
+  "白话新诗摆脱旧体格律后，诗人仍要回答怎样分行、何处停顿、重复什么声音。闻一多在《诗的格律》中把声音、画面和诗节的排列放到一起讨论，提出每首诗可以依据自己的内容寻找形式。",
+  "《死水》的诗行排列整齐，句子却写腐败、油腻和污浊。华丽的色彩与整齐的节奏越有吸引力，读者越能感到画面内部的不协调。形式在这里参与了讽刺。"
+ ],
+ "1927": [
+  "从校园到上海的书桌",
+  "1927年鲁迅离开广州，定居上海。此前在北京、厦门和广州，他与学校有密切关系。移居上海以后，写稿、译书、校对和与编辑通信占据了日常生活。这个变化也把他更深地带入城市出版网络。",
+  "围绕革命文学的论争很快展开。作者的社会位置能否决定作品的价值，文学应怎样介入政治，成为公开争辩的问题。回读《彷徨》中的知识分子，可以发现鲁迅早已在小说里怀疑，懂得许多道理的人是否真的能够行动。"
+ ],
+ "1928": [
+  "把一首诗放回它的杂志",
+  "《新月》把诗歌、翻译、评论和公共议题编在一起。读者在刊物上遇到徐志摩时，可能刚读完一篇论说，接着便需要把注意力转向一首诗的呼吸、押韵和空白。刊物为不同文体提供了共同的读者。",
+  "《再别康桥》中，诗人起初看岸边的景物，随后想象自己成为水草，又一度想放声歌唱。临近结尾，声音突然收住。把开头和结尾两节并排，能看见几乎相同的句法怎样容纳不同程度的留恋。"
+ ],
+ "1930": [
+  "文学如何接近从不买书的人",
+  "左联成立后，文学大众化成为重要议题。作家面对一个实际困难，城市刊物的订户与他们希望书写的工农群体并不完全重合。语言是否易懂、刊物如何发行、作品能否被朗读，都影响文学可以抵达谁。",
+  "《春蚕》从农户日复一日的劳动写起。读者看见蚕种、桑叶和借来的钱，却要到卖茧时才真正感到市场的力量。茅盾让一户人家付出的劳动与最终获得的收入彼此抵触，社会分析便在故事中发生了。"
+ ],
+ "1931": [
+  "失去故乡以后，怎样写故乡",
+  "九一八事变之后，东北作家中有一批人离开故乡，在其他城市继续写作。萧红的《生死场》、萧军的《八月的乡村》后来把东北乡村的生活与抵抗带给更广泛的读者。故乡既是记忆里的地方，也成了新闻里的战场。",
+  "把这些小说同后来艾青的土地诗并读，可以比较两种尺度。小说有足够的时间写季节、劳作与邻里，短诗则要让一只鸟、一条河和一阵风承担大片土地的感受。"
+ ],
+ "1932": [
+  "现代派看到了怎样的上海",
+  "施蛰存主编的《现代》为翻译、小说和诗歌提供了共同的版面。穆时英等人的都市书写常把舞厅、街灯、车辆与人群剪接在一起。人物还来不及解释自己的情绪，新的声音和画面已经闯入视野。",
+  "戴望舒较早写成的《雨巷》提供了另一种城市感受。街道仿佛没有尽头，人物只能反复走过相似的路。把快速剪接和缓慢回旋放在一起，便能看到现代生活既可能使人眼花缭乱，也可能使人困在重复里。"
+ ],
+ "1933": [
+  "一场金融风波怎样写进小说",
+  "《子夜》让吴荪甫在家庭、工厂和交易所之间移动。每换一个场景，他能够控制的事就发生变化。在工厂里可以下达命令，到了金融市场，却不得不依据别人的消息和行动调整自己的计划。",
+  "这些转换也在训练读者。前一章里看似无关的谈话，可能在后一章改变一笔交易的意义。沿着资金和消息分别追踪一次，会发现人物知道多少、知道得有多早，有时比人物拥有什么更重要。"
+ ],
+ "1934": [
+  "渡口与客厅，两种等待",
+  "《边城》中，歌声要越过山坡，婚事要经过长辈转达。每一个传话人都带着自己的愿望，翠翠因而很难及时知道对方的心意。渡船不断来回，最重要的消息却总在途中耽搁。",
+  "《雷雨》把性质相反的危险压进周家客厅。观众从不同人物的话中拼出往事，知道得比一部分当事人更多。两部作品都在安排读者何时知道真相，一部让人盼消息到来，另一部让人害怕消息到来。"
+ ],
+ "1936": [
+  "追着一个车夫读北平",
+  "《骆驼祥子》从1936年起在《宇宙风》连载。祥子最初的愿望可以清楚地换算成车价、工钱和攒钱的天数。这个可以计算的目标给了读者一种预期，似乎只要身体可靠、每天肯干，下一步便能按计划发生。",
+  "小说却一次次让计划遇到不能控制的事情。读到祥子重新攒钱时，不妨把三次买车的经历分开记录。钱的数目可以重新开始，年龄、身体与对别人的信任却无法回到原点。"
+ ],
+ "1937": [
+  "迁徙重新画出文学地图",
+  "全面抗战爆发后，作家、编辑、教师和印刷设备沿着不同路线迁移。原先依靠固定书店和订户的刊物，可能失去发行渠道。演剧队、街头诗和朗诵会则能在临时聚集的人群中迅速找到听众。",
+  "试读一段适合朗诵的诗，看看哪些词必须让人第一次听到就记住。重复、呼告和清晰的意象在这里有了实际用途。艾青后来写鸟的歌声，特意让它带着嘶哑，长久发声所付出的代价也进入诗里。"
+ ],
+ "1938": [
+  "武汉的会场，昆明的课堂",
+  "三月，中华全国文艺界抗敌协会在武汉成立，老舍承担了大量日常组织工作。作家要联络各地同人、编印刊物，还要考虑怎样让文字进入鼓词、戏剧和大众演出。文学的传播需要一整套具体的组织劳动。",
+  "同一年，北大、清华、南开组成的临时大学迁到昆明，改称国立西南联合大学。闻一多、沈从文等人在这里教书。把武汉和昆明放在地图上对照，可以看到战时文化既需要迅速传递消息，也需要让一代学生继续读书。"
+ ],
+ "1941": [
+  "战争怎样打断一段恋爱",
+  "香港战事使交通、食物和住所突然成了最紧迫的问题。张爱玲在香港大学的学业也因战争而中断。她后来写《倾城之恋》，选择从两个不断试探对方的人出发，让读者通过生活安排的变化感受战争。",
+  "战事发生前，白流苏反复估量婚姻能否给自己带来可靠的位置。战事发生后，两个人要共同面对眼前的危险。小说把关系暂时稳定下来的结果同一座城市付出的代价放在一起，留下了一种无法轻松庆祝的结局。"
+ ],
+ "1942": [
+  "作品写给谁，怎样抵达他们",
+  "延安文艺座谈会集中讨论文艺工作者与生活、群众的关系。对于来自城市的作家，这牵涉实际的学习过程。要写一场村里的纠纷，必须听懂当地人的称呼、玩笑和争辩，也要明白谁有资格在场发言。",
+  "赵树理次年发表的《小二黑结婚》很适合检验这种写法。先用绰号介绍人物，再从旧事讲到眼前的婚事，听众不用翻回前页也能记住人物关系。顺口的故事结构背后，是对乡村权力的细致观察。"
+ ],
+ "1943": [
+  "两场婚事里的决定权",
+  "《小二黑结婚》中，年轻人想自己决定婚事，阻力来自长辈的迷信、村里的流言和少数干部的干预。把纠纷公开说清，人物才有可能获得支持。小说的喜剧效果也来自原先掌握话语权的人突然失去了威风。",
+  "《金锁记》把冲突留在家门以内。曹七巧曾经受制于财产与婚姻，后来又有能力左右儿女的选择。一个故事让公开的判断改变结局，另一个故事写私人控制如何延续到下一代。"
+ ],
+ "1945": [
+  "谁在记住战争中的普通一天",
+  "《荷花淀》发表时，战争尚未结束。作品开头却花了很大的耐心写月色、院落和编席的手。读者先知道人物原先怎样生活，随后才明白丈夫参军、妻子探望和水上遭遇究竟改变了什么。",
+  "同年抗战胜利。回头看这篇小说，容易把结局读成早已知道的胜利。但若把自己放回妇女们出发时的位置，她们还不知道前面有什么。那些打趣的话既有轻快，也是在不确定中彼此壮胆。"
+ ],
+ "1947": [
+  "旅途结束，围城还在",
+  "《围城》从海上归国写到上海，再写一群人辗转去内地大学任职。旅途中互相照应的人，到学校后要面对聘书、职位和派系。环境改变，人物替自己维持体面的努力却一再重演。",
+  "钱钟书的比喻常在人物最认真地解释自己时出现。叙述者突然拉来一个日常物件，让堂皇理由露出滑稽的一面。选择一次求职和一次求婚对照来读，可以发现两种场合都在讨价还价，也都害怕被看穿。"
+ ],
+ "1949": [
+  "从不同的写作现场来到北平",
+  "七月，第一次全国文学艺术工作者代表大会在北平召开。此前分处不同地区的作家带来了差异很大的工作经验，有人熟悉都市杂志和版税制度，有人长期在乡村、部队或剧团中工作。",
+  "把这一年作为图鉴的终点，仍要为人物留下后续。老舍后来写《茶馆》，沈从文转向文物研究，孙犁在报纸副刊培养青年作者。共同的历史节点并没有让这些人的创作道路从此变得一样。"
+ ]
+};
+const CLOSE_READ={
+ "己亥杂诗": "把第五首与第一百二十五首对照起来读。前者从一个离京人的视线落到脚下的花，后者把目光转向九州。两首诗都在写变化怎样发生，一首把希望交给泥土中的生长，一首却盼望一场打破沉寂的风雷。",
+ "少年中国说": "文章反复对举老人和少年。原本可以同时存在于一个人身上的犹疑与冒险、留恋与进取，被分配到截然相反的两边。这种鲜明的划分便于演说，也值得追问。现实里哪些经验会被这组比喻遮住？",
+ "人境庐诗草": "翻到卷三开头的《由上海启行至长崎》，先圈出视野里的远近变化。船一离岸，观察者自己也在移动。诗人必须在短短几行中交代出发地、海面和陌生港口，传统登临诗里相对固定的观看位置由此松动。",
+ "狂人日记": "日记没有可靠的日历，只有月光、天气和人物眼神作为线索。叙述者一度把古书上的文字、街上的议论和哥哥的态度拼成同一件事。读者即使怀疑这种推理，也很难因此打消对周围秩序的怀疑。",
+ "呐喊": "从《药》读到《故乡》，留意人物把什么交给了下一代。华老栓相信一种可以救孩子的药，回乡的“我”则盼望宏儿和水生有不同的生活。父辈与孩子之间的距离，使两篇小说里的希望都显得很不踏实。",
+ "孔乙己": "叙述者记得茴香豆的分法、掌柜的粉板和十九个钱，却说不准孔乙己何时死去。一个人的欠账能被保存得如此清楚，人的下落却无人认真查问。小说最后那种既推测又断言的口气，正从这里生出来。",
+ "彷徨": "《伤逝》写成涓生回忆往事的手记，子君最后的日子却没能由她自己讲述。再看《祝福》，祥林嫂反复讲自己的遭遇，话语依然逐渐失效。一个无法再开口，一个说了也无人愿听，两篇因此可以互相照亮。",
+ "祝福": "祥林嫂捐了门槛之后，曾相信自己可以重新参与祭祀。她伸手去拿祭器时受到制止，这一声喝止击碎了她以为已经生效的承诺。把这段读慢一些，会发现鲁镇的规矩既要求她付出代价，又从不保证接纳她。",
+ "记念刘和珍君": "追忆、报道与反驳在文中交替出现。作者记得学生平日的神情，又不得不从旁人的叙述中重建她遇害时的场面。注意哪些细节是亲见，哪些来自转述，这条界线使文章在强烈的悲愤中仍保留了作证的谨慎。",
+ "一件小事": "车夫把老妇人带到巡警分驻所后，叙述者掏出钱，却说不清给钱究竟是在奖励谁。故事到这里把判断的难题留给乘客。他能够付清车费，却没有一种同样清楚的办法结清心里的亏欠。",
+ "文学改良刍议": "八项主张中，减少套语和不避俗语其实互相关联。一个作者如果习惯用旧句替自己感觉，换成口语也未必写得真切。可以从文章里找一处胡适亲自比较诗句的地方，看他怎样证明一种表达比另一种更准确。",
+ "尝试集": "早期白话诗常把一件极小的事写成完整的起落。读《蝴蝶》时，先数两只蝴蝶一起出现了几行，再看其中一只离开以后，另一只的动作怎样慢下来。一个简单的数量变化，已经能让一幅小景变成孤独的故事。",
+ "女神": "《凤凰涅槃》安排了凤、凰和群鸟等不同声音。若把它们分别交给几个人朗读，会听见哀歌、嘲讽与合唱怎样互相打断。重生的愿望是在这些彼此冲突的声音之后出现的，结尾的齐声才显得格外强烈。",
+ "繁星": "小诗的编号允许读者从任何地方进入，却也保留了相邻篇章的联系。任选连续三首，记下星空、花和孩子分别处在谁的视线里。视线从高处落到手边时，原先像格言的句子会重新显出一个具体的观察者。",
+ "春水": "有些诗把问题交给自然，有些又让自然反过来提醒人。试着把说话者和受话者分别标出来。短短几行中，劝告自己、询问世界和安慰他人这三种语气常常只隔着一次称呼的变化。",
+ "沉沦": "主人公独处时常把自己的处境想象成旁人正在观看的场面。第三人称叙述明明可以退到更远的地方，却反复贴近他的羞耻感。读者因此既像一个旁观者，又被迫经历人物无法摆脱的自我注视。",
+ "再别康桥": "诗里最热烈的愿望出现在撑篙寻梦的段落，紧跟着却是对歌唱的否定。把这一处转折和首尾两节对读，便能听到告别怎样从一个动作变成对声音的控制。越有话想说，最后的一次挥手就越轻。",
+ "死水": "数一数每节的行数，再看诗句内部如何停顿。外形整齐的四行诗节里，腐烂的过程一刻也没停。读到最后一节，诗人又回到开头的判断，原先鲜艳的颜色突然失去装饰作用，读者不得不重新看这沟水。",
+ "红烛": "序诗开头先问蜡与火为何要彼此消耗，随后说话者又修正自己的判断。诗里不断出现的呼告，每一次都带着上一次发问留下的疑惑。若只留下结尾的劝勉，读者便听不到这场自我说服有多艰难。",
+ "子夜": "开篇的吴老太爷带着旧日生活的习惯进入上海，街道上的光、声音与速度一齐向他袭来。随后小说把中心交给熟悉机器和市场的吴荪甫。父子似乎属于两个时代，却先后发现这座城市并不受自己支配。",
+ "春蚕": "小说在蚕事上写得极慢，温度、桑叶和一家人的睡眠都与蚕的生长绑在一起。到了卖茧时，决定价钱的过程却快得让人来不及反应。劳动时间与交易时间的不对称，使最后的损失有了可以感到的重量。",
+ "家": "梅与瑞珏的处境让觉新的两种身份发生冲突。作为长房长孙，他被要求维持秩序，作为一个具体的人，他又知道这套秩序正在伤害亲近的人。看他怎样替长辈转述命令，就能分辨沉默什么时候也成了行动。",
+ "春": "从惠和淑英之间的消息传递入手，会看到女性亲友怎样交换经验、判断危险并寻找出路。上一代人的不幸原本容易被解释成命运，到了年轻人彼此讲述的过程中，逐渐变成可以提前辨认的征兆。",
+ "秋": "读到家族成员讨论钱财和分家时，回看第一部里众人如何安排座次与礼节。亲属称谓还在，支撑长辈威望的经济基础却逐渐松动。三部曲到了这里，家庭的瓦解已经不需要一场决定性的争吵。",
+ "骆驼祥子": "开篇介绍不同车夫怎样挑生意、在哪儿等客，像一份北平街头的职业调查。到结尾再回想这些分类，祥子从以为自己能够例外的年轻人，逐步变成其中一种可以被旁人一眼认出的车夫。",
+ "雷雨": "侍萍随手关窗的动作触动了周朴园的记忆。认出她以前，他可以把往事讲成一个已经结束的故事。认出她以后，面前这个人有能力随时纠正他的说法。舞台上权力的转移，就发生在这几句看似琐碎的问答之间。",
+ "日出": "旅馆里的人不断出入，陈白露似乎同每个人都熟悉，却很少能使事情按照自己的愿望发展。到了第三幕，观众亲眼看到另一处生活现场。再回到旅馆时，先前听到的玩笑和抱怨便有了不同的分量。",
+ "边城": "端午节在故事中反复出现，赛船、看热闹和等人过渡的场面似曾相识。节日可以年年重来，人与人的关系却已经改变。用两次端午之间发生的事情做一条小年表，就能看见翠翠怎样逐渐懂得自己的心意。",
+ "雨巷": "开篇的愿望朝向一次相遇，结尾却更接近一个形象从眼前飘过。中间的姑娘既像独立的人，又带着与叙述者相似的迟疑。诗的空间没有变，读者对这场相遇能否发生的信心却变了。",
+ "我爱这土地": "土地、河流、风和黎明依次进入鸟的歌声。前三个意象承受着持续的压力，黎明却把时间推向尚未到来的清晨。再看结尾的眼泪，里面既有对眼前伤痛的反应，也有对未来的期待。",
+ "小二黑结婚": "小说先把长辈写成全村都认识的有趣人物，随后才让他们参与决定儿女的婚事。前面越容易让人发笑，后面越能看出某些习惯怎样真正改变别人的生活。喜剧没有使冲突变轻，反而让它更容易被听见。",
+ "金锁记": "开头的月亮先后落入两代人的想象。同一轮月亮，因为回忆者的位置不同而有了两种颜色。等到七巧开始干涉女儿的生活，读者才看到这种代际结构的另一面，上一代的伤害也能以新的形式被传下去。",
+ "倾城之恋": "战前白流苏和范柳原的对话常常一语双关。每说一句亲近的话，两人都还要给自己留一点撤退的余地。防空与避难把他们放到同一处危险之中，许多原本需要试探的事情突然只能靠具体行动回答。",
+ "围城": "长途旅行中，几位同行者需要彼此借钱、找住处、分担麻烦。到了三闾大学，同行人的身份变成同事与竞争者，路上积攒的交情也要重新计算。把这两段放在一起，便能看见环境怎样改变同一句客套话的含义。",
+ "荷花淀": "妇女们出发前各自找了一个看似充分的理由，谁也不愿第一个承认想去看丈夫。几句对话把私人牵挂变成一件大家能够共同做的事。后来她们一起驾船脱险，前面这场小小的商议便有了新的意义。"
+};
+for(const [t,b] of Object.entries(NEWBOOKS))CLOSE_READ[t]=b.close;
+const GROUPS=[
+ [
+  "一本杂志怎样改变短篇小说",
+  "1921年《小说月报》革新，沈雁冰等人通过译介、创作和评论，把普通人的处境带到同一个版面。读者不仅可以读一篇写贫困或婚姻的小说，还能从邻近的评论中学到一种解释它的方法。",
+  "叶圣陶《潘先生在难中》写小学校长带着一家人避乱。人物既精于算计又确实害怕失去生计。把他看成一个可笑的人很容易，更难的是辨认哪些决定换作普通读者也可能做出。"
+ ],
+ [
+  "从抒情的我到公开的论战",
+  "创造社的早期成员有相似的留学经历，却写出差异很大的作品。郭沫若让声音扩张到宇宙，郁达夫让人物退回孤独的房间。两人都让个人感受决定一篇作品怎样组织世界。",
+  "到了二十年代后期，部分成员积极提倡革命文学。早期作品里的个人解放与后来论争中的集体立场之间有怎样的距离？沿着刊物和作者的变化阅读，比把整个社团归为同一种风格更接近它的历史。"
+ ],
+ [
+  "从聚会到诗刊",
+  "新月社在北京的交往活动、新格律诗人编辑的《诗镌》和后来上海的《新月》月刊有重叠的作者，却不能完全等同。新月派通常指围绕这些刊物形成的一部分诗人及其诗学追求。",
+  "徐志摩擅长把声音放轻，让停顿和重复模拟告别。闻一多把修辞和声律收束在整齐的结构里。两人都经营形式，却让形式承担不同的情绪。"
+ ],
+ [
+  "一周之内写成的文章",
+  "《语丝》周刊给短小的文章提供了位置。作者可以从旧书、日常见闻或一场公开争论起笔，篇幅不长，却往往假定读者知道前几期的来往。理解一篇杂文，有时得把被它反驳的声音也找回来。",
+  "周作人的闲谈与鲁迅的杂感都能从小处进入公共生活。前者常借掌故改变看问题的角度，后者善于追问一句看似寻常的话究竟替谁辩护。"
+ ],
+ [
+  "写工厂，也写远处的市场",
+  "左联在上海成立。组织内部有小说家、翻译家和批评者，除创作之外，还要解决刊物能否持续出版、怎样扩大受众等实际问题。不同成员对艺术形式和政治任务之间的关系并不总是意见一致。",
+  "读《子夜》和《春蚕》，可以画出两条商品流动的线路。工厂主能在办公室里下命令，蚕农能在家中决定怎样养蚕，但两个人都无法单独决定市场。"
+ ],
+ [
+  "谁在远处看故乡",
+  "京派是围绕北平、天津等地的大学、报刊和作者交往形成的文学史称谓。成员并无统一的入社程序。许多作者长住城市，却反复写故乡、乡村和远离都市的生活。",
+  "《边城》开篇像带人沿路走到渡口。远近、道路和水流交代得很清楚，人物的内心却要靠动作慢慢猜出。这种叙述距离让读者既能欣赏风景，也能察觉风景里未能解决的痛苦。"
+ ],
+ [
+  "城市怎样规定观看的姿势",
+  "海派一词在京海论争中曾带有批评意味，后来又被用于讨论上海的都市写作。商业刊物、电影、广告和百货公司，为作家提供了大量可以迅速辨认的视觉符号。",
+  "穆时英笔下的街道常像切换迅速的电影画面。张爱玲则能在一间卧室里写出整座城市的价格意识。两种节奏都来自对都市中人与物关系的观察。"
+ ],
+ [
+  "听故事的人也在判断",
+  "这个后来形成的名称概括了赵树理及山西一批作家的乡村叙事探索。绰号和顺口溜便于听众认人，也把村里人对一个人的旧印象带进故事。作者需要决定怎样借用这些印象，又怎样纠正它们。",
+  "《小二黑结婚》开头让读者听到村里的笑声。到婚事受到干预时，笑声背后谁有能力支配别人，谁的判断会被采纳，才渐渐清楚起来。"
+ ],
+ [
+  "水乡书写怎样传到下一代",
+  "孙犁的冀中书写与他后来在《天津日报》的编辑工作，共同影响了一批青年作者。荷花淀派是后来的文学史概括，不能倒推为抗战中已经成立的同名团体。",
+  "《荷花淀》里，编席、划船、辨认水路都写得很具体。自然风景之所以有说服力，正在于人物知道怎样在这片水面上生活。平时的劳动经验也使她们在危险来临时能够行动。"
+ ],
+ [
+  "把情绪交给意象",
+  "三十年代《现代》等刊物让译诗与本土新诗相邻出现。诗人尝试通过一个反复出现的物象、声音或空间来暗示情绪，读者需要在相隔数行的词语之间建立联系。",
+  "《雨巷》发表于《现代》创刊之前，可以作为这条诗歌道路的先声。把姑娘出现前后的段落重叠起来看，读者会发现新的形象逐渐接近，诗的行进却始终绕回原处。"
+ ],
+ [
+  "轮船开走以后",
+  "晚清诗人面对前所未见的器物与制度，既要给它们命名，还要找到足以容纳它们的句法。黄遵宪的外交经历，使远行、航路与通信成为可以反复观察的日常经验。",
+  "传统送别诗常在分别的一刻停笔。《今别离》却追问交通变快之后，两个人何时能够收到消息，消息又能否代替见面。旧体诗由此写出了新技术带来的不安。"
+ ],
+ [
+  "北平人怎样估量一件事",
+  "京味文学常以口语见长，真正难学的是说话背后那套人情尺度。一个人怎样叫车，怎样还价，怎样在邻居面前保住体面，都能透露他在城市里所处的位置。",
+  "老舍写祥子时，有些句子像车夫自己在心里打算，另一些句子又像熟悉街坊的旁观者在评说。两种语气不断交替，让读者既理解他的自信，也能预感他的危险。"
+ ]
+];
+const epoch=y=>y<1912?0:y<1927?1:y<1937?2:3;
+function renderTimeline(){
+ $('#years').innerHTML=PERIODS.map((p,i)=>{
+  const list=EVENTS.filter(e=>epoch(e[0])===i);
+  return `<div class="century"><button class="eraTab" data-view="period" data-id="${i}">${p.name} ↗</button>
+   <div class="datesGrid">${list.map(([year,,title])=>`<a href="#timeline/${year}" title="${title}" aria-label="${year}年，${title}">${year}</a>`).join('')}</div></div>`;
+ }).join('');
+}
+function readYear(y){
+ const n=EVENTS.findIndex(e=>e[0]===y);
+ const [,tag,title,lead,t]=EVENTS[n];
+ const [headline,a,b]=NOTES[y],i=epoch(y),p=PERIODS[i];
+ document.title=y+' · '+title+' · 中国近代文学图鉴';
+ document.querySelectorAll('#years a').forEach(el=>el.setAttribute('aria-current',el.hash==='#timeline/'+y?'date':'false'));
+ const nav=j=>EVENTS[j]?`<a href="#timeline/${EVENTS[j][0]}">${j<n?'← ':''}${EVENTS[j][0]} ${j<n?'':' →'}</a>`:'<span></span>';
+ const pic={'1919':1,'1938':2,'1930':0,'1932':3,'1933':0}[y];
+ const illustration=pic===undefined?action('author',authorOf(t).name,portrait(authorOf(t))+'<small>'+authorOf(t).name+' · 作家档案 ↗</small>','yearPortrait'):`<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${photoFiles[pic]}"><img src="archive/${pic}.jpg" alt="${photoNames[pic]}"><small>${photoNames[pic]} ↗</small></a>`;
+ $('#context').innerHTML=`<div class="byYear"><span>${y}</span><em>${tag}</em><div>${nav(n-1)}${nav(n+1)}</div></div>
+ <article><h2>${title}</h2><p class="standfirst">${lead}</p><h3>${headline}</h3><p>${a}</p><p>${b}</p>
+ <div class="further">${action('book',t,'读《'+t+'》 →','related')}${action('period',i,'进入时期专题 →','related')}</div>
+ <small>延伸阅读　${link(p.essay[1],p.essay[0])}</small></article>
+ <aside>${illustration}<div class="eraWord"><small>本期专题</small>${action('period',i,p.extra.question+' ↗')}</div></aside>`;
+}
+function atlas(name,initial){
+ const g=PLACES[name],w=byName(name),towns=Object.keys(JOURNEYS[name]);
+ $('#cartographer').value=name;
+ let city=towns.includes(initial)?initial:towns[0];
+ let wide=!g.points.some(p=>p[0]===city);
+ const toggle=$('#global');
+ toggle.hidden=towns.length===g.points.length;
+ $('#route').innerHTML=towns.map(c=>`<button data-stop="${c}">${c}</button>`).join('');
+ $('#bioMap').innerHTML=`<div class="mapFace">${portrait(w)}<div><h3>${name}</h3>${action('author',name,'作家档案 ↗','related')}</div></div><div id="station" aria-live="polite"></div>`;
+ $('#routeEssay').innerHTML=`<article><small>生平与行迹</small><h3>${w.topic}</h3><p>${w.bio}</p><p>${ADDITIONS.includes(w)?w.study:g.note}</p>${link(w.ref,'生平资料')}</article>
+ <article><small>时代与作品</small><h3>${w.period} · ${w.school}</h3><p>${ADDITIONS.includes(w)?PERIODS[['晚清','五四','三十年代','四十年代'].indexOf(w.period)].bg:g.context}</p><p>${BOOKS[w.books[0]].note}</p>${w.books.map(t=>action('book',t,'《'+t+'》 ↗','related')).join('')}</article>`;
+ function draw(){
+  const pts=wide?WORLD.points[name]:g.points;
+  toggle.textContent=wide?'东亚局部':'查看海外';
+  const labels=[];
+  const marks=pts.map(([c,x,y])=>{
+   const xx=x>610?x-14:x+14;
+   let yy=y;
+   for(const off of [0,-42,42,-84,84,-126,126,168,-168]){
+    if(y+off>22&&y+off<447&&!labels.some(([a,b])=>Math.abs(a-xx)<124&&Math.abs(b-y-off)<40)){yy=y+off;break}
+   }
+   labels.push([xx,yy]);
+   return `<g data-stop="${c}" class="${city===c?'chosen':''}"><path d="M${x} ${y}L${xx} ${yy}" stroke="#9d452c"/><circle cx="${x}" cy="${y}" r="7" stroke="#faf5e8" stroke-width="2"/><text x="${xx}" y="${yy+7}" text-anchor="${x>610?'end':'start'}">${c}</text></g>`;
+  }).join('');
+  $('#plot').innerHTML=`<svg viewBox="0 0 760 470" role="img" aria-label="${name}的活动地：${pts.map(p=>p[0]).join('、')}"><path fill="#f1ebdc" stroke="#a6987d" d="${wide?WORLD.path:g.land}"/><path d="M${pts.map(p=>p.slice(1).join(' ')).join('L')}" stroke="#aa4731" stroke-dasharray="7 6" stroke-width="2" fill="none"/>${marks}<text x="36" y="48">北 ↑</text></svg>`;
+  const peers=WRITERS.filter(o=>o.name!==name&&JOURNEYS[o.name][city]);
+  $('#station').innerHTML=`<h4>${city}　·　${towns.indexOf(city)+1} / ${towns.length}</h4><p>${JOURNEYS[name][city]}</p>${peers.length?'<details class="townList" '+(peers.length<=7?'open':'')+'><summary>也曾在这里生活或工作 · '+peers.length+' 位作家</summary><div class="peers">'+peers.map(o=>'<a href="#atlas/'+o.name+'/'+city+'">'+o.name+'</a>').join('')+'</div></details>':''}
+    <button id="stepCity">下一站 · ${towns[(towns.indexOf(city)+1)%towns.length]} →</button>`;
+  $('#stepCity').onclick=()=>choose(towns[(towns.indexOf(city)+1)%towns.length]);
+  document.querySelectorAll('#route button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stop===city));
+ }
+ function choose(c){
+  city=c;wide=!g.points.some(p=>p[0]===city);
+  history.replaceState(null,'','#atlas/'+encodeURIComponent(name)+'/'+encodeURIComponent(city));draw();
+ }
+ $('#route').onclick=$('#plot').onclick=e=>{const stop=e.target.closest('[data-stop]');if(stop)choose(stop.dataset.stop)};
+ toggle.onclick=()=>{wide=!wide;if(!wide&&!g.points.some(p=>p[0]===city))city=g.points[0][0];draw()};
+ draw();
+}
+function renderJournal(){
+ const heading=(label,slug,more)=>`<div class="sectionHead"><h2>${label}</h2><a href="#${slug}">${more} ↗</a></div>`;
+ const people=['萧红','鲁迅','林徽因','朱自清'];
+ const selection=['背影','满江红·小住京华','雨巷','狂人日记','再别康桥'];
+ $('#journal').innerHTML=`
+  <section class="spotlights">${heading('作家选读','writers','全部 '+WRITERS.length+' 位作家')}
+    <div class="portraits">${people.map(n=>{const w=byName(n);return action('author',n,portrait(w)+'<small>'+w.name+'　 /　'+w.years+'</small><h3>'+w.topic+'</h3><p>'+w.study+'</p>','profileLink')}).join('')}</div>
+  </section>
+  <section>${heading('翻开原作','works','浏览 '+titles.length+' 部作品与篇目')}${bookList(selection)}</section>
+  <section>${heading('文学地图','atlas','沿城市读文学')}
+    <div class="featureMap"><img src="archive/nanjing-road.jpg" loading="lazy" alt="1930 年上海南京路">
+      <article><small>上海　·　1930 年代</small><h3>同一条街，三种上海</h3>
+      <p>茅盾从交易所望向工厂，夏衍跟着女工走进车间。到了夜里，穆时英把舞厅的音乐和街头的喧闹剪接在一起。把他们放回同一张地图，城市里的一天就有了三种走法。</p>
+      ${['茅盾','夏衍','穆时英'].map(n=>'<a href="#atlas/'+n+'/上海">'+n+' →</a>').join('')}
+      <small>${link('https://commons.wikimedia.org/wiki/File:Shanghai_Nanjing_Road_1930s.jpg','照片来源')}</small></article>
+    </div>
+  </section>
+  <section>${heading('时代与文学','timeline','大事记 · 1840—1949')}
+    <div class="dispatch">${['1902','1919','1934','1943'].map(y=>`<a href="#timeline/${y}"><b>${y}</b><h3>${NOTES[y][0]}</h3><p>${EVENTS.find(e=>e[0]===y)[3]}</p></a>`).join('')}</div>
+  </section>
+  <section class="homeEnd"><article>${heading('社团与流派','schools','全部专题')}<h3>《现代》杂志里的城市</h3><p>三十年代的上海，译诗、新诗与小说常出现在同一本杂志。穆时英把人群切成快速交替的画面，戴望舒却让脚步声在巷子里一遍遍回响。</p>${action('group',9,'读现代派专题 ↗','related')}</article>
+   <article>${heading('文学挑战','quiz','四种模式')}<h3>《呼兰河传》是谁写的？</h3><div id="sample">${['丁玲','萧红','冰心'].map(n=>'<button>'+n+'</button>').join('')}</div><p id="sampleResult" aria-live="polite"></p></article>
+  </section>`;
+ $('#sample').onclick=e=>{if(e.target.tagName==='BUTTON')$('#sampleResult').textContent=(e.target.textContent==='萧红'?'答对了。':'答案是萧红。')+'她在香港写下呼兰小城的故事，祖父的后园是她记忆中最自由的地方。'};
+}
+function startAtlas(){
+ $('#cartographer').innerHTML=WRITERS.map(w=>'<option>'+w.name+'</option>').join('');
+ $('#cartographer').onchange=e=>visit('#atlas/'+encodeURIComponent(e.target.value));
+ atlas('鲁迅');
+}
+let fontSize=20,simple=true;
+function readText(title){
+ const parts=ORIGINALS[title];
+ let part=0;
+ try{part=Number(localStorage.getItem('chapter:'+title))||0}catch{}
+ if(!parts[part])part=0;
+ const label=i=>title==='呐喊'&&i===0?'自序':title==='红烛'?'选读 · 序诗《红烛》':parts[i][0].split('/').pop().replace(' (魯迅)','');
+ const options=parts.map((_,i)=>`<option value="${i}">${label(i)}</option>`).join('');
+ $('#leaf').innerHTML=`<div class="readControls">${parts.length>1?'<select id="chapters" aria-label="选择篇目">'+options+'</select>':'<b>原文</b>'}
+ <button id="smaller" aria-label="缩小字号">A−</button><button id="larger" aria-label="放大字号">A＋</button>
+ <button id="scriptMode"></button><button id="night">夜读</button></div><div id="jumpRow"><select id="jump" aria-label="篇内目录"></select><button id="markHere">夹书签</button><button id="resume" hidden>回到书签</button><span id="markStatus" role="status"></span></div><section id="paper"></section>`;
+ const sheet=$('#paper');
+ const key='folio:mark:'+title;
+ let mark=null;
+ try{mark=JSON.parse(localStorage.getItem(key))}catch{}
+ $('#resume').hidden=!mark;
+ const jumpTo=node=>{dialog.scrollTop+=node.getBoundingClientRect().top-dialog.getBoundingClientRect().top-168};
+ $('#markHere').onclick=()=>{
+   const rows=[...sheet.querySelector('.prose').children];
+   const row=Math.max(0,rows.findIndex(e=>e.getBoundingClientRect().bottom>dialog.getBoundingClientRect().top+168));
+   mark={part,row};$('#resume').hidden=false;
+   try{localStorage.setItem(key,JSON.stringify(mark));$('#markStatus').textContent='书签已存'}catch{$('#markStatus').textContent='仅本次有效'}
+ };
+ $('#resume').onclick=()=>{
+   if(!mark||!parts[mark.part])return;
+   part=mark.part;render();
+   jumpTo(sheet.querySelector('.prose').children[mark.row]||sheet);
+ };
+
+ function render(){
+  const [src,old,converted]=parts[part];
+  if($('#chapters'))$('#chapters').value=part;
+  $('#scriptMode').textContent=simple?'繁體':'简体';
+  sheet.style.fontSize=fontSize+'px';
+  sheet.innerHTML=`<h3>${label(part)}</h3><small>${authorOf(title).name}　·　${simple?'简体转写':'底本文字'}　·　${link('https://zh.wikisource.org/wiki/'+src.replaceAll(' ','_'),'维基文库底本')}</small><div class="prose"></div>
+   <div class="ends"><button id="previous" ${part===0?'disabled':''}>← 上一篇</button><button id="begin">回到篇首 ↑</button><button id="following" ${part===parts.length-1?'disabled':''}>下一篇 →</button></div>`;
+  const fragment=document.createDocumentFragment();
+  (simple?converted:old).split(/\n{2,}/).forEach(s=>{
+   const node=document.createElement(s.startsWith('#')?'h4':'p');
+   node.textContent=s.replace(/^#/,'');fragment.appendChild(node);
   });
+  sheet.querySelector('.prose').appendChild(fragment);
+  sheet.classList.toggle('verse',genre(title)==='诗歌');
+  const heads=[...sheet.querySelectorAll('h4')],jump=$('#jump');
+  jump.hidden=!heads.length;
+  jump.replaceChildren(new Option('篇内目录',''),...heads.map((h,j)=>new Option(h.textContent,j)));
+  jump.onchange=()=>{if(jump.value!=='')jumpTo(heads[+jump.value])};
+  $('#markStatus').textContent='';
+
+  const up=()=>{dialog.scrollTop=$('#leaf').offsetTop-60};
+  $('#begin').onclick=up;
+  $('#previous').onclick=()=>change(part-1);
+  $('#following').onclick=()=>change(part+1);
+  if($('#chapters'))$('#chapters').onchange=e=>change(+e.target.value);
+  function change(i){part=i;try{localStorage.setItem('chapter:'+title,i)}catch{}render();up()}
+ }
+ $('#smaller').onclick=()=>{fontSize=Math.max(16,fontSize-2);sheet.style.fontSize=fontSize+'px'};
+ $('#larger').onclick=()=>{fontSize=Math.min(32,fontSize+2);sheet.style.fontSize=fontSize+'px'};
+ $('#scriptMode').onclick=()=>{simple=!simple;render()};
+ $('#night').onclick=e=>{e.target.textContent=$('#leaf').classList.toggle('dark')?'日间':'夜读'};
+ render();
 }
 
+let slide=0;
+const photoNames=['1930　上海外滩 · 黄浦江畔','1919　北京 · 五四运动','1938　昆明 · 西南联大校门','1930 年代　上海 · 外滩街景'];
+const gallery=$('#lightbox');
+function enlarge(){
+ const img=gallery.querySelector('img');
+ img.src=$('#pressPhoto img').src;
+ img.alt=photoNames[slide];
+ $('#lightTitle').textContent=photoNames[slide]+' · '+(slide+1)+' / '+photoNames.length;
+}
+$('#pressPhoto').onclick=()=>{enlarge();gallery.showModal()};
+$('#closePlate').onclick=()=>gallery.close();
+$('#previousPlate').onclick=()=>photo(slide-1);
+$('#nextPlate').onclick=()=>photo(slide+1);
+gallery.onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();photo(slide+(e.key==='ArrowRight'?1:-1));
+ }
+};
+gallery.onclick=e=>{if(e.target===gallery)gallery.close()};
+function photo(i){
+ slide=(i+4)%4;
+ const labels=photoNames;
+ $('#pressPhoto').innerHTML='<img src="archive/'+slide+'.jpg" alt="'+labels[slide]+'">';
+ if(gallery.open)enlarge();
+ $('#photoNote').textContent=labels[slide]+' ↗';
+ $('#photoNote').href='https://commons.wikimedia.org/wiki/File:'+photoFiles[slide];
+ $('#photoIndex').textContent='0'+(slide+1)+' / 04';
+}
+$('#photoBack').onclick=()=>photo(slide-1);
+$('#photoNext').onclick=()=>photo(slide+1);
+photo(0); startAtlas();
+
+function eraEssay(e){
+ return `<div class="milestones">${e.events.map(s=>'<div><b>'+s.slice(0,4)+'</b>'+s.slice(5)+'</div>').join('')}</div>
+ <h3>${e.h1}</h3><p>${e.a}</p><h3>${e.h2}</h3><p>${e.b}</p>
+ <aside class="study"><small>作品对读</small><h3>《${e.pair[0]}》与《${e.pair[1]}》</h3><p>${e.prompt}</p>${e.pair.map(t=>action('book',t,'读《'+t+'》 →','related')).join('')}</aside>`;
+}
+const dialog=$('#reader'),page=$('#page'),back=$('#back');
+let stack=[];
+function commentary(text){
+ return '<section class="crit"><h3>本站短评</h3><p>'+text+'</p></section>';
+}
+function show(kind,id,restore=false){
+ if(!restore){
+  if(stack.length)stack.at(-1).scroll=dialog.scrollTop;
+  stack.push({kind,id,scroll:0});
+ }
+ back.hidden=stack.length<2;
+ let html='';
+ if(kind==='author'){
+  const w=byName(id);
+  const related=SCHOOLS.filter(g=>g.books.some(t=>w.books.includes(t)));
+  html=`<div class="profile"><div>${portrait(w)}<small>${w.name==='孙犁'?'本站原创插图 · 荷花淀':link(w.credit,w.label)}${id==='巴金'?link('https://creativecommons.org/licenses/by-sa/4.0/','许可协议'):''}</small></div>
+    <div><span class="eyebrow">${w.period} · ${w.school}</span><h2>${id}</h2><div class="life">${w.years}　/　${w.route}</div>
+    <h3>生平</h3><p>${w.bio}</p><small>${link(w.ref,'生平资料')}</small></div></div>
+    <button id="locate" class="related">在地图上查看行迹 →</button><h3>${w.topic}</h3><p>${w.study}</p>
+    <aside class="study"><small>细读练习</small><p>${w.prompt}</p>${action('book',w.other,'对读 · '+authorOf(w.other).name+'《'+w.other+'》 →','related')}</aside>
+    <h3>代表作与选读</h3>${bookList(w.books)}
+    <h3>关联阅读</h3>${[...new Set(w.books.map(t=>PERIODS.findIndex(p=>p.books.includes(t))))].map(i=>action('period',i,PERIODS[i].name+' →','related')).join('')}
+    ${related.map(g=>action('group',SCHOOLS.indexOf(g),g.name+' →','related')).join('')}`;
+ }else if(kind==='book'){
+  const b=BOOKS[id],w=authorOf(id);
+  const url='https://weread.qq.com/web/search/books?keyword='+encodeURIComponent(id);
+  html=`<div class="bookIntro">${cover(id)}<div><span class="eyebrow">作品选读</span><h2>《${id}》</h2>${action('author',w.name,w.name+'　·　作家档案 →','related')}
+  <br><button id="saveBook" class="related">${saved.includes(id)?'✓ 已收藏 · 移除':'＋ 加入书架'}</button></div></div>
+  ${ORIGINALS[id]?`<details><summary>短评与细读 · 展开</summary>${commentary(b.note)}<h3 class="introStudy">细读作品</h3><p class="closeRead">${CLOSE_READ[id]}</p></details>
+  <div id="leaf"></div><small>原作据维基文库贡献者录入本整理。简体由 OpenCC 自动转写，可能保留异体字。引用请核对底本。<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></small>`:
+  `${commentary(b.note)}<h3 class="introStudy">细读作品</h3><p class="closeRead">${CLOSE_READ[id]}</p><div class="reading"><p>本站未收录这部作品的原文。以下为站外版本，部分内容可能需要登录或付费。</p>
+  ${b.source?link('https://zh.wikisource.org/wiki/'+b.source,'维基文库'):link(b.reader,'微信读书')}${link(url,'查找其他版本')}</div>`}`;
+ }else{
+  const period=kind==='period',g=(period?PERIODS:SCHOOLS)[id];
+  html=`<span class="eyebrow">${period?g.years:g.tag}</span><h2>${g.name}</h2>
+  <p>${period?g.bg:g.desc}</p>${period?'<h3>文学特征</h3><p>'+g.feature+'</p>':''}
+  ${period?eraEssay(g.extra):`<h3 class="introStudy">${GROUPS[id][0]}</h3><p>${GROUPS[id][1]}</p><p>${GROUPS[id][2]}</p>${commentary(g.note)}`}
+  ${period?`<h3>专题年表</h3><div class="jumpDates">${EVENTS.filter(x=>epoch(x[0])===+id).map(([y,,t])=>`<a class="related" href="#timeline/${y}">${y} · ${t}</a>`).join('')}</div>`:''}
+  <h3>评论与研究</h3>${link(g.essay[1],g.essay[0])}
+  <h3>代表作品与延伸阅读</h3>${bookList(g.books)}
+  <h3>相关作家</h3>${[...new Set(g.books.map(t=>authorOf(t).name))].map(n=>action('author',n,n+' →','related')).join('')}
+  <p class="members">人物索引　${g.people}</p>`;
+ }
+ page.innerHTML=html;
+ if(kind==='author')$('#locate').onclick=()=>visit('#atlas/'+encodeURIComponent(id));
+ if(kind==='book'&&ORIGINALS[id])readText(id);
+ if(kind==='book')$('#saveBook').onclick=e=>bookmark(id,e.currentTarget);
+ page.querySelector('h2').id='viewTitle';
+ if(!dialog.open)dialog.showModal();
+ $('#closeReader').focus({preventScroll:true});
+ dialog.scrollTop=stack.at(-1).scroll;
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-view]');
+ if(a)show(a.dataset.view,a.dataset.id);
+});
+back.onclick=()=>{stack.pop();const s=stack.at(-1);show(s.kind,s.id,true)};
+$('#closeReader').onclick=()=>dialog.close();
+dialog.onclose=()=>{if(!dialog.open)stack=[]};
+dialog.onclick=e=>{
+ const r=dialog.getBoundingClientRect();
+ if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
+};
 /* ================= 名言轮播 ================= */
 let quoteIdx = 0, quoteTimer;
 function renderQuote(){
@@ -681,73 +2670,100 @@ function renderQuote(){
     dots.appendChild(b);
   });
 }
-function restartQuote(){ clearInterval(quoteTimer); quoteTimer = setInterval(()=>{ quoteIdx=(quoteIdx+1)%QUOTES.length; renderQuote(); }, 5000); }
+function restartQuote(){ clearInterval(quoteTimer); if(document.documentElement.classList.contains("quiet")||matchMedia("(prefers-reduced-motion:reduce)").matches) return; quoteTimer = setInterval(()=>{ quoteIdx=(quoteIdx+1)%QUOTES.length; renderQuote(); }, 5000); }
 
 /* ================= 测验 ================= */
-let qIdx = 0, score = 0, answered = false;
+const mix=a=>{
+ const b=[...a];
+ for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+ return b;
+};
+const modes=['综合挑战','看图识人','书名配对','文学史排序'];
+const basics=QUIZ.map(q=>({type:0,question:q.q,options:q.opts,answer:q.opts[q.ans],why:q.explain}));
+const faces=WRITERS.filter(w=>!['孙犁','穆时英'].includes(w.name)).map(w=>({type:1,question:'这位作家是谁？',name:w.name,answer:w.name,why:w.bio,book:w.books[0]}));
+const match=titles.map(t=>({type:2,question:'为《'+t+'》选出作者',answer:authorOf(t).name,book:t,why:BOOKS[t].note}));
+const chronology=EVENTS.map(([y,k,t])=>y+' '+t);
+function sequence(){
+ const events=[];
+ for(const event of mix(chronology))if(!events.some(x=>x.slice(0,4)===event.slice(0,4))&&events.length<3)events.push(event);
+ events.sort();
+ return {type:3,question:'按发生时间从早到晚依次点击',options:events.map(x=>x.slice(5)),why:events.join('　→　')};
+}
+let deck=[],mistakes=[],index=0,mode=0,chosen=[],locked=false;
+const card=$('#quizCard');
+function quizMenu(){
+ card.innerHTML='<div class="playMenu">'+modes.map((m,i)=>`<button data-mode="${i}"><small>0${i+1}　/　${i?5:8} 题</small><strong>${m} ↗</strong><span>${['知识、肖像、作品与年代','根据历史肖像辨认作家','从封面找到作品的作者','重组打乱的文学事件'][i]}</span></button>`).join('')+'</div>';
+ card.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>startRound(+b.dataset.mode));
+}
+function startRound(i,retry){
+ mode=i;index=0;
+ deck=retry||[()=>mix([...mix(basics).slice(0,2),...mix(faces).slice(0,2),...mix(match).slice(0,3),sequence()]),()=>mix(faces).slice(0,5),()=>mix(match).slice(0,5),()=>Array.from({length:5},sequence)][i]();
+ mistakes=[];renderQuiz();
+}
 function renderQuiz(){
-  answered = false;
-  const q = QUIZ[qIdx];
-  $('#quizBar').style.width = ((qIdx)/QUIZ.length*100)+'%';
-  $('#quizQ').textContent = `第 ${qIdx+1} / ${QUIZ.length} 题　·　${q.q}`;
-  $('#quizFeedback').textContent = '';
-  $('#quizScore').innerHTML = qIdx===0 ? '' : `已答对 <b>${score}</b> 题`;
-  const opts = $('#quizOpts'); opts.innerHTML='';
-  q.opts.forEach((o,i)=>{
-    const b = el('button','quiz-opt', o);
-    b.addEventListener('click', ()=> answer(i));
-    opts.appendChild(b);
+ const q=deck[index];
+ if(!q){
+  card.innerHTML=`<div class="results"><small>本轮成绩</small><h3>${deck.length-mistakes.length} / ${deck.length}</h3>
+  <p>${mistakes.length?'有 '+mistakes.length+' 道题值得再想一想。':'全部答对，试试另一种挑战。'}</p>
+  ${mistakes.length?'<button class="btn btn-primary" id="retry">重练错题</button>':''}
+  <button class="btn btn-ghost" id="quizRestart">再来一轮</button><button class="btn" id="returnMenu">选择模式</button></div>`;
+  if(mistakes.length)$('#retry').onclick=()=>startRound(mode,mistakes);
+  $('#quizRestart').onclick=()=>startRound(mode);$('#returnMenu').onclick=quizMenu;
+  return;
+ }
+ chosen=[];locked=false;
+ const options=mix(q.options||[q.answer,...mix(WRITERS.map(w=>w.name).filter(n=>n!==q.answer)).slice(0,3)]);
+ card.innerHTML=`<div class="quizTop"><span>${modes[mode]}　${index+1} / ${deck.length}　·　答对 ${index-mistakes.length}</span><button id="exitQuiz">退出本轮</button></div>
+ <div class="quiz-progress"><i id="quizBar" style="width:${100*index/deck.length}%"></i></div>
+ <div class="challenge">${q.type===1?'<div class="clue">'+portrait(byName(q.name)).replace(q.name+'肖像','待辨认的作家')+'</div>':q.type===2?'<div class="clue">'+cover(q.book).replace('<span>'+q.answer+'</span>','')+'</div>':''}
+ <div><h3 class="quiz-q">${q.question}</h3><div class="quiz-opts">${options.map((s,i)=>`<button class="quiz-opt"><b aria-hidden="true">${q.type===3?'＋':'ABCD'[i]}</b>${s}</button>`).join('')}</div>
+ ${q.type===3?'<button id="undo">↶ 撤回上一步</button>':''}
+ <div id="quizFeedback" aria-live="polite"></div><button hidden id="quizNext" class="btn btn-primary">${index+1===deck.length?'看成绩':'下一题 →'}</button></div></div>`;
+ $('#exitQuiz').onclick=quizMenu;
+ const buttons=[...card.querySelectorAll('.quiz-opt')];
+ if(q.type===3)$('#undo').onclick=()=>{
+  if(!chosen.length||locked)return;
+  const b=buttons[chosen.pop()];b.disabled=false;b.querySelector('b').textContent='＋';b.classList.remove('picked');
+ };
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  if(locked)return;
+  chosen.push(i);
+  if(q.type===3){
+   b.querySelector('b').textContent=chosen.length;b.classList.add('picked');b.disabled=true;
+   if(chosen.length<3)return;
+   $('#undo').hidden=true;
+  }
+  locked=true;
+  const ok=q.type===3?chosen.every((k,j)=>options[k]===q.options[j]):options[i]===q.answer;
+  if(!ok)mistakes.push(q);
+  buttons.forEach((btn,k)=>{
+   btn.disabled=true;
+   if(q.type===3)btn.classList.add(chosen.indexOf(k)===q.options.indexOf(options[k])?'correct':'wrong');
+   else if(options[k]===q.answer)btn.classList.add('correct');
+   else if(i===k)btn.classList.add('wrong');
   });
-  $('#quizRestart').style.display='none';
+  $('#quizBar').style.width=100*(index+1)/deck.length+'%';
+  $('#quizFeedback').innerHTML='<b>'+(ok?'✓ 回答正确':q.type===3?'正确顺序如下':'正确答案为 '+q.answer)+'</b><p>'+q.why+'</p>'+(q.book?action('book',q.book,'阅读《'+q.book+'》 →','related'):'');
+  $('#quizNext').hidden=false;$('#quizNext').focus({preventScroll:true});
+  $('#quizNext').scrollIntoView({block:'nearest'});
+ });
+ $('#quizNext').onclick=()=>{index++;renderQuiz();card.scrollIntoView({block:'nearest'})};
 }
-function answer(i){
-  if(answered) return;
-  answered = true;
-  const q = QUIZ[qIdx];
-  const buttons = [...$('#quizOpts').children];
-  buttons.forEach((b,idx)=>{
-    b.disabled = true;
-    if(idx===q.ans) b.classList.add('correct');
-    else if(idx===i) b.classList.add('wrong');
-  });
-  const ok = i===q.ans;
-  if(ok) score++;
-  $('#quizFeedback').textContent = (ok?'✓ 回答正确！':'✗ 回答错误。') + ' ' + q.explain;
-  $('#quizBar').style.width = ((qIdx+1)/QUIZ.length*100)+'%';
-  $('#quizScore').innerHTML = `已答对 <b>${score}</b> / ${qIdx+1} 题`;
-  setTimeout(()=>{
-    qIdx++;
-    if(qIdx < QUIZ.length){ renderQuiz(); }
-    else {
-      $('#quizQ').textContent = '测验完成！';
-      $('#quizOpts').innerHTML='';
-      const pct = score/QUIZ.length;
-      const comment = pct===1?'满分！你是近代文学通！':pct>=0.6?'很不错，继续精进！':'不妨再回上方逛逛，温故知新。';
-      $('#quizFeedback').innerHTML = `你答对了 <b style="font-size:1.6rem;color:var(--cinnabar)">${score}</b> / ${QUIZ.length} 题。<br>${comment}`;
-      $('#quizScore').innerHTML='';
-      $('#quizBar').style.width='100%';
-      $('#quizRestart').style.display='inline-flex';
-    }
-  }, 1400);
-}
+$('.find').addEventListener('click', e=>{
+  e.preventDefault();
+  if($('#navLinks').classList.contains('open')) $('#navToggle').click();
+  visit('#writers');
+  $('.filter-btn[data-period="all"]').click();
+  $('#searchInput').focus({preventScroll:true});
+  $('#searchInput').select();
+  $('.filter-bar').scrollIntoView({block:'center'});
+});
 
 /* ================= 动画 / 交互 ================= */
 const io = new IntersectionObserver(entries=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
 },{threshold:.12});
 function observeReveals(){ document.querySelectorAll('.reveal:not(.in)').forEach(n=>io.observe(n)); }
-
-function animateCounters(){
-  document.querySelectorAll('[data-count]').forEach(el=>{
-    const target = +el.dataset.count, dur = 1200, t0 = performance.now();
-    function tick(t){
-      const p = Math.min((t-t0)/dur,1), ease = 1-Math.pow(1-p,3);
-      el.textContent = Math.round(target*ease);
-      if(p<1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  });
-}
 
 /* ================= 事件绑定 ================= */
 $('#navToggle').addEventListener('click', ()=>{
@@ -766,18 +2782,40 @@ document.addEventListener('keydown', e=>{
   }
 });
 
-// 导航高亮
-const sections = [...document.querySelectorAll('section[id], header[id]')];
-const navLinks = [...document.querySelectorAll('.nav-links a')];
-const navObs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id));
-    }
-  });
-},{rootMargin:'-40% 0px -55% 0px'});
-sections.forEach(s=>navObs.observe(s));
-
+const views=[...document.querySelectorAll('body > section[id],body > header[id]')];
+const menu=[...document.querySelectorAll('.nav-links a')];
+const frame=()=>location.hash.slice(1).split('/');
+function displayPage(){
+ const [key,year,stop]=frame();
+ const id=views.some(v=>v.id===key)?key:'top';
+ if(gallery.open)gallery.close();
+ if(dialog.open)dialog.close();
+ for(const v of views)v.hidden=v.id!==id;
+ for(const a of menu){
+  const active=a.hash==='#'+id;
+  a.classList.toggle('active',active);
+  if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ document.title=menu.find(a=>a.hash==='#'+id).textContent+' · 中国近代文学图鉴';
+ if(id==='timeline')readYear(EVENTS.some(e=>e[0]===year)?year:'1917');
+ if(id==='atlas'&&year){
+   const match=WRITERS.find(w=>encodeURIComponent(w.name)===year||w.name===year);
+   if(match)atlas(match.name,Object.keys(JOURNEYS[match.name]).find(c=>encodeURIComponent(c)===stop));
+ }
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function visit(dest){
+ if(location.hash===dest)displayPage();
+ else {history.pushState(null,'',dest);displayPage()}
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();visit(a.hash);
+});
+window.addEventListener('popstate',displayPage);
+window.addEventListener('hashchange',displayPage);
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 // 顶部导航阴影 + 回到顶部
 const nav = $('#nav'), toTop = $('#toTop');
 window.addEventListener('scroll', ()=>{
@@ -791,27 +2829,40 @@ document.querySelectorAll('.filter-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
     btn.classList.add('on');
-    currentFilter = btn.dataset.period;
+    currentFilter = btn.dataset.period; expanded=false;
     renderWriters();
   });
 });
 $('#searchInput').addEventListener('input', e=>{
-  currentQuery = e.target.value.trim();
+  currentQuery = e.target.value.trim(); expanded=!!currentQuery;
   renderWriters();
 });
 
-$('#quizRestart').addEventListener('click', ()=>{ qIdx=0; score=0; renderQuiz(); });
-
 /* ================= 初始化 ================= */
 $('#year').textContent = new Date().getFullYear();
+renderJournal();
 renderTimeline();
 renderWriters();
 renderSchools();
 renderWorks();
-renderQuote(); restartQuote();
-renderQuiz();
+renderQuote();
+function setQuiet(quiet){
+ document.documentElement.classList.toggle('quiet',quiet);
+ $('#motion').textContent=quiet?'恢复动效':'暂停动效';
+ restartQuote();
+}
+let muted=false;
+try{muted=localStorage.getItem('quietEdition')==='true'}catch{}
+setQuiet(muted);
+$('#motion').onclick=()=>{
+ muted=!muted;setQuiet(muted);
+ try{localStorage.setItem('quietEdition',String(muted))}catch{}
+};
+matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',restartQuote);
+quizMenu();
+displayPage();
 observeReveals();
-setTimeout(animateCounters, 400);
+
 </script>
 </body>
 </html>

@@ -1,0 +1,67 @@
+/* 近现代卷 · 松墨、朱砂与浅金 */
+:root{--paper:#faf7ef;--paper-deep:#eee8da;--ink:#192f2c;--pine:#173f38;--ink-soft:#4c5951;--cinnabar:#993e2d;--cinnabar-dark:#793424;--line:#304b412e;--gold:#aa8349;--radius:12px}
+body{isolation:isolate}
+body::before{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 48% 54% at 15% 24%,#e3b47747,transparent),radial-gradient(ellipse 54% 68% at 88% 66%,#81ae9d47,transparent),radial-gradient(ellipse 43% 46% at 26% 95%,#c9846c25,transparent);animation:wash 19s ease-in-out infinite alternate}
+@keyframes wash{to{transform:translate(6%,-6%) scale(1.08);opacity:.52}}
+body>.hero,body>.section[id]{background:transparent!important}
+.nav{background:#fcf9f1ed;backdrop-filter:blur(18px);border-color:var(--line)}
+.nav .brand,.front h1,.chapter h2,.sectionHead h2{color:var(--pine)}
+.nav-links a,.nav-links a.active,.find,.btn,.front .btn,.filter-btn,#sample button,#route button,.peers a,.credit button,#lightbox button,#motion{border-radius:40px;transition:color .2s,background-color .2s,transform .25s,border-color .25s,box-shadow .25s}
+.nav-links a.active{background:#19463c10;box-shadow:none;color:var(--pine)}
+.nav-links a:hover,.find:hover{background:#17423912;text-decoration:none}
+.find{border:1px solid var(--line);padding:7px 15px}
+.front{grid-template-columns:37% 63%;padding-bottom:30px}
+.front h1{line-height:1.2;letter-spacing:.06em}
+.front .lead{max-width:22em}
+.front .btn,.btn{min-height:44px;padding:11px 21px;letter-spacing:.04em}
+.front .btn-primary,.btn-primary{background:var(--pine);box-shadow:0 6px 16px -8px #14372f80}
+.front .btn-ghost{border-color:#214b4170;background:#fff9}
+.front .btn:hover,.btn-primary:hover{background:var(--cinnabar);border-color:transparent;color:white}
+.front,.hero #journal section{border-bottom:1px solid #79623a55}
+.folioHead span:nth-child(2){flex:1;height:1px;margin-inline:10px;background:linear-gradient(90deg,#af894985,transparent)}
+#pressPhoto,.featureMap img,.portrait,.profileLink img,.profile img,#plot,#journal .shelf,#reader,.quiz-card,.quiz-opt,select{border-radius:12px}
+#pressPhoto{display:block;width:100%;overflow:hidden;cursor:zoom-in;box-shadow:0 12px 30px -18px #1d292599}
+#pressPhoto img{inset:0;filter:grayscale(1) sepia(.16);animation:develop .55s ease-out;transition:scale .9s}
+@keyframes develop{from{opacity:.35;transform:scale(1.025)}}
+#pressPhoto:after{content:"⤢";display:grid;place-items:center;position:absolute;right:14px;bottom:14px;width:36px;height:36px;border-radius:50%;background:#102e29a8;color:white;font-size:23px}
+.credit{padding-top:13px}
+.credit button,#lightbox button{width:38px;height:38px;border:1px solid var(--line);font:19px Georgia;vertical-align:middle}
+.credit b{padding:0 10px;letter-spacing:.07em}
+.credit button:hover,#sample button:hover,#route button:hover,.peers a:hover,#route button[aria-pressed=true]{background:var(--pine);color:white;text-decoration:none}
+.sectionHead h2,.chapter h2{display:flex;align-items:center;gap:13px}
+.sectionHead h2:before,.chapter h2:before{content:"";height:.85em;width:4px;border-radius:4px;background:var(--cinnabar);box-shadow:5px 0 0 -1px var(--gold)}
+.sectionHead a{padding:6px 0 6px 10px}
+#journal .shelf{background:linear-gradient(120deg,#e9e2d5b0,#e2e9dfb8);border:1px solid #99826030}
+#journal .profileLink img,.dispatch a,#schools .school{transition:transform .35s,filter .35s}
+#schools .school:hover{background:#23544809}
+#reader .toolbar,footer{background:#142f2b}
+#motion{border:1px solid #fff6;color:#fff7df;padding:7px 14px;margin:8px 0}
+#lightbox{margin:auto;border:none;background:#122824;color:var(--paper);border-radius:15px;padding:12px;max-width:96vw;max-height:96dvh}
+#lightbox::backdrop{background:#041713da;backdrop-filter:blur(7px)}
+#lightbox img{width:auto;max-width:90vw;max-height:76dvh;object-fit:contain;margin:auto;border-radius:7px}
+#lightbox div{display:flex;align-items:center;gap:8px;padding-top:12px}
+#lightbox span{flex:1;font:14px/1.45 var(--serif)}
+#lightbox button{border-color:#fff5}
+#lightbox button:hover,#motion:hover{background:#fff2}
+body:has(#lightbox[open]){overflow:hidden}
+:focus-visible{outline:3px solid #b97634;outline-offset:3px}
+@media(hover:hover){
+ #pressPhoto:hover img{scale:1.04}
+ .profileLink:hover img,.dispatch a:hover,#schools .school:hover{transform:translateY(-4px)}
+ .btn:active,.credit button:active,#sample button:active{transform:scale(.96)}
+}
+@media(min-width:981px){#journal section{padding:43px 0 54px}.front{margin-top:26px}.front .hero-cta{margin-top:28px}}
+@media(max-width:1050px){.front .btn{padding:10px 14px}.nav-links a{padding-inline:8px}}
+@media(max-width:780px){
+ .front{grid-template-columns:1fr;padding-bottom:16px}
+ .front .lead{max-width:none}
+ .front .btn{padding:10px 15px;font-size:14px}
+ .credit{gap:5px}.credit b{padding:0 5px;font-size:12px}
+ .find{padding:8px;border:none}.nav-links{background:var(--paper)}
+ #pressPhoto:after{width:31px;height:31px;right:9px;bottom:9px}
+ .chapter h2{gap:9px;flex-wrap:wrap}
+}
+html.quiet *,html.quiet *::before,html.quiet *::after,html.quiet{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#motion{display:none}}
+body::before{mask-image:linear-gradient(black 55%,transparent 97%)}
+@media(max-width:780px){footer .foot-note span:last-child{display:inline;font-size:11px}footer .foot-note{align-items:center}}
