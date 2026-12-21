@@ -872,7 +872,29 @@ body>.section[hidden],body>.hero[hidden]{display:none!important}
 }
 </style>
 <link rel="stylesheet" href="archive/edition.css?v=nav1">
-</head>
+<style>
+#writerModes{display:flex;align-items:center;gap:6px;margin:10px 0 24px;font:14px system-ui}
+#writerModes button{padding:9px 16px;border:1px solid #8a665652;border-radius:25px}
+#writerModes button[aria-pressed=true],#writerModes button:hover{background:#873528;color:white}
+#writerModes small{margin-left:auto;font-size:13px}
+#writersGrid.lifeChart{display:block}
+.lifeRow,.yearScale{display:grid;grid-template-columns:clamp(92px,16vw,200px) 1fr;width:100%;text-align:left;align-items:center;padding:10px 8px;border-bottom:1px solid #70584533}
+.lifeRow{font-size:18px}
+.lifeRow small,.yearScale{font:12px system-ui;color:#685949}
+.lifeRow small{display:block;margin-top:2px}
+.yearScale div,.lifeTrack{display:block;position:relative}
+.yearScale div span{position:absolute;transform:translate(-50%,-50%)}
+.lifeTrack{height:12px;background:#89725610}
+.lifeTrack i{height:100%;position:absolute;background:#2b6762;border-radius:2px;transform-origin:left}
+.lifeRow:nth-child(odd) i{background:#9a493a}
+.lifeRow:hover,.lifeRow:focus-visible{background:#97715312}
+.lifeRow:hover i{background:#231b16}
+@media(prefers-reduced-motion:no-preference){
+@keyframes lifeExpand{from{transform:scaleX(0)}}
+.lifeTrack i{animation:lifeExpand .62s cubic-bezier(.22,.7,.2,1)}
+}
+@media(max-width:480px){.yearScale div span{font-size:10px}.lifeRow{font-size:16px}}
+</style></head>
 <body>
 
 <!-- ============ 导航 ============ -->
@@ -941,6 +963,7 @@ body>.section[hidden],body>.hero[hidden]{display:none!important}
       </div>
     </div>
 
+    <div id="writerModes" role="group" aria-label="作家展示方式"><button aria-pressed="true">肖像</button><button aria-pressed="false">生卒年对照</button><small aria-live="polite"></small></div>
     <div class="writers-grid" id="writersGrid" aria-live="polite"></div><button id="more"></button>
   </div>
 </section>
@@ -2035,11 +2058,28 @@ const authorOf=t=>WRITERS.find(w=>w.books.includes(t));
 const action=(kind,id,label,cls='')=>`<button class="${cls}" data-view="${kind}" data-id="${id}">${label}</button>`;
 const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const portrait=w=>`<img loading="lazy" src="portraits/${w.name}.${w.name==='孙犁'?'svg':'jpg'}" alt="${w.name==='孙犁'?'孙犁 · 荷花淀题图':w.name+'肖像'}" style="object-position:50% ${w.pos||'27%'}">`;
+let showLifespans=false;
+const modeButtons=[...document.querySelectorAll('#writerModes button')];
+modeButtons.forEach((b,k)=>b.onclick=()=>{
+ showLifespans=!!k;
+ modeButtons.forEach((el,i)=>el.setAttribute('aria-pressed',k===i));
+ renderWriters();
+});
 function renderWriters(){
  const list=order.map(i=>WRITERS[i]).filter(w=>(currentFilter==='all'||currentFilter===w.period)&&
   [w.name,w.school,w.period,...w.books,...SCHOOLS.filter(g=>g.books.some(b=>w.books.includes(b))).map(g=>g.name)].join(' ').includes(currentQuery.replace(/[《》]/g,'')));
  const more=$('#more');
- more.hidden=list.length<=12;
+ $('#writerModes small').textContent=list.length+' 位作家';
+ const grid=$('#writersGrid');
+ grid.classList.toggle('lifeChart',showLifespans);
+ more.hidden=showLifespans||list.length<=12;
+ if(showLifespans&&list.length){
+  const sorted=list.map(w=>({w,dates:w.years.match(/\d{4}/g).map(Number)})).sort((a,b)=>a.dates[0]-b.dates[0]);
+  const at=y=>(y-1790)/2.3+'%';
+  grid.innerHTML='<div class="yearScale"><span>生卒年</span><div>'+[1800,1850,1900,1950,2000].map(y=>'<span style="left:'+at(y)+'">'+y+'</span>').join('')+'</div></div>'+
+   sorted.map(({w,dates:[from,to]})=>action('author',w.name,`<span>${w.name}<small>${w.years}</small></span><span class="lifeTrack"><i style="left:${at(from)};width:${(to-from)/2.3}%"></i></span>`,'lifeRow')).join('');
+  return;
+ }
  more.textContent=expanded?'收起作家 ↑':'查看全部 '+list.length+' 位作家 ↓';
  $('#writersGrid').innerHTML=list.slice(0,expanded?list.length:12).map(w=>action('author',w.name,`
   <span class="portrait">${portrait(w)}<span class="enter">查看生平与作品　↗</span></span>
